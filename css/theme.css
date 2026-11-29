@@ -20,7 +20,9 @@
    --rose est maintenant l'accent du texte (marine), plus un rose. */
 
 :root {
-    color-scheme: light;
+    /* « only » : le navigateur n'a pas le droit d'assombrir le site tout seul
+       (Chrome « sites en mode sombre », Samsung Internet). Demandé le 29/11. */
+    color-scheme: only light;
 
     /* Polices : Baloo 2 pour les titres (rond, joueur), Nunito pour le texte.
        Chargées par js/coquille.js depuis Google Fonts ; hors-ligne, la pile

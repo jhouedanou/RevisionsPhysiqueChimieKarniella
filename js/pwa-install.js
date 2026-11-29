@@ -1,80 +1,97 @@
 /**
- * PWA Installation Prompt Manager
- * Gère l'invité d'installation de la PWA
+ * pwa-install.js — Sur l'accueil, une carte « Installe l'app Karniella »,
+ * tant que l'app n'est pas installée (demandé le 29/11).
+ *
+ * Chargé par js/coquille.js, sur l'accueil seulement. L'app installée
+ * s'ouvre en plein écran, sans barre d'adresse (manifest.json).
+ *
+ * - Chrome, Edge, Android : le bouton « Installer » ouvre la fenêtre du
+ *   navigateur. js/coquille.js garde l'événement `beforeinstallprompt` dès le
+ *   début de la page (window.KarniellaInstallation), pour ne pas le rater.
+ * - iPhone et iPad : pas de bouton possible ; la carte dit où toucher
+ *   (Partager, puis « Sur l'écran d'accueil »).
+ * - Déjà installée, ou navigateur qui ne sait pas installer : pas de carte.
  */
+(function () {
+    'use strict';
 
-let deferredPrompt;
-const installButton = document.getElementById('pwa-install-button');
+    if (window.KarniellaInstallCarte) { return; }
+    window.KarniellaInstallCarte = true;
 
-// Écouter l'événement beforeinstallprompt
-window.addEventListener('beforeinstallprompt', (e) => {
-    // Empêcher l'affichage automatique
-    e.preventDefault();
+    function installee() {
+        if (window.navigator.standalone === true) { return true; }
+        try {
+            return ['fullscreen', 'standalone', 'minimal-ui'].some(function (m) {
+                return window.matchMedia('(display-mode: ' + m + ')').matches;
+            });
+        } catch (err) { return false; }
+    }
+    if (installee()) { return; }
 
-    // Stocker l'événement pour l'utiliser plus tard
-    deferredPrompt = e;
+    var ua = window.navigator.userAgent || '';
+    var ios = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
 
-    // Afficher le bouton d'installation personnalisé
-    if (installButton) {
-        installButton.style.display = 'block';
+    function creer(balise, classe, texte) {
+        var e = document.createElement(balise);
+        if (classe) { e.className = classe; }
+        if (texte !== undefined) { e.textContent = texte; }
+        return e;
     }
 
-    console.log('💡 PWA peut être installée');
-});
+    var carte = null, action = null;
 
-// Gérer le clic sur le bouton d'installation
-if (installButton) {
-    installButton.addEventListener('click', async () => {
-        if (!deferredPrompt) {
-            return;
-        }
-
-        // Afficher l'invite d'installation
-        deferredPrompt.prompt();
-
-        // Attendre la réponse de l'utilisateur
-        const { outcome } = await deferredPrompt.userChoice;
-
-        console.log(`Installation: ${outcome}`);
-
-        // Réinitialiser la variable
-        deferredPrompt = null;
-
-        // Cacher le bouton
-        installButton.style.display = 'none';
-    });
-}
-
-// Détecter si l'app est déjà installée
-window.addEventListener('appinstalled', () => {
-    console.log('✅ PWA installée avec succès!');
-
-    if (installButton) {
-        installButton.style.display = 'none';
+    function construire() {
+        if (carte) { return carte; }
+        var main = document.querySelector('main');
+        if (!main) { return null; }
+        carte = creer('section', 'installer-app');
+        carte.setAttribute('aria-label', 'Installer l\'app');
+        var texte = creer('div', 'installer-app-texte');
+        texte.appendChild(creer('strong', 'installer-app-titre', '📲 Installe l\'app Karniella'));
+        texte.appendChild(creer('p', '', 'Elle s\'ouvre en plein écran, sans barre d\'adresse.'));
+        carte.appendChild(texte);
+        action = creer('div', 'installer-app-action');
+        carte.appendChild(action);
+        main.insertBefore(carte, main.firstChild);
+        return carte;
     }
 
-    // Événement analytics optionnel
-    // gtag('event', 'pwa_installed');
-});
+    function bouton() {
+        if (!window.KarniellaInstallation || !construire()) { return; }
+        action.textContent = '';
+        var b = creer('button', 'installer-app-bouton', 'Installer');
+        b.type = 'button';
+        b.addEventListener('click', function () {
+            var invite = window.KarniellaInstallation;
+            if (!invite) { return; }
+            window.KarniellaInstallation = null;   // une invite ne sert qu'une fois
+            invite.prompt();
+            invite.userChoice.then(function (choix) {
+                if (choix && choix.outcome === 'accepted') { fermer(); return; }
+                action.textContent = '';
+                action.appendChild(creer('p', 'installer-app-aide', 'Pas cette fois. Recharge la page pour réessayer.'));
+            }).catch(function () { /* rien */ });
+        });
+        action.appendChild(b);
+    }
 
-// Vérifier si l'app tourne en mode standalone (installée)
-function isRunningStandalone() {
-    return (window.matchMedia('(display-mode: standalone)').matches) ||
-        (window.navigator.standalone) ||
-        document.referrer.includes('android-app://');
-}
+    function consignesIOS() {
+        if (!construire()) { return; }
+        action.textContent = '';
+        action.appendChild(creer('p', 'installer-app-aide',
+            'Sur iPhone ou iPad : touche Partager (le carré avec la flèche ⬆️), puis « Sur l\'écran d\'accueil ».'));
+    }
 
-// Afficher un message si déjà installée
-if (isRunningStandalone()) {
-    console.log('🎉 Application en mode standalone');
-}
+    function fermer() {
+        if (carte && carte.parentNode) { carte.parentNode.removeChild(carte); }
+        carte = null;
+    }
 
-// Vérifier les mises à jour du service worker
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').then(registration => {
-        // Vérifier les mises à jour toutes les heures
-        setInterval(() => {
-            registration.update();
-        }, 60 * 60 * 1000); // 1 heure
-    });
-}
+    function demarrer() {
+        if (window.KarniellaInstallation) { bouton(); } else if (ios) { consignesIOS(); }
+        document.addEventListener('karniella:installable', bouton);
+        window.addEventListener('appinstalled', fermer);
+    }
+
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', demarrer); } else { demarrer(); }
+})();

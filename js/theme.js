@@ -80,6 +80,16 @@
         }
         if (meta) { meta.setAttribute('content', couleurBarre(sombre)); }
 
+        // Clair par défaut (demandé le 29/11) : la balise dit au navigateur de ne
+        // pas assombrir le site lui-même, même si le téléphone est en mode sombre.
+        var schema = document.querySelector('meta[name="color-scheme"]');
+        if (!schema && document.head) {
+            schema = document.createElement('meta');
+            schema.setAttribute('name', 'color-scheme');
+            document.head.appendChild(schema);
+        }
+        if (schema) { schema.setAttribute('content', sombre ? 'dark' : 'only light'); }
+
         if (boutonTexte) {
             boutonTexte.setAttribute('aria-pressed', lire(CLE_TEXTE) === 'grand' ? 'true' : 'false');
         }

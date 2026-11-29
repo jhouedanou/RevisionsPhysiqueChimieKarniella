@@ -118,6 +118,29 @@
     }
     chargerRelance();
 
+    /**
+     * Plein écran et app installée (demandé le 29/11) : js/plein-ecran.js sur
+     * toutes les pages ; sur l'accueil, la carte « Installe l'app »
+     * (js/pwa-install.js). L'invite d'installation du navigateur arrive tôt :
+     * on la garde ici, avant que la carte ne soit chargée.
+     */
+    var accueil = /^\/(index\.html)?$/.test(window.location.pathname);
+    window.addEventListener('beforeinstallprompt', function (e) {
+        if (!accueil) { return; }   // ailleurs, le navigateur propose lui-même
+        e.preventDefault();
+        window.KarniellaInstallation = e;
+        document.dispatchEvent(new CustomEvent('karniella:installable'));
+    });
+    function chargerScript(nomGlobal, fichier) {
+        if (window[nomGlobal]) { return; }
+        var script = document.createElement('script');
+        script.src = RACINE + fichier;
+        script.defer = true;
+        document.head.appendChild(script);
+    }
+    chargerScript('KarniellaPleinEcran', 'js/plein-ecran.js');
+    if (accueil) { chargerScript('KarniellaInstallCarte', 'js/pwa-install.js'); }
+
     var jeuBranche = false;
 
     /** Appelé à l'arrivée de js/jeu.js et à la construction de la barre : le premier des deux attend l'autre. */

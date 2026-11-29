@@ -695,3 +695,37 @@ html[data-theme="dark"] .galop-reprendre { color: #1B1418; }
     a.carte:hover,
     .galop-reprendre:hover { transform: none; }
 }
+
+/* « Installe l'app Karniella » (js/pwa-install.js), tant qu'elle n'est pas
+   installée. L'app s'ouvre en plein écran (manifest.json). */
+.installer-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    border: 2px solid var(--contour, #1F2832);
+    border-radius: var(--rayon-carte, 26px);
+    background: var(--orange-pale, #FFF3D1);
+    color: var(--encre, #1F2832);
+}
+.installer-app-texte { flex: 1 1 220px; }
+.installer-app-texte p { margin: 2px 0 0; }
+.installer-app-titre { font-family: var(--police-titre, inherit); font-size: 1.15rem; }
+.installer-app-action { flex: 0 1 auto; }
+.installer-app-aide { margin: 0; font-weight: 700; }
+.installer-app-bouton {
+    min-height: 48px;
+    padding: 8px 22px;
+    border: 3px solid var(--contour, #1F2832);
+    border-radius: 999px;
+    background: var(--orange, #ED7F06);
+    color: #1F2832;
+    font-family: var(--police-titre, inherit);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.installer-app-bouton:hover { background: var(--orange-survol, #D97100); }
+.installer-app-bouton:focus-visible { outline: 3px solid var(--focus, #26456F); outline-offset: 3px; }

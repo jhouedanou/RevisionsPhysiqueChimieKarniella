@@ -126,6 +126,19 @@ prévisible : pas de rouge, pas de clignotement, un petit son coupable. Chaque
 relance part dans le suivi (type `relance`, `supabase/suivi.sql`). Pour
 essayer : `KarniellaRelance.essayer(0)` (ou 1, 2) dans la console.
 
+## Clair, plein écran, app installée
+
+Demandé le 29/11.
+- **Toujours clair par défaut** : `color-scheme: only light` (css/theme.css et
+  la balise posée par js/theme.js) interdit au navigateur d'assombrir le site
+  tout seul. Seul un thème foncé de la boutique l'assombrit.
+- **Plein écran** : l'app installée s'ouvre en plein écran (`manifest.json`,
+  `display: fullscreen`). Dans le navigateur, `js/plein-ecran.js` (chargé par
+  js/coquille.js) le redemande au premier toucher de chaque page. Rien sur
+  iPhone (Safari ne le permet pas), ni sur suivi, sauvegarde, saisie, `?libre=1`.
+- **App** : sur l'accueil, une carte « Installe l'app Karniella »
+  (`js/pwa-install.js`) tant qu'elle n'est pas installée.
+
 ## Leçons tapées sur `saisie.html`
 
 Karniella tape l'essentiel d'une leçon (matière, titre, texte) sur
