@@ -516,12 +516,13 @@ incrémenter `CACHE_NAME` dans `sw.js`.
 
 > Depuis le 15/11, le mode sombre est **désactivé** : `js/theme.js` pose toujours
 > `data-theme="light"`, ne suit plus le réglage de l'appareil, et le bouton 🌙
-> n'existe plus. Seul un thème foncé acheté dans la boutique assombrit le site.
-> Les couleurs sombres de `css/theme.css` ne servent plus qu'à ces thèmes.
+> n'existe plus. Les thèmes foncés de la boutique sont retirés depuis le 29/11
+> (les XP dépensés pour eux sont rendus) : le site est toujours clair. Les
+> couleurs sombres de `css/theme.css` ne servent plus.
 
 - `css/theme.css` porte **toutes** les couleurs du site, en clair et en sombre.
   `js/theme.js`, chargé sans `defer` dans le `<head>`, pose `data-theme` sur `<html>`
-  avant l'affichage : toujours `light`, sauf avec un thème foncé de la boutique.
+  avant l'affichage : toujours `light`.
   Le bouton **A+** (dans la barre du haut) agrandit le texte.
 - `css/matieres.css` est **généré** par `npm run build:programme` à partir du champ
   `couleur` de `data/programme-5e.json` : trois teintes par matière, vérifiées à

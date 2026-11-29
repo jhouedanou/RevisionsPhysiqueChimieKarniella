@@ -122,12 +122,8 @@ html[data-theme="dark"] .filtre.actif { color: #1B1418; }
 .apercu.apercu-cadre { background: var(--surface-douce); }
 .apercu.apercu-confettis { background: linear-gradient(135deg, var(--rose-pale), var(--or-pale, #FFF3DC)); }
 .apercu.apercu-titre { background: var(--surface-douce); font-size: 32px; }
-.apercu.apercu-theme-cyberpunk-rose { background: linear-gradient(135deg, #2A0A3A, #FF3FA4 140%); }
-.apercu.apercu-theme-espace-profond { background: radial-gradient(circle at 30% 30%, #1B2559, #02040E); }
-.apercu.apercu-theme-foret-enchantee { background: radial-gradient(circle at 70% 20%, #1E4A2E, #06110B); }
 .apercu.apercu-theme-ocean { background: linear-gradient(160deg, #D6F0F6, #0E7C9A); }
 .apercu.apercu-theme-bonbon { background: linear-gradient(135deg, #FFE1F0, #E8FFF4 55%, #FFF9D9); }
-.apercu.apercu-theme-or-royal { background: radial-gradient(circle at 50% 0%, #3B1E52, #120A19 70%), #F2C14E; }
 
 .categorie { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--doux); }
 .article h3 { margin: -4px 0 0; font-family: var(--police-titre, inherit); font-size: 18px; font-weight: 800; line-height: 1.2; }

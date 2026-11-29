@@ -78,19 +78,13 @@
         { id: 'savante-supreme', type: 'badge', prix: 1500, icone: '🏛️', nom: 'Savante Suprême',
           quoi: 'Le badge le plus rare de l\'écurie.' },
 
-        // ---- Thèmes
-        { id: 'theme-cyberpunk-rose', type: 'theme', prix: 300, icone: '🌆', valeur: 'cyberpunk-rose', nom: 'Cyberpunk Rose',
-          quoi: 'Néons roses et violets, ambiance nuit.' },
-        { id: 'theme-espace-profond', type: 'theme', prix: 300, icone: '🪐', valeur: 'espace-profond', nom: 'Espace Profond',
-          quoi: 'Bleu nuit et étoiles. Parfait pour réviser le soir.' },
-        { id: 'theme-foret-enchantee', type: 'theme', prix: 450, icone: '🌲', valeur: 'foret-enchantee', nom: 'Forêt Enchantée',
-          quoi: 'Vert sapin et lucioles, ambiance nuit.' },
+        // ---- Thèmes (clairs seulement : les thèmes foncés sont retirés depuis le
+        // 29/11. Un achat qui n'est plus au catalogue ne coûte plus rien : les XP
+        // dépensés pour eux sont rendus tout seuls, voir normaliser().)
         { id: 'theme-ocean', type: 'theme', prix: 450, icone: '🌊', valeur: 'ocean', nom: 'Grand Océan',
           quoi: 'Bleu lagon et sable, ambiance jour.' },
         { id: 'theme-bonbon', type: 'theme', prix: 600, icone: '🍬', valeur: 'bonbon', nom: 'Bonbon Acidulé',
           quoi: 'Pastel rose, menthe et citron, ambiance jour.' },
-        { id: 'theme-or-royal', type: 'theme', prix: 800, icone: '👑', valeur: 'or-royal', nom: 'Or Royal',
-          quoi: 'Pourpre et or, pour la reine de l\'écurie.' },
 
         // ---- Avatars
         { id: 'avatar-licorne', type: 'avatar', prix: 350, icone: '🦄', valeur: '🦄', nom: 'Licorne',
