@@ -72,6 +72,11 @@ est dans la section « Écrire simple » ci-dessous.
     la ligne, ou séparées par « · ». Exemple : les pluriels,
     `un chien → des <span class="trou">…</span>` et
     `des <strong>chiens</strong> : on ajoute un s.`
+  - un **exercice sans trous** (demandé le 29/11) : si « Voir la correction »
+    a autant de lignes que l'énoncé, une case s'ajoute sous chaque ligne. Sa
+    réponse est juste si les **mots clés** de la correction y sont : mettre
+    ces mots en `<strong>` dans la correction (sinon le script devine). En
+    français et en anglais, une réponse d'un seul mot doit être bien écrite.
   Préférer des exercices à trous avec des réponses d'un à trois mots : ce sont
   ceux qui deviennent actifs.
 - **Le quiz** (demandé le 15/11, `js/section-quiz.js`) : pendant le quiz, la
@@ -79,10 +84,13 @@ est dans la section « Écrire simple » ci-dessous.
   recherche aussi ; « Quitter le quiz » les rouvre et garde l'avancement. À la première erreur sur un QCM,
   Karniella a une **deuxième chance** : sa réponse est barrée, une autre
   mauvaise réponse est retirée (4 choix ou plus), et un indice nomme la partie
-  de la leçon. La question compte quand même comme une erreur. L'indice vient
-  de l'exemple qui reprend la question ; sinon, on peut l'écrire dans la
-  question : `"indice": "Pense à la partie « 2. En dérivation »."`. Jamais la
-  réponse dans l'indice. Après chaque réponse, juste ou fausse, « Question
+  de la leçon. La question compte quand même comme une erreur. L'indice nomme
+  le **sous-chapitre** où est la réponse (demandé le 29/11) : `js/cartes-lecon.js`
+  cherche les mots clés de la bonne réponse dans la leçon. Un titre qui
+  donnerait la réponse n'est pas nommé : l'indice dit alors la partie. On peut
+  aussi l'écrire dans la question : `"indice": "Pense à la partie « 2. En dérivation »."`.
+  Jamais la réponse dans l'indice. Les exercices font pareil : « Relis aussi
+  « … » » s'ajoute à leur aide-mémoire. Après chaque réponse, juste ou fausse, « Question
   suivante » reste désactivé : la correction est mise en avant, un minuteur de
   10 secondes tourne, puis le bouton « J'ai compris » débloque la suite. Après
   une **erreur** à un QCM, « J'ai compris » ne suffit pas (demandé le 25/11) :
@@ -97,7 +105,8 @@ est dans la section « Écrire simple » ci-dessous.
   garde une notion écrite à la main).
 - **Fin du quiz** (demandé le 15/11) : les points qu'elle n'a pas trouvés sont
   redonnés (question, bonne réponse, explication, notion à revoir), et elle
-  refait tout de suite ces questions. La leçon reste fermée jusque-là.
+  refait tout de suite ces questions. La leçon reste fermée jusque-là. Ensuite,
+  « À revoir » devient un lien vers le sous-chapitre (demandé le 29/11).
 - Puis `npm run build:all` et incrémenter `CACHE_NAME` dans `sw.js`.
 - Quand Karniella envoie son **cahier** pour une leçon déjà faite d'après le
   manuel : ajouter un premier onglet « Mon cahier » (`data-onglet="cahier"`)

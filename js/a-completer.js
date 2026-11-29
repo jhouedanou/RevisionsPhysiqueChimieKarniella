@@ -17,6 +17,11 @@
  *    le texte de la ligne (séparé par « · » s'il y a plusieurs trous). Une
  *    ligne dont la correction ne se lit pas ainsi, ou dont la réponse est une
  *    phrase, reste comme avant. Le bouton « Vérifier » colore les cases.
+ *
+ * 3. Les exercices sans trous (demandé le 29/11)
+ *    Si la correction a une ligne par ligne d'énoncé, Karniella écrit sa
+ *    réponse sous chaque ligne. Elle est juste si les mots clés de la
+ *    correction y sont (les <strong> d'abord) ; orange s'il en manque.
  */
 (function () {
     'use strict';
@@ -259,6 +264,259 @@
     }
 
     /* ============================================================
+       3. Les exercices sans trous : une case par ligne, des mots clés
+       ============================================================
+       Demandé le 29/11. Quand l'énoncé et la correction ont autant de lignes,
+       Karniella écrit sa réponse sous chaque ligne. Elle est juste si les
+       mots clés de la correction y sont, dans n'importe quel ordre, avec ou
+       sans majuscules ni accents. Les mots clés d'une ligne de correction :
+         - ses <strong> (sinon ses <em>), et ce qui est entre « » ;
+         - sinon le début de la ligne, avant « : », s'il est court
+           (« Dérivation : les lampes sont indépendantes. » → dérivation) ;
+         - sinon les mots importants de la ligne, moins ceux de l'énoncé.
+       Une ligne trop longue, un dessin ou « Par exemple » : l'exercice reste
+       comme avant (« Voir la correction »). */
+
+    var MOTS_VIDES = {};
+    ('le la les l un une des du de d au aux et ou a en est sont il elle ils elles on ce c cet cette ces se s ' +
+        'qui que qu ne n pour par sur dans avec son sa ses leur leurs mon ma mes ton ta tes y je j tu nous vous ' +
+        'me m te t lui etre plus tres aussi donc car mais the an to of in on at it its you he she ' +
+        'we they my your his her our their this that and or yes no').split(' ').forEach(function (m) { MOTS_VIDES[m] = true; });
+
+    /** Les mots d'un texte : minuscules, sans accents ; « isn't » devient « is not ». */
+    function mots(texte) {
+        var t = String(texte || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        t = t.replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+        t = t.replace(/\bcan't\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bcannot\b/g, 'can not').replace(/n't\b/g, ' not');
+        return t.split(/[^a-z0-9]+/).filter(Boolean);
+    }
+
+    function importants(liste) {
+        return liste.filter(function (m) { return !MOTS_VIDES[m] && !/^\d+$/.test(m) && (m.length > 1); });
+    }
+
+    /** Les nombres d'un texte : « −9 », « 2,5 », « +4 » (le + ne compte pas). */
+    function nombres(texte) {
+        return (String(texte).replace(/[−–]/g, '-').match(/-?\d+(?:[.,]\d+)?/g) || []).map(function (n) { return n.replace(',', '.'); });
+    }
+
+    function sansPluriel(m) { return m.length > 3 ? m.replace(/[sx]$/, '') : m; }
+
+    /**
+     * Le mot est-il dans la réponse ? Pluriel et petite terminaison à part
+     * (« lampes » = « lampe », « allument » = « allumer »), une faute de
+     * frappe dans un mot long. « camion » ne vaut pas « camionnette ».
+     */
+    function motPresent(mot, donnes, strict) {
+        var m = sansPluriel(mot);
+        for (var i = 0; i < donnes.length; i++) {
+            var d = sansPluriel(donnes[i]);
+            if (d === m) { return true; }
+            if (strict) { continue; }
+            if (m.length >= 6 && d.length >= 6 && d.slice(0, 6) === m.slice(0, 6) && Math.abs(d.length - m.length) <= 2) { return true; }
+            if (mot.length >= 6 && typeof distanceMots === 'function' && distanceMots(donnes[i], mot) <= 1) { return true; }   // eslint-disable-line no-undef
+        }
+        return false;
+    }
+
+    /* Les symboles se lisent dans la réponse telle quelle (`tape`), les mots
+       sans accents (`brut`). */
+    var SYMBOLES = {
+        '∈': function (tape, brut) { return (/∈/.test(tape) && !/∉/.test(tape)) || (/appartient/.test(brut) && !/n.?appartient|ne appartient|pas/.test(brut)); },
+        '∉': function (tape, brut) { return /∉/.test(tape) || /n.?appartient|appartient pas/.test(brut); },
+        '<': function (tape, brut) { return /</.test(tape) || /inferieur|plus petit/.test(brut); },
+        '>': function (tape, brut) { return />/.test(tape) || /superieur|plus grand/.test(brut); }
+    };
+
+    /**
+     * Un mot clé est-il dans la réponse ? `cle` : { texte, mots, nombres }.
+     * `tape` : la réponse telle quelle ; `brut` : en minuscules sans accents.
+     */
+    function clePresente(cle, donnes, nombresDonnes, tape, brut, strict) {
+        if (SYMBOLES[cle.texte]) { return SYMBOLES[cle.texte](tape, brut); }
+        var ok = cle.nombres.every(function (n) {
+            return nombresDonnes.some(function (d) { return Number(d) === Number(n); });
+        });
+        if (!ok) { return false; }
+        // Avec un nombre, l'unité est libre (« 5 cm » ou « 5 »).
+        if (cle.nombres.length) { return true; }
+        return cle.mots.every(function (m) { return motPresent(m, donnes, strict); });
+    }
+
+    function faireCle(texte) {
+        texte = String(texte).replace(/\s+/g, ' ').replace(/[.:;!?]+\s*$/, '').trim();
+        if (!texte) { return null; }
+        if (SYMBOLES[texte]) { return { texte: texte, mots: [], nombres: [] }; }
+        var tous = mots(texte);
+        var forts = importants(tous);
+        // « en », « qui », « am » : un petit mot peut être LE mot clé.
+        return { texte: texte, mots: forts.length ? forts : tous, nombres: nombres(texte) };
+    }
+
+    /**
+     * Les mots clés d'une ligne de correction : une liste de groupes ; dans un
+     * groupe, un seul suffit (« FÊG ou GÊF »). null si la ligne ne se lit pas.
+     */
+    function clesDe(correction, enonce) {
+        if (correction.querySelector('svg, img, table, .schema, .schema-interactif')) { return null; }
+        var texte = correction.textContent.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!texte || /par exemple|on accepte/i.test(texte) || texte.split(' ').length > 30) { return null; }
+
+        var marques = correction.querySelectorAll('strong, b');
+        if (!marques.length) { marques = correction.querySelectorAll('em, i'); }
+        var groupes = [];
+        Array.prototype.forEach.call(marques, function (m) {
+            if (/:\s*$/.test(m.textContent.trim())) { return; }   // une étiquette (« Introduction : »)
+            var cle = faireCle(m.textContent);
+            if (!cle) { return; }
+            var avant = m.previousSibling;
+            var alternative = groupes.length && avant && avant.nodeType === 3 && /^\s*ou\s*$/.test(avant.textContent);
+            if (alternative) { groupes[groupes.length - 1].push(cle); } else { groupes.push([cle]); }
+        });
+        var guillemets = texte.match(/«\s*([^»]+?)\s*»/g) || [];
+        guillemets.forEach(function (g) {
+            var cle = faireCle(g.replace(/[«»]/g, ''));
+            if (cle && !groupes.some(function (gr) { return gr[0].texte === cle.texte; })) { groupes.push([cle]); }
+        });
+        if (groupes.length) { return groupes; }
+
+        // Sans mot en gras : le début court, avant « : », ou les mots de la ligne.
+        var propreTexte = propre(texte).split(/\s+\/\s+/)[0];    // « Yes, I am. / No, I'm not. » : la première
+        var reponse = propreTexte.match(/^(oui|non|vrai|faux|yes|no)\b/i);
+        if (reponse) { return [[faireCle(reponse[1])]]; }
+        var debut = propreTexte.split(/\s:\s/)[0];
+        var base = debut.split(' ').length <= 4 ? debut : propreTexte;
+        // Un nombre dans la réponse : c'est lui qu'on attend (« En 2014. », « U = 0 V »).
+        var chiffres = nombres(base);
+        if (chiffres.length) { return [[{ texte: base, mots: [], nombres: chiffres }]]; }
+        var liste = importants(mots(base));
+        if (!liste.length) { liste = mots(base); }
+        if (base.split(' ').length > 8) {
+            // Une longue phrase : les mots déjà dans l'énoncé ne sont pas des mots clés.
+            var deLEnonce = mots(enonce);
+            var restants = liste.filter(function (m) { return !motPresent(m, deLEnonce); });
+            if (restants.length) { liste = restants; }
+        }
+        liste = liste.filter(function (m, k) { return liste.indexOf(m) === k; });
+        if (!liste.length || liste.length > 12) { return null; }
+        return liste.map(function (m) { return [{ texte: m, mots: [m], nombres: [] }]; });
+    }
+
+    var ORTHOGRAPHE = /^(francais|anglais)$/.test(document.body.getAttribute('data-matiere') || '');
+
+    /** Le texte d'une ligne d'énoncé, sans les boutons ni la traduction (js/traduction.js). */
+    function texteEnonce(li) {
+        var copie = li.cloneNode(true);
+        copie.querySelectorAll('button, input, .trad-texte, [aria-hidden="true"]').forEach(function (e) { e.remove(); });
+        return copie.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    /** Combien de mots clés il faut : tous jusqu'à 3, sinon 6 sur 10. */
+    function seuil(n) { return n <= 3 ? n : Math.ceil(n * 0.6); }
+
+    function activerPhrases(exercice) {
+        if (exercice.dataset.actif || exercice.querySelector('.trou, .ac-champ, input, textarea, select')) { return; }
+        var details = exercice.querySelector(':scope > details');
+        if (!details) { return; }
+        // Dessiner, construire, rédiger, jouer une scène : ça se fait sur le cahier.
+        var titre = exercice.querySelector('h3, h4');
+        if (titre && /construi|dessin|trace|r[ée]dige|à toi|prépare|role play|play the/i.test(titre.textContent)) { return; }
+        var enonces = Array.prototype.filter.call(exercice.querySelectorAll('li'), function (l) {
+            return !details.contains(l) && !l.closest('.aide-memoire') && !l.querySelector('li');
+        });
+        var corrections = Array.prototype.filter.call(details.querySelectorAll('li'), function (l) { return !l.querySelector('li'); });
+        if (!enonces.length || enonces.length !== corrections.length) { return; }
+
+        var lignes = [];
+        for (var i = 0; i < enonces.length; i++) {
+            var enonce = texteEnonce(enonces[i]);
+            var cles = clesDe(corrections[i], enonce);
+            if (!cles) { return; }   // une ligne illisible : tout l'exercice reste comme avant
+            lignes.push({ enonce: enonces[i], cles: cles, motsEnonce: mots(enonce), motsCorrection: mots(corrections[i].textContent) });
+        }
+
+        // Un exercice à choisir (« Vrai ou faux », « Série ou dérivation ») :
+        // écrire les deux réponses ne passe pas.
+        var choix = [];
+        var aChoisir = lignes.every(function (l) { return l.cles.length === 1 && l.cles[0].length === 1 && l.cles[0][0].mots.length === 1 && !l.cles[0][0].nombres.length; });
+        if (aChoisir) {
+            lignes.forEach(function (l) { var m = l.cles[0][0].mots[0]; if (choix.indexOf(m) === -1) { choix.push(m); } });
+            var question = /\s(ou|or)\s|vrai|faux|true|false/i.test(titre ? titre.textContent : '');
+            if (choix.length < 2 || choix.length > 4 || (choix.length === lignes.length && !question)) { choix = []; }
+        }
+
+        exercice.dataset.actif = '1';
+        lignes.forEach(function (l, k) {
+            var c = champ('Ta réponse, ligne ' + (k + 1));
+            c.className = 'ac-champ ac-phrase';
+            c.placeholder = 'Ta réponse';
+            l.champ = c;
+            l.enonce.appendChild(c);
+        });
+
+        var barre = creer('div', 'ac-barre');
+        var verifier = creer('button', 'ac-verifier', 'Vérifier mes réponses');
+        verifier.type = 'button';
+        var bilan = creer('p', 'ac-retour');
+        bilan.setAttribute('role', 'status');
+        barre.appendChild(verifier);
+        barre.appendChild(bilan);
+        details.insertAdjacentElement('beforebegin', barre);
+
+        function noter(l) {
+            var valeur = l.champ.value;
+            var brut = valeur.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+            var donnes = mots(valeur), chiffres = nombres(valeur);
+            // L'énoncé recopié (« dent, dentiste, dentifrice, danser ») ne compte pas.
+            if (l.motsEnonce.length >= 3 && donnes.length <= l.motsEnonce.length + 1) {
+                var phrase = ' ' + l.motsEnonce.join(' ') + ' ';
+                if ((' ' + donnes.join(' ') + ' ').indexOf(phrase) !== -1 && (' ' + l.motsCorrection.join(' ') + ' ').indexOf(phrase) === -1) { return 'faux'; }
+            }
+            // En français et en anglais, une réponse d'un seul mot s'écrit juste
+            // (« illogique », pas « ilogique ») ; seuls les accents sont libres.
+            var strict = ORTHOGRAPHE && l.cles.length === 1 && l.cles[0].length === 1 && l.cles[0][0].mots.length === 1;
+            var trouves = l.cles.filter(function (groupe) {
+                return groupe.some(function (cle) { return clePresente(cle, donnes, chiffres, valeur, brut, strict); });
+            }).length;
+            if (choix.length) {
+                var attendu = l.cles[0][0].mots[0];
+                var autre = choix.some(function (m) { return m !== attendu && motPresent(m, donnes); });
+                if (autre) { return 'faux'; }
+            }
+            if (trouves >= seuil(l.cles.length)) { return 'juste'; }
+            return trouves > 0 ? 'presque' : 'faux';
+        }
+
+        function verifierTout() {
+            exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
+            var justes = 0, presque = 0, vides = 0;
+            lignes.forEach(function (l) {
+                l.champ.classList.remove('juste', 'faux', 'presque');
+                if (!l.champ.value.trim()) { vides++; return; }
+                var note = noter(l);
+                l.champ.classList.add(note);
+                if (note === 'juste') { justes++; }
+                if (note === 'presque') { presque++; }
+            });
+            var total = lignes.length;
+            var faux = total - justes - presque - vides;
+            bilan.className = 'ac-retour ' + (justes === total ? 'juste' : 'faux');
+            bilan.textContent = justes === total
+                ? '✓ Tout est juste, bravo !'
+                : justes + ' sur ' + total + '. ' +
+                  (vides ? 'Remplis les cases vides. ' : '') +
+                  (presque ? 'Orange : il manque un mot clé. ' : '') +
+                  (faux > 0 ? 'Rouge : relis la leçon et corrige. ' : '') +
+                  'Puis vérifie encore.';
+        }
+        verifier.addEventListener('click', verifierTout);
+        lignes.forEach(function (l) {
+            l.champ.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); verifierTout(); } });
+            l.champ.addEventListener('input', function () { l.champ.classList.remove('juste', 'faux', 'presque'); });
+        });
+    }
+
+    /* ============================================================
        Démarrage
        ============================================================ */
 
@@ -266,6 +524,7 @@
         var exercices = document.querySelectorAll('.exercice');
         for (var i = 0; i < exercices.length; i++) {
             try { activerExercice(exercices[i]); } catch (err) { /* cet exercice reste comme avant */ }
+            try { activerPhrases(exercices[i]); } catch (err) { /* cet exercice reste comme avant */ }
         }
 
         var exemples = document.querySelectorAll('.exemple-exo');

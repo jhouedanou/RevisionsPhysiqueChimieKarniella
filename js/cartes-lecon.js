@@ -555,6 +555,149 @@
     }
 
     /* ============================================================
+       Le sous-chapitre d'une question ou d'un exercice
+       ============================================================
+       Demandé le 29/11 : le quiz et les exercices renvoient au sous-chapitre
+       où se trouve la réponse. On cherche les mots clés de la bonne réponse
+       (et, moins fort, ceux de la question) dans le texte de chaque
+       sous-chapitre, sans les exemples, les exercices ni « À vérifier ». */
+
+    var VIDES = {};
+    ('le la les l un une des du de d au aux et ou a en est sont il elle ils elles on ce c cet cette ces se s ' +
+        'qui que qu ne n pas pour par sur dans avec son sa ses leur leurs mon ma mes ton ta tes y je j tu nous ' +
+        'vous lui plus tres aussi quel quelle quels quelles est-ce comment pourquoi combien the an is are am ' +
+        'be to of in on at it its you he she we they what which this that and or do does').split(' ').forEach(function (m) { VIDES[m] = true; });
+
+    /** Les mots qui comptent, sans accents ni pluriel. */
+    function motsCles(texte) {
+        var t = String(texte || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe');
+        var vus = {};
+        return t.split(/[^a-z0-9]+/).filter(function (m) {
+            // Les nombres (« 40° et 50° ») reviennent partout : ils égarent.
+            return !(!m || VIDES[m] || m.length < 2 || /^\d+$/.test(m));
+        }).map(function (m) {
+            if (m.length > 3) { m = m.replace(/[sx]$/, ''); }
+            return m.length > 7 ? m.slice(0, 7) : m;
+        }).filter(function (m) { if (vus[m]) { return false; } vus[m] = true; return true; });
+    }
+
+    var HORS_SECTION = '.exemple-exo, details, [data-hors-chat], .exercice, .schema-interactif, .cartes-barre, ' +
+        '.cartes-nav-lecon, .carte-etiquette, .carte-passage, .suite-onglets, .fin-etape, .cartes-message, script, style, button';
+
+    var regions = null;
+
+    /** Les sous-chapitres de la leçon et leurs mots (une fois). */
+    function lesRegions() {
+        if (regions) { return regions; }
+        if (!parties.length) { return []; }   // avant le démarrage : rien à garder
+        regions = [];
+        var numero = 0;
+        parties.forEach(function (p) {
+            if (p.quiz) { return; }
+            var titres = Array.prototype.filter.call(p.section.querySelectorAll('h3'), function (h) {
+                return !h.closest('[class*="-box"], details, .exercice, .carte-passage, .section-quiz');
+            });
+            if (!titres.length) { return; }
+            var sacs = titres.map(function () { return {}; });
+            var courant = -1;
+            var marcheur = document.createTreeWalker(p.section, NodeFilter.SHOW_TEXT);
+            for (var n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
+                while (courant + 1 < titres.length &&
+                        (titres[courant + 1].contains(n) || (titres[courant + 1].compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING))) {
+                    courant++;
+                }
+                if (courant < 0 || !n.parentElement || n.parentElement.closest(HORS_SECTION)) { continue; }
+                var poids = titres[courant].contains(n) ? 2 : 1;
+                motsCles(n.textContent).forEach(function (m) { sacs[courant][m] = (sacs[courant][m] || 0) + poids; });
+            }
+            // Le nom de l'étape compte pour chacun de ses sous-chapitres (« En dérivation »).
+            var deLEtape = motsCles(p.nom);
+            titres.forEach(function (h, k) {
+                deLEtape.forEach(function (m) { sacs[k][m] = (sacs[k][m] || 0) + 1; });
+                if (!h.id) { h.id = 'sous-' + p.id + '-' + (++numero); }
+                regions.push({
+                    titre: h, id: h.id, nom: texteTitre(h), partie: p, mots: sacs[k],
+                    exemples: h.classList.contains('exemples-titre'),
+                    cahier: p.id === 'cahier' || /cahier/i.test(p.nom)
+                });
+            });
+        });
+        return regions;
+    }
+
+    function memeNom(a, b) {
+        var net = function (t) { return String(t || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+        return net(a) === net(b);
+    }
+
+    /**
+     * Le sous-chapitre où se trouve `reponse` (la bonne réponse), aidé par
+     * `question`. `partie` (le nom ou l'id d'une étape, ou une liste, comme
+     * `notion` dans le quiz) : ses sous-chapitres passent devant ; si elle
+     * n'en a pas (la réponse est dans son texte), rien. Renvoie { id, nom,
+     * partie, partieNom, revele } ou null. `revele` : le titre contient la
+     * réponse, il ne faut pas le donner en indice pendant le quiz.
+     */
+    function chercherSection(reponse, question, partie) {
+        var etapes = partie ? [].concat(partie) : [];
+        function dansEtape(r) {
+            return etapes.some(function (e) { return r.partie.id === e || memeNom(r.partie.nom, e); });
+        }
+        var tous = lesRegions().filter(function (r) { return !r.exemples; });
+        var candidats = tous.filter(function (r) { return !r.cahier || dansEtape(r); });
+        if (!candidats.length) { candidats = tous; }
+        if (etapes.length && !candidats.some(dansEtape)) { return null; }
+        if (!candidats.length) { return null; }
+        var A = motsCles(reponse);
+        var Q = motsCles(question).filter(function (m) { return A.indexOf(m) === -1; });
+        // Un mot présent partout ne départage rien.
+        function rarete(m) {
+            var n = candidats.filter(function (r) { return r.mots[m]; }).length;
+            return n ? 1 / n : 0;
+        }
+        var meilleur = null, score = 0;
+        candidats.forEach(function (r) {
+            var s = 0;
+            A.forEach(function (m) { if (r.mots[m]) { s += 3 * rarete(m); } });
+            Q.forEach(function (m) { if (r.mots[m]) { s += rarete(m); } });
+            if (dansEtape(r)) { s *= 1.25; }
+            if (s > score + 1e-9) { score = s; meilleur = r; }
+        });
+        if (!meilleur) { return null; }
+        var dansTitre = motsCles(meilleur.titre.textContent);
+        return {
+            id: meilleur.id, nom: meilleur.nom, partie: meilleur.partie.id, partieNom: meilleur.partie.nom,
+            revele: A.some(function (m) { return m.length >= 3 && dansTitre.indexOf(m) !== -1; })
+        };
+    }
+
+    /** Sous l'aide-mémoire de chaque exercice : « Relis aussi « … ». » */
+    function lierExercices() {
+        Array.prototype.forEach.call(document.querySelectorAll('.exercice'), function (ex) {
+            var aide = ex.querySelector('.aide-memoire');
+            var details = ex.querySelector(':scope > details');
+            if (!aide || !details || aide.querySelector('.lien-sous-chapitre')) { return; }
+            // Les étapes nommées par l'aide-mémoire (« dans « 2. En dérivation » »).
+            var etape = [];
+            Array.prototype.forEach.call(aide.querySelectorAll('a[href^="#"]'), function (a) {
+                var cible = document.getElementById(a.getAttribute('href').slice(1));
+                if (cible && cible.classList.contains('tab-content')) { etape.push(cible.id); }
+            });
+            var copie = ex.cloneNode(true);
+            copie.querySelectorAll('details, .aide-memoire, .ac-barre, h3, h4').forEach(function (e) { e.remove(); });
+            var trouve = chercherSection(details.textContent, copie.textContent, etape);
+            var maPartie = ex.closest('.tab-content');
+            if (!trouve || (maPartie && trouve.partie === maPartie.id)) { return; }
+            var texte = aide.querySelector('span:not(.aide-i)') || aide;
+            var lien = creer('a', 'lien-sous-chapitre', '« ' + trouve.nom + ' »');
+            lien.href = '#' + trouve.id;
+            texte.appendChild(document.createTextNode(' Relis aussi '));
+            texte.appendChild(lien);
+            texte.appendChild(document.createTextNode('.'));
+        });
+    }
+
+    /* ============================================================
        Démarrage
        ============================================================ */
 
@@ -579,6 +722,7 @@
             if (p.faite) { p.section.classList.add('partie-faite'); }
         });
         parties.forEach(poserSous);
+        try { lierExercices(); } catch (err) { /* les exercices restent sans lien */ }
         majVerrous();
         // Arrivée par un lien sur une partie encore fermée : on revient à celle à faire.
         var blocage = premiereAFaire(), ouverte = document.querySelector('.tab-content.active');
@@ -610,7 +754,12 @@
         }
     }
 
-    window.KarniellaCartes = { ferme: ferme, montrer: montrer, libre: LIBRE };
+    window.KarniellaCartes = {
+        ferme: ferme, montrer: montrer, libre: LIBRE,
+        section: function (reponse, question, partie) {
+            try { return chercherSection(reponse, question, partie); } catch (err) { return null; }
+        }
+    };
 
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', demarrer); } else { demarrer(); }
 })();

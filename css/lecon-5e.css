@@ -1121,6 +1121,9 @@ html.cartes-ouvertes { overflow: hidden; }
 .ac-champ:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .ac-champ.juste { border-color: var(--succes-bord); background: var(--succes-fond); color: var(--succes-texte); }
 .ac-champ.faux { border-color: var(--erreur-bord); background: var(--erreur-fond); color: var(--erreur-texte); }
+/* Une case par ligne, corrigée par mots clés ; orange : il manque un mot clé. */
+.ac-phrase { display: block; width: 100%; max-width: 520px; box-sizing: border-box; margin: 4px 0 6px; }
+.ac-champ.presque { border-color: var(--boite-important-bord); background: var(--boite-important); color: var(--boite-important-texte); }
 .ac-verifier, .ac-option {
     min-height: 44px;
     padding: 6px 16px;

@@ -661,6 +661,9 @@ class SectionQuiz {
      */
     indice(q) {
         if (q.indice) { return q.indice; }
+        // Le sous-chapitre de la réponse (js/cartes-lecon.js), sauf si son titre la donne.
+        const s = this.section(q);
+        if (s && !s.revele) { return 'Pense à « ' + s.nom + ' », dans la partie « ' + s.partieNom + ' » de ta leçon.'; }
         // `notion` : le nom de la partie de la leçon (scripts/poser-notions.py).
         if (q.notion) { return 'Pense à la partie « ' + q.notion + ' » de ta leçon.'; }
         const enonce = texteBrut(q.question);
@@ -673,6 +676,35 @@ class SectionQuiz {
             if (nom) { return 'Pense à la partie « ' + nom + ' » de ta leçon.'; }
         }
         return null;
+    }
+
+    /**
+     * Le sous-chapitre de la leçon où se trouve la réponse : on cherche les
+     * mots clés de la bonne réponse dans la leçon (js/cartes-lecon.js, sur les
+     * pages de leçon seulement). { id, nom, partieNom, revele } ou null.
+     */
+    section(q) {
+        const cartes = window.KarniellaCartes;
+        if (!cartes || typeof cartes.section !== 'function') { return null; }
+        if (!this.sections) { this.sections = new Map(); }
+        if (!this.sections.has(q)) {
+            const autour = texteBrut(q.question) + ' ' + texteBrut(q.explanation || '');
+            this.sections.set(q, cartes.section(texteBrut(texteBonne(q)), autour, q.notion));
+        }
+        return this.sections.get(q);
+    }
+
+    /** « À revoir » à la fin du quiz : un lien quand la leçon est rouverte. */
+    pointARevoir(q, lien) {
+        const s = this.section(q);
+        const i = '<span class="aide-i" aria-hidden="true">i</span>';
+        if (s) {
+            const nom = `« ${echapperHTML(s.nom)} »`;
+            return `<p class="quiz-indice">${i}<span>À revoir : ${lien ? `<a class="quiz-lien-lecon" href="#${s.id}">${nom}</a>` : nom}, dans « ${echapperHTML(s.partieNom)} ».</span></p>`;
+        }
+        if (q.notion) { return `<p class="quiz-indice">${i}<span>Notion à revoir : « ${echapperHTML(q.notion)} »</span></p>`; }
+        const indice = this.indice(q);
+        return indice ? `<p class="quiz-indice">${i}<span>${echapperHTML(indice)}</span></p>` : '';
     }
 
     /**
@@ -1242,7 +1274,7 @@ class SectionQuiz {
                         <p class="quiz-point-question"${attributLangue(q.langue)}>${q.question}</p>
                         <p>${typeQuestion(q) === 'cours' ? 'Réponse du cours' : 'Bonne réponse'} : <strong${langue(q)}>${texteBonne(q)}</strong></p>
                         ${q.explanation ? `<p class="quiz-point-explication">${q.explanation}</p>` : ''}
-                        ${q.notion ? `<p class="quiz-indice"><span class="aide-i" aria-hidden="true">i</span><span>Notion à revoir : « ${echapperHTML(q.notion)} »</span></p>` : (this.indice(q) ? `<p class="quiz-indice"><span class="aide-i" aria-hidden="true">i</span><span>${echapperHTML(this.indice(q))}</span></p>` : '')}
+                        ${this.pointARevoir(q, !aRefaire)}
                     </li>`)).join('')}
                 </ol>
                 ${aRefaire ? `<p class="quiz-points-suite">Lis bien ces ${nbRatees > 1 ? 'points' : 'lignes'}, puis refais ${nbRatees > 1 ? 'ces questions' : 'cette question'}.</p>` : ''}
