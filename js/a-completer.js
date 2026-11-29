@@ -476,6 +476,14 @@
             if (choix.length < 2 || choix.length > 4 || (choix.length === lignes.length && !question)) { choix = []; }
         }
 
+        // Des réponses en lettres (« 1 → b », « d, e ») : écrire toutes les lettres ne passe pas.
+        var lettres = [];
+        lignes.forEach(function (l) {
+            l.enLettres = l.cles.every(function (g) { return g.every(function (c) { return c.mots.length === 1 && /^[a-z]$/.test(c.mots[0]); }); });
+            if (!l.enLettres) { return; }
+            l.cles.forEach(function (g) { g.forEach(function (c) { if (lettres.indexOf(c.mots[0]) === -1) { lettres.push(c.mots[0]); } }); });
+        });
+
         exercice.dataset.actif = '1';
         lignes.forEach(function (l, k) {
             var c = champ('Ta réponse, ligne ' + (k + 1));
@@ -514,6 +522,12 @@
                 var attendu = l.cles[0][0].mots[0];
                 var autre = choix.some(function (m) { return m !== attendu && motPresent(m, donnes); });
                 if (autre) { return 'faux'; }
+            }
+            if (l.enLettres) {
+                var attendues = [];
+                l.cles.forEach(function (g) { g.forEach(function (c) { attendues.push(c.mots[0]); }); });
+                var enTrop = donnes.some(function (m) { return lettres.indexOf(m) !== -1 && attendues.indexOf(m) === -1; });
+                if (enTrop) { return 'faux'; }
             }
             if (trouves >= seuil(l.cles.length)) { return 'juste'; }
             return trouves > 0 ? 'presque' : 'faux';
