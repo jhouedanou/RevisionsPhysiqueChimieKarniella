@@ -108,7 +108,7 @@
     }
     chargerJeu();
 
-    /** Aya relance Karniella après 5 minutes sans rien faire (js/relance.js). */
+    /** Aya relance Karniella après 1 minute sans rien faire (js/relance.js). */
     function chargerRelance() {
         if (window.KarniellaRelance) { return; }
         var script = document.createElement('script');

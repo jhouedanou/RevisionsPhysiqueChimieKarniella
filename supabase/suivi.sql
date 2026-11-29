@@ -25,7 +25,7 @@ create table if not exists public.activite (
 
 create index if not exists activite_cree_le on public.activite (cree_le desc);
 
--- 29/11 : « relance » (js/relance.js) — Aya l'a relancée après 5 minutes sans
+-- 29/11 : « relance » (js/relance.js) — Aya l'a relancée après 1 minute sans
 -- rien faire : `score` = l'alerte (1 à 3), `duree` = secondes sans rien faire.
 -- Pour une table déjà créée : on retire l'ancienne règle sur `type`, quel que
 -- soit son nom, puis on pose la nouvelle.

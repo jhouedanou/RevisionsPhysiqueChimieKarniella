@@ -328,7 +328,7 @@ html[data-texte="grand"] .coquille-nav-bas { zoom: 1; }
 .coquille-nav-bas [hidden] { display: none !important; }
 
 /* ============================================================
-   Aya relance Karniella après 5 minutes sans rien faire (js/relance.js)
+   Aya relance Karniella après 1 minute sans rien faire (js/relance.js)
    ============================================================
    Doux et toujours pareil : Aya, une bulle, un seul gros bouton qui ramène
    au travail. Pas de rouge, pas de clignotement. Au-dessus de tout, même du
