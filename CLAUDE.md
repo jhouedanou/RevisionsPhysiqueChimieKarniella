@@ -86,6 +86,13 @@ est dans la section « Écrire simple » ci-dessous.
     exercice actif, « Voir la correction » ou « Voir un exemple » reste caché.
     Il se montre quand tout est juste, ou au 2e essai avec toutes les cases
     remplies. En rédaction : quand toutes les étapes sont écrites.
+  - un **exercice « dessine » ou « construis »** (demandé le 29/11) : elle
+    dessine dans son cahier, puis répond dans la page. Sous la consigne :
+    « Quand ton dessin est fait, réponds. » et 2 ou 3 questions courtes sur le
+    dessin (trous). Dans la correction : la liste des réponses, puis le schéma,
+    hors des `<li>`.
+  - **Aucun exercice à lire seulement** (demandé le 29/11) : chaque
+    `<div class="exercice">` a des cases. La page charge `js/a-completer.js`.
   Préférer des exercices à trous avec des réponses d'un à trois mots : ce sont
   ceux qui deviennent actifs.
 - **Le quiz** (demandé le 15/11, `js/section-quiz.js`) : pendant le quiz, la
