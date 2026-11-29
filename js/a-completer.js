@@ -22,6 +22,15 @@
  *    Si la correction a une ligne par ligne d'énoncé, Karniella écrit sa
  *    réponse sous chaque ligne. Elle est juste si les mots clés de la
  *    correction y sont (les <strong> d'abord) ; orange s'il en manque.
+ *
+ * 4. Les exercices de rédaction (<ol class="redaction">, demandé le 29/11)
+ *    Une zone de texte sous chaque étape. Une étape est faite quand elle a
+ *    assez de mots (6, ou data-mots sur le <li>). Le texte est gardé dans le
+ *    navigateur. À la fin, il s'affiche en entier, à recopier dans le cahier.
+ *
+ * La correction (ou l'exemple) d'un exercice actif reste cachée avant
+ * l'essai : elle s'ouvre quand tout est juste, ou au 2e essai complet.
+ * `?libre=1` dans l'adresse la laisse visible (pour un adulte).
  */
 (function () {
     'use strict';
@@ -68,6 +77,25 @@
         c.spellcheck = false;
         c.setAttribute('aria-label', etiquette);
         return c;
+    }
+
+    var LIBRE = /[?&]libre=1\b/.test(window.location.search);
+
+    /**
+     * Cache la correction d'un exercice actif. Renvoie `essai(complet, juste)`,
+     * à appeler à chaque vérification : un essai complet (aucune case vide)
+     * valide la carte (js/cartes-lecon.js) ; la correction se montre quand
+     * tout est juste, ou au 2e essai complet.
+     */
+    function verrouiller(exercice, details, essaisMax) {
+        var essais = 0;
+        if (!LIBRE) { details.classList.add('ac-verrou'); }
+        return function (complet, juste) {
+            if (!complet) { return; }
+            essais++;
+            exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
+            if (juste || (essaisMax && essais >= essaisMax)) { details.classList.remove('ac-verrou'); }
+        };
     }
 
     /* ============================================================
@@ -234,9 +262,13 @@
         barre.appendChild(verifier);
         barre.appendChild(bilan);
         details.insertAdjacentElement('beforebegin', barre);
+        // Un trou resté tel quel se corrige encore avec la correction : pas de verrou.
+        var resteDesTrous = Array.prototype.some.call(exercice.querySelectorAll('.trou'), function (t) { return !details.contains(t); });
+        var essai = resteDesTrous
+            ? function () { exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true })); }
+            : verrouiller(exercice, details, 2);
 
         function verifierTout() {
-            exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
             var justes = 0, vides = 0;
             cases.forEach(function (c) {
                 c.champ.classList.remove('juste', 'faux');
@@ -251,6 +283,7 @@
                 if (ok) { justes++; }
             });
             var total = cases.length;
+            essai(!vides, justes === total);
             bilan.className = 'ac-retour ' + (justes === total ? 'juste' : 'faux');
             bilan.textContent = justes === total
                 ? '✓ Tout est juste, bravo !'
@@ -418,9 +451,7 @@
         if (exercice.dataset.actif || exercice.querySelector('.trou, .ac-champ, input, textarea, select')) { return; }
         var details = exercice.querySelector(':scope > details');
         if (!details) { return; }
-        // Dessiner, construire, rédiger, jouer une scène : ça se fait sur le cahier.
         var titre = exercice.querySelector('h3, h4');
-        if (titre && /construi|dessin|trace|r[ée]dige|à toi|prépare|role play|play the/i.test(titre.textContent)) { return; }
         var enonces = Array.prototype.filter.call(exercice.querySelectorAll('li'), function (l) {
             return !details.contains(l) && !l.closest('.aide-memoire') && !l.querySelector('li');
         });
@@ -445,6 +476,14 @@
             if (choix.length < 2 || choix.length > 4 || (choix.length === lignes.length && !question)) { choix = []; }
         }
 
+        // Des réponses en lettres (« 1 → b », « d, e ») : écrire toutes les lettres ne passe pas.
+        var lettres = [];
+        lignes.forEach(function (l) {
+            l.enLettres = l.cles.every(function (g) { return g.every(function (c) { return c.mots.length === 1 && /^[a-z]$/.test(c.mots[0]); }); });
+            if (!l.enLettres) { return; }
+            l.cles.forEach(function (g) { g.forEach(function (c) { if (lettres.indexOf(c.mots[0]) === -1) { lettres.push(c.mots[0]); } }); });
+        });
+
         exercice.dataset.actif = '1';
         lignes.forEach(function (l, k) {
             var c = champ('Ta réponse, ligne ' + (k + 1));
@@ -462,6 +501,7 @@
         barre.appendChild(verifier);
         barre.appendChild(bilan);
         details.insertAdjacentElement('beforebegin', barre);
+        var essai = verrouiller(exercice, details, 2);
 
         function noter(l) {
             var valeur = l.champ.value;
@@ -483,12 +523,17 @@
                 var autre = choix.some(function (m) { return m !== attendu && motPresent(m, donnes); });
                 if (autre) { return 'faux'; }
             }
+            if (l.enLettres) {
+                var attendues = [];
+                l.cles.forEach(function (g) { g.forEach(function (c) { attendues.push(c.mots[0]); }); });
+                var enTrop = donnes.some(function (m) { return lettres.indexOf(m) !== -1 && attendues.indexOf(m) === -1; });
+                if (enTrop) { return 'faux'; }
+            }
             if (trouves >= seuil(l.cles.length)) { return 'juste'; }
             return trouves > 0 ? 'presque' : 'faux';
         }
 
         function verifierTout() {
-            exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
             var justes = 0, presque = 0, vides = 0;
             lignes.forEach(function (l) {
                 l.champ.classList.remove('juste', 'faux', 'presque');
@@ -500,6 +545,7 @@
             });
             var total = lignes.length;
             var faux = total - justes - presque - vides;
+            essai(!vides, justes === total);
             bilan.className = 'ac-retour ' + (justes === total ? 'juste' : 'faux');
             bilan.textContent = justes === total
                 ? '✓ Tout est juste, bravo !'
@@ -517,6 +563,87 @@
     }
 
     /* ============================================================
+       4. Les exercices de rédaction : une zone de texte par étape
+       ============================================================
+       Demandé le 29/11 : Karniella rédige dans la page, elle ne lit pas
+       seulement l'exemple. Le texte est personnel : on ne vérifie que sa
+       longueur, étape par étape. L'exemple s'ouvre quand tout est écrit. */
+
+    function activerRedaction(exercice, rang) {
+        if (exercice.dataset.actif) { return; }
+        var liste = exercice.querySelector(':scope > ol.redaction');
+        if (!liste) { return; }
+        var details = exercice.querySelector(':scope > details');
+        var etapes = Array.prototype.slice.call(liste.querySelectorAll(':scope > li'));
+        if (!etapes.length) { return; }
+        exercice.dataset.actif = '1';
+
+        var cle = 'karniella-redaction:' + window.location.pathname.split('/').pop().replace(/\.html$/, '') + ':' + rang;
+        var garde = [];
+        try { garde = JSON.parse(window.localStorage.getItem(cle)) || []; } catch (err) { garde = []; }
+
+        var zones = etapes.map(function (li, k) {
+            var z = creer('textarea', 'ac-champ ac-redaction');
+            z.rows = 3;
+            z.spellcheck = false;
+            z.placeholder = 'Écris ici';
+            z.setAttribute('aria-label', 'Ton texte, étape ' + (k + 1));
+            z.value = typeof garde[k] === 'string' ? garde[k] : '';
+            li.appendChild(z);
+            return { champ: z, minimum: parseInt(li.getAttribute('data-mots'), 10) || 6 };
+        });
+
+        var barre = creer('div', 'ac-barre');
+        var verifier = creer('button', 'ac-verifier', 'Vérifier mon texte');
+        verifier.type = 'button';
+        var bilan = creer('p', 'ac-retour');
+        bilan.setAttribute('role', 'status');
+        barre.appendChild(verifier);
+        barre.appendChild(bilan);
+        var entier = creer('div', 'ac-texte-entier');
+        entier.hidden = true;
+        liste.insertAdjacentElement('afterend', barre);
+        barre.insertAdjacentElement('afterend', entier);
+        var essai = details ? verrouiller(exercice, details, 0) : function (complet) {
+            if (complet) { exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true })); }
+        };
+
+        function compter(texte) { return texte.trim().split(/\s+/).filter(Boolean).length; }
+
+        function verifierTout() {
+            var vides = 0, courtes = [];
+            zones.forEach(function (z, k) {
+                z.champ.classList.remove('juste', 'presque');
+                var n = compter(z.champ.value);
+                if (!n) { vides++; return; }
+                if (n < z.minimum) { courtes.push(k + 1); z.champ.classList.add('presque'); return; }
+                z.champ.classList.add('juste');
+            });
+            var fini = !vides && !courtes.length;
+            essai(fini, fini);
+            bilan.className = 'ac-retour ' + (fini ? 'juste' : 'faux');
+            entier.hidden = !fini;
+            if (!fini) {
+                bilan.textContent = (vides ? 'Remplis les cases vides. ' : '') +
+                    (courtes.length ? 'Orange : écris une phrase plus longue (étape ' + courtes.join(', ') + '). ' : '') +
+                    'Puis vérifie encore.';
+                return;
+            }
+            bilan.textContent = '✓ Ton texte est écrit, bravo !';
+            entier.textContent = '';
+            entier.appendChild(creer('p', 'ac-texte-titre', '📓 Ton texte en entier. Relis-le, puis recopie-le dans ton cahier.'));
+            zones.forEach(function (z) { entier.appendChild(creer('p', '', z.champ.value.trim())); });
+        }
+        verifier.addEventListener('click', verifierTout);
+        zones.forEach(function (z) {
+            z.champ.addEventListener('input', function () {
+                z.champ.classList.remove('juste', 'presque');
+                try { window.localStorage.setItem(cle, JSON.stringify(zones.map(function (a) { return a.champ.value; }))); } catch (err) { /* pas de mémoire : tant pis */ }
+            });
+        });
+    }
+
+    /* ============================================================
        Démarrage
        ============================================================ */
 
@@ -524,6 +651,7 @@
         var exercices = document.querySelectorAll('.exercice');
         for (var i = 0; i < exercices.length; i++) {
             try { activerExercice(exercices[i]); } catch (err) { /* cet exercice reste comme avant */ }
+            try { activerRedaction(exercices[i], i + 1); } catch (err) { /* cet exercice reste comme avant */ }
             try { activerPhrases(exercices[i]); } catch (err) { /* cet exercice reste comme avant */ }
         }
 
