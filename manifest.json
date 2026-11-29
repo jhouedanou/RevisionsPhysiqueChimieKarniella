@@ -2,8 +2,14 @@
     "name": "Révisions Karniella",
     "short_name": "Karniella",
     "description": "Site de révisions scolaires pour Karniella - Mathématiques, Physique, SVT et plus",
+    "id": "/",
     "start_url": "/",
-    "display": "standalone",
+    "scope": "/",
+    "display": "fullscreen",
+    "display_override": [
+        "fullscreen",
+        "standalone"
+    ],
     "background_color": "#FBF7F8",
     "theme_color": "#B9366C",
     "orientation": "portrait-primary",

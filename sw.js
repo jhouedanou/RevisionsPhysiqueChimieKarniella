@@ -10,7 +10,7 @@
 // Seules les images et les polices, qui ne changent jamais, restent
 // « cache d'abord ».
 
-const CACHE_NAME = 'karniella-cache-v91';
+const CACHE_NAME = 'karniella-cache-v92';
 const DATA_CACHE_NAME = 'karniella-data-v1';
 
 // Au-delà, on sert la copie en cache (si on en a une) et le réseau continue
@@ -66,6 +66,8 @@ const FILES_TO_CACHE = [
     '/js/theme.js',
     '/js/coquille.js',
     '/js/relance.js',
+    '/js/plein-ecran.js',
+    '/js/pwa-install.js',
     '/js/traduction.js',
     '/js/xp.js',
     '/js/boutique.js',
