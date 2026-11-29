@@ -1,6 +1,6 @@
 /**
- * relance.js — Karniella ne fait plus rien depuis 5 minutes : Aya la ramène
- * à son exercice (demandé le 29/11).
+ * relance.js — Karniella ne fait plus rien depuis 1 minute : Aya la ramène
+ * à son exercice (demandé le 29/11 ; d'abord 5 minutes, puis 1 minute).
  *
  * Chargé par js/coquille.js sur toutes les pages : aucune page à modifier.
  *
@@ -11,9 +11,9 @@
  * Trois paliers, toujours doux (pas de rouge, pas de clignotement, un seul
  * petit son coupable avec le bouton du son). Jamais de pause : le seul bouton
  * la ramène à ce qu'elle doit faire.
- *   5 min  : Aya au milieu de l'écran, « Tu es là ? », un gros bouton.
- *   7 min  : l'écran s'assombrit, une seule consigne, un seul bouton.
- *   10 min : « Je t'attends » ; le petit son revient toutes les 5 minutes.
+ *   1 min : Aya au milieu de l'écran, « Tu es là ? », un gros bouton.
+ *   2 min : l'écran s'assombrit, une seule consigne, un seul bouton.
+ *   3 min : « Je t'attends » ; le petit son revient chaque minute.
  * Le bouton dit où il mène (« Retour à mon exercice », « Retour à ma
  * question »…) : la case vide, la question du quiz ou la carte en cours
  * s'allume. Sur une page sans leçon, il ramène à la dernière leçon ouverte.
@@ -30,8 +30,8 @@
 
     if (window.KarniellaRelance) { return; }
 
-    var PALIERS = [5 * 60, 7 * 60, 10 * 60];   // en secondes d'inactivité
-    var RAPPEL = 5 * 60;                       // après le dernier palier, le son revient
+    var PALIERS = [60, 2 * 60, 3 * 60];   // en secondes d'inactivité
+    var RAPPEL = 60;                      // après le dernier palier, le son revient
     var TIC = 5000;
     var XP_REPRISE = 2, XP_MAX_JOUR = 3;
     var CLE_JOURNAL = 'karniella-relances';

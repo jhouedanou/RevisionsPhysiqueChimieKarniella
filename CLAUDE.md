@@ -115,12 +115,12 @@ est dans la section « Écrire simple » ci-dessous.
   dans `docs/sources/`. Ajouter à l'interro des questions sur le cahier et
   mettre sa `date` au jour de l'ajout.
 
-## Relance après 5 minutes sans rien faire
+## Relance après 1 minute sans rien faire
 
 Demandé le 29/11 : Karniella reste parfois sans rien faire devant l'écran.
 `js/relance.js` (chargé par `js/coquille.js`, sur toutes les pages) : après
-5 min, Aya demande « Tu es là ? » ; à 7 min l'écran s'assombrit ; à 10 min
-« Je t'attends ». **Jamais de pause** : le seul bouton la ramène à son
+1 min, Aya demande « Tu es là ? » ; à 2 min l'écran s'assombrit ; à 3 min
+« Je t'attends », puis le petit son revient chaque minute. **Jamais de pause** : le seul bouton la ramène à son
 exercice (la case vide, la question du quiz, la carte en cours). Doux et
 prévisible : pas de rouge, pas de clignotement, un petit son coupable. Chaque
 relance part dans le suivi (type `relance`, `supabase/suivi.sql`). Pour
