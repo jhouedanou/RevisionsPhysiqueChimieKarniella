@@ -6,7 +6,8 @@
  *
  * Le mode sombre est désactivé (demandé le 15/11) : le site est toujours en
  * clair, même si l'appareil est en sombre, et le bouton 🌙 n'existe plus.
- * Seuls les thèmes foncés achetés dans la boutique gardent leurs couleurs.
+ * Les thèmes foncés de la boutique sont retirés aussi (29/11) : il ne reste
+ * que des thèmes clairs.
  */
 (function () {
     'use strict';
@@ -24,15 +25,11 @@
         try { window.localStorage.setItem(cle, valeur); } catch (err) { /* choix oublié au rechargement */ }
     }
 
-    /* Les thèmes de la boutique. Ceux « de jour » gardent le mode clair,
-       les autres imposent le sombre (leurs surfaces sont foncées). */
+    /* Les thèmes de la boutique : tous clairs. Un ancien thème foncé acheté
+       n'est plus reconnu : le site reste dans ses couleurs de base. */
     var SKINS = {
-        'theme-cyberpunk-rose': { valeur: 'cyberpunk-rose', clair: false },
-        'theme-espace-profond': { valeur: 'espace-profond', clair: false },
-        'theme-foret-enchantee': { valeur: 'foret-enchantee', clair: false },
         'theme-ocean': { valeur: 'ocean', clair: true },
-        'theme-bonbon': { valeur: 'bonbon', clair: true },
-        'theme-or-royal': { valeur: 'or-royal', clair: false }
+        'theme-bonbon': { valeur: 'bonbon', clair: true }
     };
 
     /** Le thème acheté et activé dans la boutique (js/xp.js), ou null. */
@@ -48,7 +45,7 @@
     }
 
     function estSombre() {
-        // Plus de mode sombre : seul un thème foncé de la boutique assombrit le site.
+        // Plus de mode sombre, plus de thème foncé : toujours faux aujourd'hui.
         var skin = skinActif();
         return skin ? !skin.clair : false;
     }

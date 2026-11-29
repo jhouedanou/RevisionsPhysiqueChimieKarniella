@@ -131,7 +131,7 @@ essayer : `KarniellaRelance.essayer(0)` (ou 1, 2) dans la console.
 Demandé le 29/11.
 - **Toujours clair par défaut** : `color-scheme: only light` (css/theme.css et
   la balise posée par js/theme.js) interdit au navigateur d'assombrir le site
-  tout seul. Seul un thème foncé de la boutique l'assombrit.
+  tout seul. La boutique n'a plus de thème foncé (retirés le 29/11).
 - **Plein écran** : l'app installée s'ouvre en plein écran (`manifest.json`,
   `display: fullscreen`). Dans le navigateur, `js/plein-ecran.js` (chargé par
   js/coquille.js) le redemande au premier toucher de chaque page. Rien sur
@@ -241,7 +241,8 @@ du cours, et un schéma dans chaque exercice qui parle d'un montage.
   `viewBox`, `role="img"` et `aria-label` sur le `<svg>`.
 - **Le mode sombre est désactivé** (demandé le 15/11) : le site est toujours
   en clair, sans bouton 🌙 (`js/theme.js`). Ne pas le remettre. Les thèmes
-  foncés de la boutique existent encore, donc la règle des couleurs reste.
+  foncés de la boutique sont retirés aussi (29/11). La règle des couleurs
+  reste : les thèmes clairs de la boutique changent les variables.
 - Couleurs : traits en `stroke="currentColor"`, texte sans `fill`
   (la classe `.schema` le met en `currentColor`), accents avec les variables
   du thème (`var(--rose)`, `var(--boite-exemple-texte)`…). Jamais de
