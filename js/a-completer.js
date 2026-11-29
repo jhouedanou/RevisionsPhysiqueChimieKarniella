@@ -451,9 +451,7 @@
         if (exercice.dataset.actif || exercice.querySelector('.trou, .ac-champ, input, textarea, select')) { return; }
         var details = exercice.querySelector(':scope > details');
         if (!details) { return; }
-        // Dessiner, construire, rédiger, jouer une scène : ça se fait sur le cahier.
         var titre = exercice.querySelector('h3, h4');
-        if (titre && /construi|dessin|trace|r[ée]dige|à toi|prépare|role play|play the/i.test(titre.textContent)) { return; }
         var enonces = Array.prototype.filter.call(exercice.querySelectorAll('li'), function (l) {
             return !details.contains(l) && !l.closest('.aide-memoire') && !l.querySelector('li');
         });
