@@ -86,13 +86,14 @@
        ============================================================ */
 
     var enCours = false;
+    var uneParUne = 0;    // après un lot refusé : ses lignes repartent une par une
 
     function envoyer(sortie) {
         if (!actif() || enCours || typeof window.fetch !== 'function') { return; }
         if (navigator.onLine === false) { return; }
         var file = lireFile();
         if (!file.length) { return; }
-        var lot = file.slice(0, 50);
+        var lot = file.slice(0, uneParUne > 0 ? 1 : 50);
         var id = appareil();
         var lignes = lot.map(function (l) {
             return {
@@ -115,10 +116,15 @@
             body: JSON.stringify(lignes)
         }).then(function (r) {
             enCours = false;
-            // 4xx : ligne refusée par la base (trop longue…) — inutile de la renvoyer sans fin.
-            if (r.ok || (r.status >= 400 && r.status < 500)) {
+            var refus = r.status >= 400 && r.status < 500;
+            // Un lot refusé : une seule ligne fautive (trop longue, type inconnu
+            // de la base) ne doit pas emporter les autres. On les renvoie une par une.
+            if (refus && lot.length > 1) { uneParUne = lot.length; envoyer(sortie); return; }
+            if (uneParUne > 0) { uneParUne--; }
+            // 4xx sur une ligne seule : refusée par la base — inutile de la renvoyer sans fin.
+            if (r.ok || refus) {
                 ecrireFile(lireFile().slice(lot.length));
-                if (r.ok && lireFile().length) { envoyer(); }
+                if (lireFile().length) { envoyer(sortie); }
             }
         }).catch(function () { enCours = false; /* hors ligne : on réessaiera */ });
     }
