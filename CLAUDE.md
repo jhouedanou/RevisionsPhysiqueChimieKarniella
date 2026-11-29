@@ -77,6 +77,15 @@ est dans la section « Écrire simple » ci-dessous.
     réponse est juste si les **mots clés** de la correction y sont : mettre
     ces mots en `<strong>` dans la correction (sinon le script devine). En
     français et en anglais, une réponse d'un seul mot doit être bien écrite.
+  - un **exercice de rédaction** (demandé le 29/11) : jamais un exemple à lire
+    seulement. Écrire les étapes dans `<ol class="redaction">`, une par `<li>` :
+    une zone de texte s'ajoute sous chaque étape. Une étape est faite avec
+    6 mots (`data-mots="10"` pour en demander plus). À la fin, son texte
+    s'affiche en entier, à recopier dans le cahier.
+  - **La correction s'ouvre après l'essai** (demandé le 29/11) : dans un
+    exercice actif, « Voir la correction » ou « Voir un exemple » reste caché.
+    Il se montre quand tout est juste, ou au 2e essai avec toutes les cases
+    remplies. En rédaction : quand toutes les étapes sont écrites.
   Préférer des exercices à trous avec des réponses d'un à trois mots : ce sont
   ceux qui deviennent actifs.
 - **Le quiz** (demandé le 15/11, `js/section-quiz.js`) : pendant le quiz, la

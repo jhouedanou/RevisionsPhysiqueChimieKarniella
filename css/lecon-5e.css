@@ -1123,6 +1123,13 @@ html.cartes-ouvertes { overflow: hidden; }
 .ac-champ.faux { border-color: var(--erreur-bord); background: var(--erreur-fond); color: var(--erreur-texte); }
 /* Une case par ligne, corrigée par mots clés ; orange : il manque un mot clé. */
 .ac-phrase { display: block; width: 100%; max-width: 520px; box-sizing: border-box; margin: 4px 0 6px; }
+/* Rédaction : une zone de texte par étape, puis le texte en entier. */
+.ac-redaction { display: block; width: 100%; box-sizing: border-box; min-height: 84px; margin: 6px 0 10px; padding: 8px 10px; font-weight: 600; line-height: 1.5; resize: vertical; }
+.ac-texte-entier { margin: 10px 0; padding: 10px 14px; border: 2px solid var(--succes-bord); border-radius: 14px; background: var(--succes-fond); color: var(--succes-texte); }
+.ac-texte-entier p { margin: 0 0 6px; }
+.ac-texte-titre { font-weight: 800; }
+/* La correction d'un exercice actif s'ouvre après l'essai (à l'impression, elle reste). */
+@media screen { .exercice > details.ac-verrou { display: none; } }
 .ac-champ.presque { border-color: var(--boite-important-bord); background: var(--boite-important); color: var(--boite-important-texte); }
 .ac-verifier, .ac-option {
     min-height: 44px;

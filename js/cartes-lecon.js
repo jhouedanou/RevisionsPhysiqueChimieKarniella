@@ -143,7 +143,8 @@
             var details = el.querySelector('details');
             var actif = el.querySelector('.ac-verifier');
             return {
-                consigne: actif ? '✍️ Remplis les cases et vérifie pour continuer.' : '✍️ Cherche, puis ouvre la correction pour continuer.',
+                consigne: el.querySelector('.ac-redaction') ? '✍️ Écris chaque étape, puis vérifie pour continuer.'
+                    : actif ? '✍️ Remplis les cases et vérifie pour continuer.' : '✍️ Cherche, puis ouvre la correction pour continuer.',
                 attendre: function (fait) {
                     var une = false;
                     function ok() { if (!une) { une = true; fait(); } }
