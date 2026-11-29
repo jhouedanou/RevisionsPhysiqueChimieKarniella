@@ -110,6 +110,11 @@
             note(1568, 0, 0.12, { volume: 0.18 });
             note(2093, 0.09, 0.3, { volume: 0.16 });
         },
+        // Aya appelle Karniella après 5 minutes sans rien faire (js/relance.js) : doux, deux notes
+        appel: function () {
+            note(660, 0, 0.5, { volume: 0.1, attaque: 0.04 });
+            note(880, 0.32, 0.6, { volume: 0.08, attaque: 0.04 });
+        },
         // Son remis
         clic: function () {
             note(300, 0, 0.09, { type: 'square', vers: 180, volume: 0.12 });

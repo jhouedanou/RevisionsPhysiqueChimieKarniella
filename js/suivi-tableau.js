@@ -179,13 +179,14 @@
         var d7 = maintenant - 7 * JOUR_MS;
         var d30 = maintenant - 30 * JOUR_MS;
 
-        var jours7 = {}, jours30 = {}, temps7 = 0, quiz7 = 0, somme7 = 0;
+        var jours7 = {}, jours30 = {}, temps7 = 0, quiz7 = 0, somme7 = 0, relances7 = 0, inactif7 = 0;
         L.forEach(function (l) {
             var t = dateDe(l).getTime();
             if (t >= d30) { jours30[cleJour(dateDe(l))] = true; }
             if (t < d7) { return; }
             jours7[cleJour(dateDe(l))] = true;
             if (l.type === 'temps') { temps7 += l.duree || 0; }
+            if (l.type === 'relance') { relances7 += 1; inactif7 += l.duree || 0; }
         });
         quizUniques(L).forEach(function (q) {
             if (dateDe(q).getTime() >= d7 && q.total) { quiz7 += 1; somme7 += q.score / q.total; }
@@ -197,7 +198,8 @@
             [Object.keys(jours7).length + ' / 7', 'Jours actifs cette semaine'],
             [duree(temps7), 'Temps passé (7 jours)'],
             [quiz7 ? quiz7 + ' · ' + Math.round(100 * somme7 / quiz7) + ' %' : '0', 'Quiz finis (7 jours) · moyenne'],
-            [Object.keys(jours30).length + ' / 30', 'Jours actifs sur 30 jours']
+            [Object.keys(jours30).length + ' / 30', 'Jours actifs sur 30 jours'],
+            [relances7 ? relances7 + ' · ' + duree(inactif7) : '0', 'Relances d\'Aya (7 jours) · temps sans rien faire']
         ];
         tuiles.forEach(function (t) {
             var d = el('div', 'tuile');
@@ -375,13 +377,15 @@
         zone.appendChild(ul);
     }
 
-    var TYPES = { visite: '📖 A ouvert', temps: '⏱️ Est restée', quiz: '🎯 Quiz', question: '💬 Question au chat' };
+    var TYPES = { visite: '📖 A ouvert', temps: '⏱️ Est restée', quiz: '🎯 Quiz', question: '💬 Question au chat', relance: '🐴 Relancée par Aya' };
 
     function rendreJournal(L) {
         var rangees = L.slice(0, 60).map(function (l) {
             var detail = '';
             if (l.type === 'temps') { detail = duree(l.duree); }
             if (l.type === 'quiz') { detail = (l.score || 0) + '/' + (l.total || 0); }
+            // js/relance.js : `duree` sans rien faire, `score` le palier (1 à 3).
+            if (l.type === 'relance') { detail = 'inactive ' + duree(l.duree) + (l.score > 1 ? ' · alerte ' + l.score : ''); }
             return [heure(dateDe(l)), TYPES[l.type] || l.type, nomPage(l.page), detail];
         });
         tableau($('journal'), [['Quand'], ['Quoi'], ['Page'], ['', true]], rangees, 'Rien pour l\'instant : elle n\'a pas encore utilisé l\'app depuis la mise en route du suivi.');

@@ -408,6 +408,77 @@ main.content > .kv-reglage { margin: 0 0 14px; }
     .tab-button.active { border-color: transparent; }
 }
 
+/* Les sous-chapitres de l'étape ouverte, sous son bouton (js/cartes-lecon.js).
+   Sur téléphone, les étapes sont une rangée de puces : pas de place. */
+.parcours-sous { display: none; }
+
+@media (min-width: 900px) {
+    .tab-button.active + .parcours-sous {
+        display: block;
+        list-style: none;
+        margin: 2px 0 6px 20px;
+        padding: 2px 0;
+        border-left: 2px solid var(--l5-bord);
+    }
+    .sous-chapitre { position: relative; }
+    .sous-lien {
+        display: block;
+        width: 100%;
+        padding: 5px 8px 5px 16px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--doux);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: left;
+        cursor: pointer;
+    }
+    /* Un rond sur le trait : vide, coché une fois lu, plein pour celui en cours. */
+    .sous-lien::before {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: 8px;
+        width: 14px;
+        height: 14px;
+        box-sizing: border-box;
+        border-radius: 999px;
+        border: 2px solid var(--l5-bord);
+        background: var(--surface);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 900;
+        line-height: 10px;
+        text-align: center;
+    }
+    .sous-texte {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .sous-lien:hover { background: var(--l5-pale); color: var(--l5-rose); }
+    .sous-lien:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+    .sous-chapitre.lu .sous-lien { color: var(--l5-encre); }
+    .sous-chapitre.lu .sous-lien::before { content: "✓"; background: var(--succes-bord); border-color: var(--succes-bord); }
+    .sous-chapitre.ici .sous-lien { background: var(--l5-pale); color: var(--l5-rose); font-weight: 800; }
+    .sous-chapitre.ici .sous-lien::before { background: var(--l5-fort); border-color: var(--l5-fort); }
+    .sous-chapitre.ferme .sous-lien { opacity: .55; cursor: not-allowed; }
+    .sous-chapitre.ferme .sous-lien:hover { background: transparent; color: var(--doux); }
+    .sous-chapitre.ferme .sous-texte::after { content: " 🔒"; font-size: 11px; }
+
+    /* Avec les sous-chapitres, le parcours peut dépasser l'écran : il défile. */
+    .tabs {
+        max-height: calc(100vh - var(--coquille-hauteur, 0px) - 28px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+}
+
 .content { max-width: 1120px; width: 100%; margin: 0 auto; padding: 16px; }
 @media (min-width: 900px) { .content { padding: 10px 0 16px; max-width: none; } }
 
@@ -1050,6 +1121,9 @@ html.cartes-ouvertes { overflow: hidden; }
 .ac-champ:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .ac-champ.juste { border-color: var(--succes-bord); background: var(--succes-fond); color: var(--succes-texte); }
 .ac-champ.faux { border-color: var(--erreur-bord); background: var(--erreur-fond); color: var(--erreur-texte); }
+/* Une case par ligne, corrigée par mots clés ; orange : il manque un mot clé. */
+.ac-phrase { display: block; width: 100%; max-width: 520px; box-sizing: border-box; margin: 4px 0 6px; }
+.ac-champ.presque { border-color: var(--boite-important-bord); background: var(--boite-important); color: var(--boite-important-texte); }
 .ac-verifier, .ac-option {
     min-height: 44px;
     padding: 6px 16px;

@@ -10,7 +10,7 @@ create extension if not exists pgcrypto with schema extensions;
 create table if not exists public.activite (
     id          bigint generated always as identity primary key,
     appareil    text not null check (char_length(appareil) between 4 and 64),
-    type        text not null check (type in ('visite', 'temps', 'quiz', 'question')),
+    type        text not null check (type in ('visite', 'temps', 'quiz', 'question', 'relance')),
     page        text check (char_length(page) <= 120),
     matiere     text check (char_length(matiere) <= 40),
     score       int  check (score between 0 and 1000),
@@ -24,6 +24,24 @@ create table if not exists public.activite (
 );
 
 create index if not exists activite_cree_le on public.activite (cree_le desc);
+
+-- 29/11 : « relance » (js/relance.js) — Aya l'a relancée après 5 minutes sans
+-- rien faire : `score` = l'alerte (1 à 3), `duree` = secondes sans rien faire.
+-- Pour une table déjà créée : on retire l'ancienne règle sur `type`, quel que
+-- soit son nom, puis on pose la nouvelle.
+do $$
+declare c record;
+begin
+    for c in
+        select conname from pg_constraint
+        where conrelid = 'public.activite'::regclass and contype = 'c'
+          and pg_get_constraintdef(oid) like '%visite%'
+    loop
+        execute format('alter table public.activite drop constraint %I', c.conname);
+    end loop;
+end $$;
+alter table public.activite add constraint activite_type_check
+    check (type in ('visite', 'temps', 'quiz', 'question', 'relance'));
 
 alter table public.activite enable row level security;
 

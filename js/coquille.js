@@ -108,6 +108,16 @@
     }
     chargerJeu();
 
+    /** Aya relance Karniella après 5 minutes sans rien faire (js/relance.js). */
+    function chargerRelance() {
+        if (window.KarniellaRelance) { return; }
+        var script = document.createElement('script');
+        script.src = RACINE + 'js/relance.js';
+        script.defer = true;
+        document.head.appendChild(script);
+    }
+    chargerRelance();
+
     var jeuBranche = false;
 
     /** Appelé à l'arrivée de js/jeu.js et à la construction de la barre : le premier des deux attend l'autre. */
