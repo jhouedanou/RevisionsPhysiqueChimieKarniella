@@ -23,7 +23,9 @@ est dans la section « Écrire simple » ci-dessous.
   titre, et chaque schéma dans sa propre `<figure>` ou son propre
   `<div class="schema-interactif">`, jamais dans un encadré de texte.**
   `?libre=1` dans l'adresse ouvre tout (pour un adulte) ; `data-cartes="non"`
-  sur une `<section>` la laisse en une page.
+  sur une `<section>` la laisse en une page. Les `<h3>` d'un onglet sont aussi
+  ses **sous-chapitres** dans le parcours, à gauche (demandé le 29/11) :
+  des titres courts, et jamais un `<h3>` de notion dans un encadré.
 
 - Modèle de page : une leçon existante de la même matière dans `5e/`
   (même `<head>`, `<body class="lecon-5e" data-matiere="…">`, onglets

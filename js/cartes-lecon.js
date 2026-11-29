@@ -17,6 +17,10 @@
  * questions dont la notion est cette partie) : il faut une bonne réponse.
  * La partie suivante et le quiz ne s'ouvrent qu'après.
  *
+ * Sur grand écran, le parcours (à gauche) liste sous l'étape ouverte ses
+ * sous-chapitres : les titres <h3> de l'onglet. Un clic mène à la carte du
+ * titre, si elle est déjà atteinte.
+ *
  * Une partie déjà lue (js/progression.js) ou terminée reste libre : on s'y
  * promène sans minuteur. `?libre=1` dans l'adresse ouvre tout (pour un adulte).
  * `data-cartes="non"` sur une <section> la laisse en une page.
@@ -308,6 +312,7 @@
         }
 
         function rendre() {
+            if (partie.majSous) { partie.majSous(); }
             var n = partie.cartes.length, i = partie.position, carte = partie.cartes[i];
             partie.cartes.forEach(function (c, k) { c.el.classList.toggle('active', k === i); });
             Array.prototype.forEach.call(points.children, function (p, k) {
@@ -460,6 +465,96 @@
     }
 
     /* ============================================================
+       Les sous-chapitres dans le parcours
+       ============================================================
+       Sous l'étape ouverte, le parcours (à gauche, sur grand écran) liste ses
+       sous-chapitres : les titres <h3> de l'onglet (hors encadrés). Un
+       sous-chapitre déjà atteint s'ouvre d'un clic ; les suivants restent
+       fermés (🔒) tant que les cartes d'avant ne sont pas lues. */
+
+    function texteTitre(h) {
+        if (h.classList.contains('exemples-titre')) { return '💡 Exemples'; }
+        return h.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    /** Garde le sous-chapitre en cours visible quand le parcours défile. */
+    function garderVisible(li) {
+        var groupe = li.closest('.tabs');
+        if (!groupe || groupe.scrollHeight <= groupe.clientHeight + 1) { return; }
+        var g = groupe.getBoundingClientRect(), r = li.getBoundingClientRect();
+        if (!r.height) { return; }
+        if (r.top < g.top + 8) { groupe.scrollTop -= g.top + 8 - r.top; }
+        else if (r.bottom > g.bottom - 8) { groupe.scrollTop += r.bottom - g.bottom + 8; }
+    }
+
+    function poserSous(partie) {
+        if (partie.quiz) { return; }
+        var titres = Array.prototype.filter.call(partie.section.querySelectorAll('h3'), function (h) {
+            return !h.closest('[class*="-box"], details, .carte-passage, .section-quiz, [id^="quiz"]');
+        });
+        if (!titres.length) { return; }
+
+        var liste = creer('ol', 'parcours-sous');
+        liste.setAttribute('aria-label', 'Sous-chapitres de « ' + partie.nom + ' »');
+        var avecCartes = partie.cartes && partie.cartes.length > 0;
+        var items = titres.map(function (h) {
+            var rang = -1;
+            if (avecCartes) {
+                for (var k = 0; k < partie.cartes.length; k++) { if (partie.cartes[k].el.contains(h)) { rang = k; break; } }
+            }
+            var li = creer('li', 'sous-chapitre');
+            var b = creer('button', 'sous-lien');
+            b.type = 'button';
+            var texte = texteTitre(h);
+            b.title = texte;
+            b.appendChild(creer('span', 'sous-texte', texte));
+            li.appendChild(b);
+            liste.appendChild(li);
+            var item = { titre: h, rang: rang, li: li, bouton: b };
+            b.addEventListener('click', function () { allerSous(partie, item); });
+            return item;
+        });
+        partie.bouton.parentNode.insertBefore(liste, partie.bouton.nextSibling);
+        partie.sous = items;
+
+        if (!avecCartes) { return; }
+        // Les cartes du cours seulement : la question de passage n'a pas de titre ici.
+        var fin = partie.cartes.length;
+        partie.majSous = function () {
+            var libre = partie.faite || LIBRE;
+            var ici = null;
+            items.forEach(function (it, j) {
+                if (it.rang !== -1 && it.rang <= partie.position) { ici = it; }
+                var suivant = j + 1 < items.length ? items[j + 1].rang : fin;
+                it.ferme = !libre && it.rang > partie.acquises;
+                it.lu = libre || (suivant !== -1 && partie.acquises >= suivant);
+            });
+            items.forEach(function (it) {
+                it.li.classList.toggle('ferme', it.ferme);
+                it.li.classList.toggle('lu', it.lu && it !== ici);
+                it.li.classList.toggle('ici', it === ici);
+                if (it === ici) { it.bouton.setAttribute('aria-current', 'step'); } else { it.bouton.removeAttribute('aria-current'); }
+                if (it.ferme) { it.bouton.setAttribute('aria-disabled', 'true'); } else { it.bouton.removeAttribute('aria-disabled'); }
+            });
+            if (ici) { garderVisible(ici.li); }
+        };
+        partie.majSous();
+    }
+
+    function allerSous(partie, item) {
+        // L'étape doit être ouverte (un clic ailleurs a pu en ouvrir une autre).
+        if (!partie.bouton.classList.contains('active')) { partie.bouton.click(); }
+        if (!partie.bouton.classList.contains('active')) { return; }
+        if (item.ferme) { dire('🔒 Lis d\'abord les cartes d\'avant.'); return; }
+        if (item.rang !== -1 && partie.aller) { partie.aller(item.rang); return; }
+        // Une partie sans cartes : on descend jusqu'au titre.
+        var fixe = document.querySelector('.coquille-barre');
+        var haut = item.titre.getBoundingClientRect().top + window.pageYOffset - (fixe ? fixe.offsetHeight : 0) - 16;
+        var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, haut), behavior: doux ? 'smooth' : 'auto' });
+    }
+
+    /* ============================================================
        Démarrage
        ============================================================ */
 
@@ -483,6 +578,7 @@
             monter(p);
             if (p.faite) { p.section.classList.add('partie-faite'); }
         });
+        parties.forEach(poserSous);
         majVerrous();
         // Arrivée par un lien sur une partie encore fermée : on revient à celle à faire.
         var blocage = premiereAFaire(), ouverte = document.querySelector('.tab-content.active');
