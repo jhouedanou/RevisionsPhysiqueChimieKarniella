@@ -1,7 +1,7 @@
 {
   "lecon": "anglais-unit3-time-is-money",
   "matiere": "anglais",
-  "date": "2026-11-27",
+  "date": "2026-12-04",
   "restitution": [
     {
       "question": "Traduis en anglais : Quelle heure est-il ?",
@@ -54,6 +54,18 @@
     {
       "question": "Quand dit-on « past » et quand dit-on « to » ?",
       "reponse": "On dit past jusqu'à la demie, et to après la demie, avec l'heure qui arrive."
+    },
+    {
+      "question": "Traduis en anglais : Dépêche-toi !",
+      "reponse": "Hurry up!",
+      "accepte": [
+        "hurry up"
+      ],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Que veut dire « Time is money » ?",
+      "reponse": "Le temps, c'est de l'argent : il ne faut pas perdre son temps."
     }
   ],
   "vrai_faux": [
@@ -86,6 +98,16 @@
       "affirmation": "« To have breakfast » veut dire prendre le petit déjeuner.",
       "vrai": true,
       "correction": "Vrai : breakfast, c'est le repas du matin."
+    },
+    {
+      "affirmation": "On dit « What time does your brother goes to school? ».",
+      "vrai": false,
+      "correction": "Faux : après does, le verbe ne prend pas de s. What time does your brother go to school?"
+    },
+    {
+      "affirmation": "« You are right » veut dire « Tu as raison ».",
+      "vrai": true,
+      "correction": "Vrai : c'est ce que dit Awa à la fin du dialogue."
     }
   ]
 }

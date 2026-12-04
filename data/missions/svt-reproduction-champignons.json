@@ -1,0 +1,57 @@
+{
+  "id": "svt-reproduction-champignons",
+  "lecon": "svt-reproduction-champignons",
+  "matiere": "svt",
+  "titre": "Le secret sous le chapeau",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, après la pluie, des champignons ont poussé au pied d'un vieux palmier. Personne n'a semé de graines ! Découvre d'où ils viennent, comme dans ton cours.",
+  "micro_learning_blocks": [
+    {
+      "titre": "🍄 Deux parties",
+      "contenu": "Au-dessus du sol : le chapeau, les lamelles et le pied. C'est la partie aérienne. Dans le sol : le mycélium, des filaments blancs très fins. C'est la partie souterraine."
+    },
+    {
+      "titre": "🕸️ Par le mycélium",
+      "contenu": "On pose un morceau de mycélium sur du fumier humide. Il grandit, envahit le fumier, puis il porte de nouveaux champignons."
+    },
+    {
+      "titre": "✨ Par les spores",
+      "contenu": "Un chapeau posé sur un papier laisse une poussière : les spores. Sur un sol humide, une spore germe et donne un filament de mycélium."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Comment s'appelle la partie souterraine du champignon ?",
+      "options": [
+        "Le chapeau",
+        "Le mycélium",
+        "Les lamelles",
+        "L'anneau"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Le mycélium : des filaments blancs, dans le sol."
+    },
+    {
+      "question": "D'où tombent les spores ?",
+      "options": [
+        "Du pied",
+        "Du sol",
+        "Des lamelles",
+        "Du mycélium"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Les spores tombent des lamelles, sous le chapeau."
+    },
+    {
+      "question": "Le champignon à chapeau a-t-il des graines ?",
+      "options": [
+        "Non, ni fleur ni graine",
+        "Oui, dans le chapeau",
+        "Oui, dans le sol",
+        "Oui, sur le pied"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Il se reproduit par son mycélium et par ses spores."
+    }
+  ]
+}
