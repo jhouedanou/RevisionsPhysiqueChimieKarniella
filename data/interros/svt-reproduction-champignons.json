@@ -1,0 +1,77 @@
+{
+  "lecon": "svt-reproduction-champignons",
+  "matiere": "svt",
+  "date": "2026-12-04",
+  "restitution": [
+    {
+      "question": "Comment s'appelle la partie souterraine du champignon à chapeau ?",
+      "reponse": "mycélium",
+      "accepte": [
+        "le mycélium",
+        "mycelium",
+        "le mycelium"
+      ]
+    },
+    {
+      "question": "Comment s'appellent les grains minuscules qui tombent des lamelles ?",
+      "reponse": "spores",
+      "accepte": [
+        "les spores",
+        "spore",
+        "des spores"
+      ]
+    },
+    {
+      "question": "Où se trouvent les lamelles du champignon ?",
+      "reponse": "sous le chapeau",
+      "accepte": [
+        "sous son chapeau",
+        "en dessous du chapeau"
+      ]
+    },
+    {
+      "question": "Cite, dans l'ordre, les 5 étapes de la partie I de ton cours.",
+      "reponse": "1. La présentation d'une expérience ; 2. les résultats ; 3. l'analyse ; 4. l'interprétation ; la conclusion."
+    },
+    {
+      "question": "Cite les deux parties par lesquelles le champignon à chapeau se reproduit.",
+      "reponse": "Par la partie souterraine, le mycélium. Par la partie aérienne, les spores des lamelles."
+    },
+    {
+      "question": "Que devient un morceau de mycélium posé sur du fumier humide ?",
+      "reponse": "Il grandit et envahit le fumier. Puis il porte de nouveaux champignons."
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "Le mycélium est fait de filaments blancs très fins.",
+      "vrai": true,
+      "correction": "Vrai : ces filaments vivent dans le sol."
+    },
+    {
+      "affirmation": "Le champignon à chapeau se reproduit avec des graines.",
+      "vrai": false,
+      "correction": "Faux : il n'a ni fleur ni graine. Il se reproduit par son mycélium et par ses spores."
+    },
+    {
+      "affirmation": "Le chapeau et le pied forment la partie aérienne du champignon.",
+      "vrai": true,
+      "correction": "Vrai : ils sont au-dessus du sol."
+    },
+    {
+      "affirmation": "Les spores tombent du pied du champignon.",
+      "vrai": false,
+      "correction": "Faux : les spores tombent des lamelles, sous le chapeau."
+    },
+    {
+      "affirmation": "Une spore qui germe donne un filament de mycélium.",
+      "vrai": true,
+      "correction": "Vrai : ce filament grandit et devient un mycélium."
+    },
+    {
+      "affirmation": "Dans ton cours, la conclusion vient avant les résultats.",
+      "vrai": false,
+      "correction": "Faux : la conclusion vient à la fin, après l'interprétation."
+    }
+  ]
+}

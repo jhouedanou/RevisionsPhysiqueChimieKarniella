@@ -107,7 +107,7 @@
         {
           "id": "anglais-unit3-time-is-money",
           "titre": "Unit 3 — Time and date : Lesson 2, Time is money",
-          "sousTitre": "Sessions 1 et 2 — Telling the time, daily activities",
+          "sousTitre": "Sessions 1 à 3 — Telling the time, daily activities, dialogue",
           "icone": "⏰",
           "description": "Dire l'heure (o'clock, half past, a quarter to), la question What time is it? et raconter sa journée au présent simple : I get up, she gets up.",
           "statut": "prete",
@@ -256,6 +256,15 @@
           "sousTitre": "Lutte mécanique, biologique et chimique",
           "icone": "🛡️",
           "description": "Ton cahier : les deux enquêtes et les trois catégories de lutte. Puis détruire les gîtes, tuer les moustiques, se protéger des piqûres.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
+          "id": "svt-reproduction-champignons",
+          "titre": "La reproduction des champignons à chapeau",
+          "sousTitre": "Par la partie souterraine et par la partie aérienne",
+          "icone": "🍄",
+          "description": "Les deux parties du champignon, l'expérience du mycélium, l'expérience de la sporée, et les spores qui germent.",
           "statut": "prete",
           "mission": true
         }

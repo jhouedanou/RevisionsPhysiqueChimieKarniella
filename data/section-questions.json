@@ -8859,6 +8859,42 @@
         "correctAnswer": 2,
         "explanation": "At + l'heure : at nine o'clock.",
         "notion": "Session 2: My day"
+      },
+      {
+        "question": "« Time is money » veut dire…",
+        "options": [
+          "Le temps est beau",
+          "Le temps, c'est de l'argent",
+          "L'heure est passée",
+          "L'argent est à moi"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Time is money : il ne faut pas perdre son temps.",
+        "notion": "Session 3: Dialogue"
+      },
+      {
+        "question": "« Hurry up! » veut dire…",
+        "options": [
+          "Lève-toi !",
+          "Dépêche-toi !",
+          "Tu as raison.",
+          "Bonne nuit !"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Hurry up! : on le dit à quelqu'un qui est en retard.",
+        "notion": "Session 3: Dialogue"
+      },
+      {
+        "question": "In the dialogue, what time does Koffi get up?",
+        "options": [
+          "At six o'clock",
+          "At half past five",
+          "At a quarter to seven",
+          "At half past six"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Koffi: I get up at half past five.",
+        "notion": "Session 3: Dialogue"
       }
     ]
   },
@@ -9031,6 +9067,154 @@
         "correctAnswer": 1,
         "explanation": "Un mot précis montre mieux le personnage : souriant, généreux.",
         "notion": "1. Vocabulaire"
+      }
+    ]
+  },
+  "svt-reproduction-champignons": {
+    "tab6": [
+      {
+        "question": "Quelles sont les deux parties d'un champignon à chapeau ?",
+        "options": [
+          "Les racines et les feuilles",
+          "La partie aérienne et la partie souterraine",
+          "La fleur et le fruit",
+          "La tête et la queue"
+        ],
+        "correctAnswer": 1,
+        "explanation": "La partie aérienne est au-dessus du sol. La partie souterraine est dans le sol.",
+        "notion": "Retiens l'essentiel"
+      },
+      {
+        "question": "Comment s'appelle la partie souterraine du champignon ?",
+        "options": [
+          "Le chapeau",
+          "L'anneau",
+          "Le mycélium",
+          "Les lamelles"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Le mycélium est dans le sol : ce sont des filaments blancs très fins.",
+        "notion": "Le champignon"
+      },
+      {
+        "question": "Où se trouvent les lamelles ?",
+        "options": [
+          "Sous le chapeau",
+          "Dans le sol",
+          "Au bas du pied",
+          "Sur le mycélium"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Retourne un champignon : les lamelles sont sous le chapeau.",
+        "notion": "Le champignon"
+      },
+      {
+        "question": "Le mycélium est fait de…",
+        "options": [
+          "graines noires",
+          "filaments blancs très fins",
+          "petites feuilles",
+          "grains de sable"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Ces filaments vivent dans le sol, le bois mort ou le fumier.",
+        "notion": "Retiens l'essentiel"
+      },
+      {
+        "question": "Dans la première expérience, que pose-t-on sur le fumier humide ?",
+        "options": [
+          "Une graine",
+          "Un chapeau",
+          "Une fleur",
+          "Un morceau de mycélium"
+        ],
+        "correctAnswer": 3,
+        "explanation": "On pose un morceau de mycélium, pas une graine.",
+        "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Qu'obtient-on quelques semaines après, dans la première expérience ?",
+        "options": [
+          "De nouveaux champignons",
+          "Des fleurs",
+          "Des graines",
+          "Rien du tout"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le mycélium envahit le fumier, puis il porte de nouveaux champignons.",
+        "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Que voit-on sur le papier, 24 heures après avoir posé le chapeau ?",
+        "options": [
+          "Des gouttes d'eau",
+          "Une fine poussière qui dessine les lamelles",
+          "Des graines",
+          "Un nouveau champignon"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Cette poussière est faite de spores : c'est la sporée.",
+        "notion": "Retiens l'essentiel"
+      },
+      {
+        "question": "Comment s'appellent les grains minuscules qui tombent des lamelles ?",
+        "options": [
+          "Les graines",
+          "Les pollens",
+          "Les spores",
+          "Les œufs"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Les spores tombent des lamelles et forment une poussière sur le papier.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Que donne une spore qui germe sur un sol humide ?",
+        "options": [
+          "Une fleur",
+          "Un filament de mycélium",
+          "Une graine",
+          "Une feuille"
+        ],
+        "correctAnswer": 1,
+        "explanation": "La spore germe : elle donne un filament, qui devient un mycélium.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Un champignon à chapeau se reproduit-il avec des graines ?",
+        "options": [
+          "Oui, avec de grosses graines",
+          "Oui, avec les graines de ses fleurs",
+          "Non, il n'a ni fleur ni graine",
+          "Oui, mais seulement sous la pluie"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Il se reproduit par son mycélium et par ses spores.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Par quoi le champignon à chapeau se reproduit-il ?",
+        "options": [
+          "Par le mycélium et par les spores",
+          "Par les fleurs et par les fruits",
+          "Par les racines seulement",
+          "Par les feuilles"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le mycélium est la partie souterraine. Les spores viennent de la partie aérienne.",
+        "notion": "Retiens l'essentiel"
+      },
+      {
+        "question": "Dans ton cahier, quelle étape vient juste après l'analyse ?",
+        "options": [
+          "Les résultats",
+          "L'expérience",
+          "L'interprétation",
+          "Le titre"
+        ],
+        "correctAnswer": 2,
+        "explanation": "L'ordre : expérience, résultats, analyse, interprétation, conclusion.",
+        "notion": "1. Partie souterraine"
       }
     ]
   }
