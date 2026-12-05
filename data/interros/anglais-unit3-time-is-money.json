@@ -1,7 +1,7 @@
 {
   "lecon": "anglais-unit3-time-is-money",
   "matiere": "anglais",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "restitution": [
     {
       "question": "Traduis en anglais : Quelle heure est-il ?",
@@ -66,6 +66,14 @@
     {
       "question": "Que veut dire « Time is money » ?",
       "reponse": "Le temps, c'est de l'argent : il ne faut pas perdre son temps."
+    },
+    {
+      "question": "Écris en anglais : le soir, je fais mes devoirs.",
+      "reponse": "In the evening, I do my homework.",
+      "accepte": [
+        "in the evening i do my homework"
+      ],
+      "reponseLangue": "en"
     }
   ],
   "vrai_faux": [
