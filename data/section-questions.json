@@ -8858,7 +8858,7 @@
         ],
         "correctAnswer": 2,
         "explanation": "At + l'heure : at nine o'clock.",
-        "notion": "Session 2: My day"
+        "notion": "Session 3: Tests"
       },
       {
         "question": "« Time is money » veut dire…",
@@ -8870,7 +8870,7 @@
         ],
         "correctAnswer": 1,
         "explanation": "Time is money : il ne faut pas perdre son temps.",
-        "notion": "Session 3: Dialogue"
+        "notion": "Session 3: Tests"
       },
       {
         "question": "« Hurry up! » veut dire…",
@@ -8882,7 +8882,7 @@
         ],
         "correctAnswer": 1,
         "explanation": "Hurry up! : on le dit à quelqu'un qui est en retard.",
-        "notion": "Session 3: Dialogue"
+        "notion": "Session 3: Tests"
       },
       {
         "question": "In the dialogue, what time does Koffi get up?",
@@ -8894,7 +8894,31 @@
         ],
         "correctAnswer": 1,
         "explanation": "Koffi: I get up at half past five.",
-        "notion": "Session 3: Dialogue"
+        "notion": "Session 3: Tests"
+      },
+      {
+        "question": "In the paragraph, what time does Awa have lunch?",
+        "options": [
+          "At six o'clock",
+          "At nine o'clock",
+          "At midday",
+          "At midnight"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Awa: I have lunch at midday.",
+        "notion": "Session 3: Tests"
+      },
+      {
+        "question": "In the paragraph, what does Awa do in the evening?",
+        "options": [
+          "She does her homework",
+          "She has breakfast",
+          "She goes to school",
+          "She gets up"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Awa: In the evening, I do my homework.",
+        "notion": "Session 3: Tests"
       }
     ]
   },
