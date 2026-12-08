@@ -63,7 +63,7 @@
 }
 
 /* ---------- La page d'une matière ---------- */
-.interro-matiere { margin: 0 0 18px; }
+.interro-matiere, .composition-matiere { margin: 0 0 18px; }
 .interro-carte {
     display: flex;
     align-items: center;

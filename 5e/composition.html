@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composition blanche - Révisions Karniella</title>
+<meta name="description" content="Une composition blanche notée sur 20, comme en classe : réciter le cours, compléter un schéma, résoudre une situation d'évaluation.">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/matieres.css">
+<script src="../js/theme.js"></script>
+<script src="../js/programme-5e.js"></script>
+<link rel="stylesheet" href="../css/coquille.css">
+<script src="../js/coquille.js"></script>
+<link rel="stylesheet" href="../css/composition.css">
+<link rel="stylesheet" href="../css/jeu.css">
+<script>
+    // La couleur de la matière, avant l'affichage.
+    document.documentElement.dataset.matiere = new URLSearchParams(location.search).get('matiere') || 'physique-chimie';
+</script>
+</head>
+<body class="composition-page">
+
+<main class="compo" id="compo" aria-live="polite">
+  <p class="cb-intro">📝 Préparation du sujet…</p>
+</main>
+
+<script src="../js/progression.js" defer></script>
+<script src="../js/section-quiz.js" defer></script>
+<script src="../js/composition.js" defer></script>
+<script src="../js/chat-assistant.js" defer></script>
+</body>
+</html>

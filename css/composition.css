@@ -1,0 +1,270 @@
+/**
+ * composition.css — Les compositions blanches (5e/composition.html, js/composition.js).
+ *
+ * L'écran de départ, l'épreuve (compte à rebours, réponses, schéma à
+ * compléter), la correction, et la feuille à imprimer. Les couleurs viennent
+ * du thème et de la matière (css/matieres.css, `data-matiere`).
+ */
+
+body.composition-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fond-degrade, var(--fond));
+    color: var(--encre);
+    font-family: var(--police-texte, 'Nunito', 'Segoe UI', sans-serif);
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.compo {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+    display: grid;
+    gap: 14px;
+}
+
+.compo h1, .compo h2 { font-family: var(--police-titre, inherit); line-height: 1.25; }
+.compo h1 { margin: 0 0 6px; font-size: clamp(24px, 6vw, 30px); }
+.compo h2 { margin: 0 0 10px; font-size: 19px; }
+.cb-intro { margin: 0; color: var(--doux); }
+.cb-matiere {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--matiere-texte, var(--doux));
+}
+
+/* ---------- Cartes ---------- */
+.cb-entete, .cb-conseils, .cb-sujet, .cb-exercice, .cb-note, .cb-revoir, .cb-reprise, .cb-fin-epreuve {
+    padding: 18px;
+    border: 2px solid var(--bord);
+    border-radius: var(--rayon-carte, 20px);
+    background: var(--surface);
+}
+.cb-entete { border: 3px solid var(--contour, var(--encre)); background: var(--matiere-pale, var(--surface)); }
+.cb-conseils ul { margin: 0; padding-left: 22px; }
+.cb-reprise { border-color: var(--orange, var(--rose)); background: var(--orange-pale, var(--surface)); }
+.cb-reprise p { margin: 0 0 10px; font-weight: 700; }
+.cb-derniere { margin: 0 0 12px; color: var(--doux); }
+.cb-exos { margin-top: 14px; }
+.cb-exos-titre { margin: 0 0 8px; font-weight: 700; }
+.cb-exos-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-mini-note { font-weight: 600; opacity: .75; }
+.cb-imprimer, .cb-retour {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--rose);
+    font-weight: 700;
+    text-decoration: none;
+}
+.cb-imprimer:hover, .cb-retour:hover { text-decoration: underline; }
+
+/* ---------- Boutons ---------- */
+.cb-bouton {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 2px solid var(--contour, var(--encre));
+    border-radius: var(--rayon-bouton, 999px);
+    background: var(--surface);
+    color: var(--encre);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+.cb-principal { background: var(--matiere, var(--rose)); color: var(--surface); }
+[data-matiere] .cb-principal { color: #fff; }
+.cb-secondaire { font-weight: 700; }
+.cb-bouton:focus-visible, .cb-option input:focus-visible, .compo a:focus-visible,
+.cb-saisie:focus-visible, .cb-trou:focus-visible, .cb-redaction:focus-visible,
+[data-case]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- L'épreuve ---------- */
+.cb-barre {
+    position: sticky;
+    top: calc(var(--coquille-hauteur, 0px) + 6px);   /* sous la barre du site (css/coquille.css) */
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid var(--contour, var(--encre));
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--ombre);
+}
+.cb-chrono { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cb-chrono-fin { color: var(--erreur-texte, var(--rose)); }
+.cb-barre-titre { flex: 1; min-width: 0; font-size: 14px; color: var(--doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-verrou-message {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--boite-important, var(--surface));
+    color: var(--boite-important-texte, var(--encre));
+    font-weight: 700;
+}
+.cb-contexte {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--matiere, var(--rose));
+    border-radius: 8px;
+    background: var(--boite-exemple, var(--surface-douce));
+    color: var(--boite-exemple-texte, var(--encre));
+}
+.cb-points { font-family: var(--police-texte, inherit); font-size: 14px; font-weight: 700; color: var(--doux); white-space: nowrap; }
+.cb-questions { margin: 0; padding-left: 24px; display: grid; gap: 16px; }
+.cb-enonce { margin: 0 0 8px; font-weight: 700; }
+.cb-champ { display: grid; gap: 8px; }
+.cb-saisie, .cb-redaction, .cb-trou {
+    box-sizing: border-box;
+    border: 2px solid var(--bord);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--encre);
+    font: inherit;
+}
+.cb-saisie, .cb-redaction { width: 100%; padding: 10px 12px; }
+.cb-redaction { resize: vertical; min-height: 92px; }
+.cb-texte-trous { margin: 0; line-height: 2.3; }
+.cb-trou { max-width: 100%; padding: 2px 8px; margin: 0 2px; }
+.cb-choix { display: grid; gap: 8px; }
+.cb-vf { grid-template-columns: 1fr 1fr; }
+.cb-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid var(--bord);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+}
+.cb-option input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--matiere, var(--rose)); }
+.cb-option:has(input:checked) { border-color: var(--matiere, var(--rose)); background: var(--matiere-pale, var(--surface-douce)); }
+.cb-papier { margin: 0; color: var(--doux); }
+.cb-fin-epreuve p { margin: 0 0 10px; }
+.cb-confirmation { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--boite-important, var(--surface-douce)); }
+.cb-confirmation p { font-weight: 700; }
+.cb-confirmation .cb-bouton { margin: 4px 8px 0 0; }
+
+/* ---------- Le schéma à compléter ---------- */
+.cb-schema-dessin { max-width: 360px; background: var(--surface); }
+.cb-circuit { display: block; width: 100%; height: auto; color: var(--encre); overflow: visible; }
+.cb-circuit text { fill: currentColor; }
+.cb-masque { fill: var(--surface); }
+.cb-case { cursor: pointer; }
+.cb-case-cadre { fill: var(--surface); stroke: var(--matiere, var(--rose)); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.cb-case-pleine .cb-case-cadre { stroke-dasharray: none; stroke-width: 1.5; stroke-opacity: .6; }
+.cb-case-num { fill: var(--matiere, var(--rose)); }
+.cb-circuit .cb-case-num-texte { fill: #fff; }
+.cb-case-bon .cb-case-cadre { stroke: var(--succes-texte, green); stroke-dasharray: none; stroke-width: 3; }
+.cb-case-faux .cb-case-cadre { stroke: var(--erreur-texte, red); stroke-dasharray: none; stroke-width: 3; }
+.cb-case-bon .cb-case-num { fill: var(--succes-texte, green); }
+.cb-case-faux .cb-case-num { fill: var(--erreur-texte, red); }
+.cb-aide-schema { margin: 0; font-size: 15px; color: var(--doux); }
+.cb-palette { padding: 12px; border: 2px solid var(--matiere, var(--rose)); border-radius: 14px; background: var(--surface); }
+.cb-palette-titre { margin: 0 0 8px; font-weight: 800; }
+.cb-palette-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cb-symbole {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-height: 72px;
+    padding: 6px 4px;
+    border: 2px solid var(--bord);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--encre);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+}
+.cb-symbole-choisi { border-color: var(--matiere, var(--rose)); background: var(--matiere-pale, var(--surface-douce)); }
+.cb-mini { width: 44px; height: 44px; color: var(--encre); }
+.cb-mini text { fill: currentColor; }
+
+/* ---------- La correction ---------- */
+.cb-titre-correction { margin: 0; }
+.cb-modele { margin: 0 0 10px; }
+.cb-modele figcaption { font-size: 14px; color: var(--doux); }
+.cb-criteres { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.cb-note { text-align: center; border: 3px solid var(--contour, var(--encre)); background: var(--matiere-pale, var(--surface)); }
+.cb-note-titre { margin: 0; font-weight: 700; color: var(--doux); }
+.cb-note-valeur { margin: 4px 0; font-family: var(--police-titre, inherit); font-size: 48px; font-weight: 800; line-height: 1.1; }
+.cb-note-sur20, .cb-progres { margin: 0 0 6px; font-weight: 700; }
+.cb-appreciation { margin: 6px 0 0; }
+.cb-revoir ul { margin: 0; padding-left: 22px; }
+.cb-revoir a { color: var(--rose); font-weight: 800; }
+.cb-perdus { color: var(--doux); }
+.cb-score { white-space: nowrap; }
+.cb-juste .cb-score { color: var(--succes-texte, green); }
+.cb-faux .cb-score { color: var(--erreur-texte, red); }
+.cb-partiel .cb-score { color: var(--orange-encre, var(--doux)); }
+.cb-ta-reponse { margin: 0 0 6px; white-space: pre-wrap; }
+.cb-detail { margin: 0 0 6px; padding-left: 4px; list-style: none; }
+.cb-ok { color: var(--succes-texte, green); }
+.cb-ko { color: var(--erreur-texte, red); }
+.cb-bonne {
+    margin: 6px 0 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--succes-fond, var(--surface-douce));
+    color: var(--succes-texte, var(--encre));
+}
+.cb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- La feuille à imprimer ---------- */
+.cb-outils {
+    position: sticky;
+    top: calc(var(--coquille-hauteur, 0px) + 6px);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+}
+.cb-outils .cb-retour { margin: 0; }
+.cb-outils .cb-option { border: 0; padding: 0; min-height: 0; }
+.cb-feuille { padding: 20px 16px; border: 1px solid var(--bord); border-radius: 18px; background: var(--surface); }
+.cb-feuille .cb-exercice { padding: 0; border: 0; margin-top: 18px; }
+.cb-feuille h1 { font-size: 22px; }
+.cb-feuille-tete p { margin: 4px 0; }
+.cb-lignes { border-bottom: 1px dotted var(--doux); }
+.cb-lignes-1 { height: 30px; }
+.cb-lignes-3 {
+    height: 90px;
+    border-bottom: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--bord) 29px, var(--bord) 30px);
+}
+.cb-cadre-dessin { height: 220px; border: 1.5px solid var(--bord); border-radius: 8px; }
+.cb-feuille-corrige.cb-sans { display: none; }
+
+@media (max-width: 420px) {
+    .cb-barre { flex-wrap: wrap; }
+    .cb-barre-titre { order: 3; flex-basis: 100%; }
+    .cb-barre .cb-bouton { margin-left: auto; }
+}
+
+@media print {
+    body.composition-page { background: #fff; font-size: 13pt; }
+    /* Seule la feuille : ni barre du site, ni Aya, ni menu du bas. */
+    body.composition-page > :not(.compo), .cb-outils { display: none !important; }
+    body.composition-page { padding: 0 !important; }
+    .compo { max-width: none; padding: 0; }
+    .cb-feuille { border: 0; padding: 0; }
+    .cb-feuille-corrige { break-before: page; }
+    .cb-question { break-inside: avoid; }
+    .cb-feuille h2 { break-after: avoid; }
+    .cb-feuille .cb-contexte { break-inside: avoid; break-after: avoid; }
+    .cb-schema-dessin { max-width: 300px; }
+}

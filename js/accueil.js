@@ -18,6 +18,8 @@
     'use strict';
 
     var ICONE_DEFAUT = '📄';
+    // Les matières qui ont des sujets dans data/compositions/<matiere>.json.
+    var MATIERES_COMPOSITION = ['physique-chimie'];
 
     function $(id) { return document.getElementById(id); }
 
@@ -200,6 +202,16 @@
             imprimer.textContent = '🖨️ Imprimer les quiz';
             imprimer.setAttribute('aria-label', 'Imprimer les quiz de ' + matiere.nom);
             titre.appendChild(imprimer);
+        }
+
+        // Les compositions blanches (5e/composition.html), pour les matières qui en ont.
+        if (MATIERES_COMPOSITION.indexOf(matiere.id) !== -1) {
+            var compo = document.createElement('a');
+            compo.className = 'imprimer-quiz-lien';
+            compo.href = '5e/composition.html?matiere=' + encodeURIComponent(matiere.id);
+            compo.textContent = '📝 Composition blanche';
+            compo.setAttribute('aria-label', 'Composition blanche de ' + matiere.nom);
+            titre.appendChild(compo);
         }
 
         section.appendChild(titre);

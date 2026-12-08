@@ -18,6 +18,7 @@ const path = require('path');
 const RACINE = path.join(__dirname, '..');
 const PROGRAMME = path.join(RACINE, 'data', 'programme-5e.json');
 const DOSSIER_5E = path.join(RACINE, '5e');
+const DOSSIER_COMPOSITIONS = path.join(RACINE, 'data', 'compositions');
 
 /** Échappe le texte destiné au HTML : il vient d'un fichier de données. */
 function echapper(texte) {
@@ -74,13 +75,35 @@ function sommaireVide(matiere) {
       </div>`;
 }
 
+/**
+ * La carte « Composition blanche » (5e/composition.html), si la matière a des
+ * sujets dans data/compositions/<matiere>.json.
+ */
+function carteComposition(matiere) {
+    const fichier = path.join(DOSSIER_COMPOSITIONS, matiere.id + '.json');
+    if (!fs.existsSync(fichier)) return '';
+    const sujets = (JSON.parse(fs.readFileSync(fichier, 'utf8')).sujets || []).length;
+    if (!sujets) return '';
+    return `      <div class="composition-matiere">
+        <a class="interro-carte" href="composition.html?matiere=${encodeURIComponent(matiere.id)}">
+          <span class="interro-eclair" aria-hidden="true">📝</span>
+          <span class="interro-texte">
+            <strong class="interro-titre">Composition blanche</strong>
+            <span class="interro-detail">${sujets} sujet${sujets > 1 ? 's' : ''} sur 20, comme en classe · 45 min, ou un exercice en 15 min</span>
+          </span>
+          <span class="interro-fleche" aria-hidden="true">→</span>
+        </a>
+      </div>
+`;
+}
+
 function pageMatiere(matiere, programme) {
     const lecons = matiere.lecons || [];
     const pretes = lecons.filter((l) => l.statut === 'prete').length;
 
     // La carte de l'interro surprise, remplie par js/interro.js si la matière en a une.
     const corps = lecons.length
-        ? `      <div class="interro-matiere" hidden></div>
+        ? `${carteComposition(matiere)}      <div class="interro-matiere" hidden></div>
       <div class="chemin-jauge" hidden></div>
       <ol class="chemin">
 ${lecons.map((l, i) => etapeLecon(l, i + 1)).join('\n')}
