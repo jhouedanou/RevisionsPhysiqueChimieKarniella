@@ -1,0 +1,618 @@
+{
+  "matiere": "mathematiques",
+  "nom": "Mathématiques",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Vrai ou faux et QCM",
+          "genre": "restitution",
+          "points": 4,
+          "contexte": "Pour les questions 1 à 4, réponds par vrai ou faux. Pour les questions 5 et 6, coche la bonne réponse.",
+          "questions": [
+            {
+              "type": "vrai-faux",
+              "q": "3⁴ = 12.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : 3⁴ = 3 × 3 × 3 × 3. On calcule : 3 × 3 = 9 ; 9 × 3 = 27 ; 27 × 3 = 81. Donc 3⁴ = 81, ce n'est pas 3 × 4.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "1 est un nombre premier.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : 1 n'a qu'un seul diviseur. Un nombre premier a exactement deux diviseurs : 1 et lui-même.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "−12 est plus grand que −3.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : −12 < −3. Entre deux nombres négatifs, le plus grand est celui qui a la plus petite distance à zéro : −3 est plus près du zéro.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Une droite perpendiculaire à [AB] est toujours la médiatrice de [AB].",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : la médiatrice est perpendiculaire à [AB], mais elle doit aussi passer par le milieu de [AB].",
+              "lecon": "mathematiques-segments"
+            },
+            {
+              "type": "choix",
+              "q": "Deux angles sont supplémentaires lorsque la somme de leurs mesures est égale à…",
+              "options": [
+                "45°",
+                "90°",
+                "180°",
+                "360°"
+              ],
+              "bonne": 2,
+              "points": 1,
+              "corrige": "180°. Deux angles sont supplémentaires lorsque la somme de leurs mesures est égale à 180°. Pour 90°, ils sont complémentaires.",
+              "lecon": "mathematiques-angles"
+            },
+            {
+              "type": "choix",
+              "q": "Dans la division euclidienne 38 = 5 × 7 + 3, le nombre 7 est…",
+              "options": [
+                "le reste",
+                "le quotient",
+                "le diviseur",
+                "le dividende"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Le quotient. Dans a = b × q + r : 38 est le dividende, 5 le diviseur, 7 le quotient et 3 le reste.",
+              "lecon": "mathematiques-nombres-premiers"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je calcule",
+          "genre": "application",
+          "points": 5,
+          "contexte": "Fais tes calculs au brouillon, puis écris seulement le résultat. Pour une puissance, tape ^ : 2³ s'écrit 2^3. Pour le signe ×, tape x.",
+          "questions": [
+            {
+              "type": "calcul",
+              "q": "Calcule 2⁵.",
+              "reponse": "32",
+              "points": 0.5,
+              "corrige": "2⁵ = 2 × 2 × 2 × 2 × 2. On calcule : 2 × 2 = 4 ; 4 × 2 = 8 ; 8 × 2 = 16 ; 16 × 2 = 32. Donc 2⁵ = 32.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Écris 2³ × 7³ sous la forme d'une seule puissance.",
+              "reponse": "14^3",
+              "accepte": [
+                "14³"
+              ],
+              "points": 0.5,
+              "corrige": "14³. Même exposant : on garde l'exposant et on multiplie les bases. 2³ × 7³ = (2 × 7)³ = 14³.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Calcule B = 4 + 3 × 2³.",
+              "reponse": "28",
+              "accepte": [
+                "B = 28"
+              ],
+              "points": 1,
+              "corrige": "B = 28. La puissance d'abord : 2³ = 8. Puis la multiplication : 3 × 8 = 24. Enfin l'addition : 4 + 24 = 28.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Décompose 72 en produit de facteurs premiers. Écris le résultat avec des puissances, du plus petit facteur au plus grand.",
+              "reponse": "2^3 x 3^2",
+              "accepte": [
+                "2³ × 3²",
+                "72 = 2^3 x 3^2",
+                "72 = 2³ × 3²"
+              ],
+              "points": 1,
+              "corrige": "72 = 2³ × 3². On divise par le plus petit nombre premier possible : 72 ÷ 2 = 36 ; 36 ÷ 2 = 18 ; 18 ÷ 2 = 9 ; 9 ÷ 3 = 3 ; 3 ÷ 3 = 1. Donc 72 = 2 × 2 × 2 × 3 × 3 = 2³ × 3².",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "calcul",
+              "q": "Donne l'opposé de −4,5.",
+              "reponse": "+4,5",
+              "points": 0.5,
+              "corrige": "+4,5. Deux nombres opposés ont la même distance à zéro (4,5) et des signes contraires.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "calcul",
+              "q": "Donne la distance à zéro de −13.",
+              "reponse": "13",
+              "points": 0.5,
+              "corrige": "13. La distance à zéro, c'est le nombre sans son signe.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "ordre",
+              "q": "Range ces nombres dans l'ordre croissant, du plus petit au plus grand.",
+              "elements": [
+                "−4,5",
+                "−1",
+                "0",
+                "+1"
+              ],
+              "points": 1,
+              "corrige": "−4,5 < −1 < 0 < +1. Les négatifs sont plus petits que les positifs. Entre deux négatifs, le plus grand est le plus près du zéro : −1 > −4,5.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Je construis",
+          "genre": "schema",
+          "points": 5,
+          "contexte": "Prends ta règle graduée, ton équerre et ton crayon.",
+          "questions": [
+            {
+              "type": "papier",
+              "q": "Sur ta feuille, trace un segment [AB] de 6 cm. Place son milieu I. Trace la médiatrice (d) de [AB] avec la règle et l'équerre. Code la figure.",
+              "points": 3,
+              "modele": {
+                "svg": "<svg viewBox='0 0 320 230' role='img' aria-label='Le modèle : le segment [AB] de 6 cm, son milieu I et sa médiatrice (d). Le même petit trait sur [AI] et sur [IB] code AI = IB. Un petit carré en I code l’angle droit.'><g fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round'><line x1='40' y1='130' x2='280' y2='130'/><line x1='160' y1='20' x2='160' y2='215'/><polyline points='160,116 174,116 174,130' stroke-width='2'/><path d='M34 124 L46 136 M34 136 L46 124'/><path d='M274 124 L286 136 M274 136 L286 124'/></g><g fill='none' stroke-width='2.5' stroke-linecap='round' style='stroke:var(--rose)'><line x1='97' y1='121' x2='103' y2='139'/><line x1='217' y1='121' x2='223' y2='139'/></g><g font-size='14' font-weight='700' text-anchor='middle'><text x='40' y='157'>A</text><text x='280' y='157'>B</text><text x='147' y='151'>I</text><text x='186' y='36'>(d)</text></g><g font-size='13' text-anchor='middle' style='fill:var(--rose)'><text x='100' y='112'>3 cm</text><text x='220' y='112'>3 cm</text></g></svg>"
+              },
+              "criteres": [
+                "Le segment [AB] mesure 6 cm. Il est tracé à la règle.",
+                "Le milieu I est sur [AB], à 3 cm de A et à 3 cm de B.",
+                "La droite (d) passe par le point I.",
+                "La droite (d) est perpendiculaire à [AB] : je l'ai tracée avec l'équerre.",
+                "Le codage : le même petit trait sur [AI] et sur [IB].",
+                "Le codage : un petit carré en I. La droite est nommée (d)."
+              ],
+              "corrige": "Je mesure [AB] : 6 ÷ 2 = 3, je place I à 3 cm de A. Je pose l'équerre le long de [AB], l'angle droit sur I, et je trace (d). Je code : un petit trait sur [AI] et sur [IB], un petit carré en I.",
+              "lecon": "mathematiques-segments"
+            },
+            {
+              "type": "calcul",
+              "q": "Combien mesure AI, en cm ?",
+              "reponse": "3",
+              "accepte": [
+                "3 cm",
+                "AI = 3 cm",
+                "AI = 3"
+              ],
+              "points": 0.5,
+              "corrige": "AI = 3 cm. I est le milieu de [AB], donc AI = IB = AB ÷ 2 = 6 ÷ 2 = 3 cm.",
+              "lecon": "mathematiques-segments"
+            },
+            {
+              "type": "saisie",
+              "q": "Sur ton codage, en quel point as-tu mis le petit carré ?",
+              "reponse": "I",
+              "accepte": [
+                "en I",
+                "point I",
+                "au point I",
+                "au point d'intersection I"
+              ],
+              "points": 0.5,
+              "corrige": "En I. Le petit carré code l'angle droit entre (d) et [AB], au milieu I.",
+              "lecon": "mathematiques-segments"
+            },
+            {
+              "type": "choix",
+              "q": "Tu places un point P sur la droite (d), avec PA = 4 cm. Combien mesure PB ?",
+              "options": [
+                "2 cm",
+                "3 cm",
+                "4 cm",
+                "8 cm"
+              ],
+              "bonne": 2,
+              "points": 1,
+              "corrige": "PB = 4 cm. P est sur la médiatrice de [AB] : il est équidistant de A et de B. Donc PB = PA = 4 cm.",
+              "lecon": "mathematiques-segments"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 4 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 6,
+          "contexte": "Pour l'anniversaire de sa petite sœur, à Bouaké, Koffi attend 86 invités. Chaque table peut recevoir 8 personnes. Son père a déjà loué 10 tables. Koffi pense que ces 10 tables suffisent. Afin de ne pas se tromper, il te demande ton avis.",
+          "questions": [
+            {
+              "type": "calcul",
+              "q": "Fais la division euclidienne de 86 par 8. Quel est le quotient ?",
+              "reponse": "10",
+              "accepte": [
+                "q = 10"
+              ],
+              "points": 1,
+              "corrige": "Le quotient est 10 : 86 = 8 × 10 + 6, et 6 < 8. (8 × 11 = 88, c'est trop.)",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "calcul",
+              "q": "Quel est le reste de cette division euclidienne ?",
+              "reponse": "6",
+              "accepte": [
+                "r = 6"
+              ],
+              "points": 1,
+              "corrige": "Le reste est 6 : 86 = 8 × 10 + 6. Le reste 6 est bien plus petit que le diviseur 8. 86 n'est pas un multiple de 8.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "trous",
+              "q": "Encadre 86 par deux multiples consécutifs de 8. Complète.",
+              "texte": "8 × [[10]] < 86 < 8 × [[11]] ; donc [[80]] < 86 < [[88]].",
+              "points": 1,
+              "corrige": "8 × 10 < 86 < 8 × 11 ; donc 80 < 86 < 88.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "redaction",
+              "q": "Donne ton avis : les 10 tables suffisent-elles ? Justifie ta réponse.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Les 10 tables sont insuffisantes.",
+                  "mots": [
+                    "insuffisant",
+                    "suffisent pas",
+                    "suffit pas",
+                    "pas suffisant",
+                    "pas assez",
+                    "manque"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Car 80 < 86 : 10 tables donnent seulement 80 places.",
+                  "mots": [
+                    "80<86",
+                    "86>80",
+                    "80 places",
+                    "seulement 80",
+                    "que 80",
+                    "8x10=80"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Il faut louer une table de plus : 11 tables donnent 88 places.",
+                  "mots": [
+                    "11 tables",
+                    "onze tables",
+                    "une table de plus",
+                    "une autre table",
+                    "encore une table",
+                    "88 places",
+                    "8x11"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Je donne mon avis : les 10 tables sont insuffisantes, car 80 < 86. Les 10 tables donnent seulement 80 places pour 86 invités. Donc le père de Koffi doit louer une table de plus : 11 tables donnent 88 places.",
+              "lecon": "mathematiques-nombres-premiers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Vrai ou faux et QCM",
+          "genre": "restitution",
+          "points": 4,
+          "contexte": "Pour les questions 1 à 4, réponds par vrai ou faux. Pour les questions 5 et 6, coche la bonne réponse.",
+          "questions": [
+            {
+              "type": "vrai-faux",
+              "q": "2³ × 5³ = 10³.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : même exposant, on garde l'exposant et on multiplie les bases. 2³ × 5³ = (2 × 5)³ = 10³.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "45 = 6 × 6 + 9 est la division euclidienne de 45 par 6.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : le reste 9 n'est pas plus petit que le diviseur 6. La division euclidienne est 45 = 6 × 7 + 3.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "−9 ∈ 𝔻⁺.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : −9 est négatif. Il appartient à 𝔻⁻ : −9 ∈ 𝔻⁻.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Si le point M appartient au segment [AB], alors AM + MB = AB.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : c'est la propriété du cours. Par exemple, AM = 3 cm et MB = 5 cm donnent AB = 8 cm.",
+              "lecon": "mathematiques-segments"
+            },
+            {
+              "type": "choix",
+              "q": "Lequel de ces nombres est premier ?",
+              "options": [
+                "21",
+                "27",
+                "31",
+                "33"
+              ],
+              "bonne": 2,
+              "points": 1,
+              "corrige": "31. Il a exactement deux diviseurs : 1 et 31. Les autres ne sont pas premiers : 21 = 3 × 7 ; 27 = 3 × 9 ; 33 = 3 × 11.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "choix",
+              "q": "Deux droites se coupent en O. L'angle xÔy mesure 35°. L'angle x'Ôy' est opposé par le sommet à xÔy. Il mesure…",
+              "options": [
+                "55°",
+                "35°",
+                "145°",
+                "180°"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "35°. Deux angles opposés par le sommet ont la même mesure.",
+              "lecon": "mathematiques-angles"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je calcule",
+          "genre": "application",
+          "points": 5,
+          "contexte": "Fais tes calculs au brouillon, puis écris seulement le résultat. Pour une puissance, tape ^ : 2³ s'écrit 2^3. Pour le signe ×, tape x.",
+          "questions": [
+            {
+              "type": "calcul",
+              "q": "Calcule 3⁴.",
+              "reponse": "81",
+              "points": 0.5,
+              "corrige": "3⁴ = 3 × 3 × 3 × 3. On calcule : 3 × 3 = 9 ; 9 × 3 = 27 ; 27 × 3 = 81. Donc 3⁴ = 81. Ce n'est pas 3 × 4 = 12.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Écris 5³ × 5⁴ sous la forme d'une seule puissance.",
+              "reponse": "5^7",
+              "accepte": [
+                "5⁷"
+              ],
+              "points": 0.5,
+              "corrige": "5⁷. Même base : on garde la base et on additionne les exposants. 5³ × 5⁴ = 5³⁺⁴ = 5⁷.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Calcule C = 5 (3² − 4).",
+              "reponse": "25",
+              "accepte": [
+                "C = 25"
+              ],
+              "points": 1,
+              "corrige": "C = 25. La parenthèse d'abord, et dans la parenthèse, la puissance d'abord : 3² = 9, puis 9 − 4 = 5. Enfin la multiplication : 5 × 5 = 25.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Décompose 90 en produit de facteurs premiers. Écris le résultat avec des puissances, du plus petit facteur au plus grand.",
+              "reponse": "2 x 3^2 x 5",
+              "accepte": [
+                "2 × 3² × 5",
+                "90 = 2 x 3^2 x 5",
+                "90 = 2 × 3² × 5"
+              ],
+              "points": 1,
+              "corrige": "90 = 2 × 3² × 5. On divise par le plus petit nombre premier possible : 90 ÷ 2 = 45 ; 45 ÷ 3 = 15 ; 15 ÷ 3 = 5 ; 5 ÷ 5 = 1. Donc 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5.",
+              "lecon": "mathematiques-nombres-premiers"
+            },
+            {
+              "type": "calcul",
+              "q": "Donne l'opposé de +8,2.",
+              "reponse": "−8,2",
+              "points": 0.5,
+              "corrige": "−8,2. Deux nombres opposés ont la même distance à zéro (8,2) et des signes contraires.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "calcul",
+              "q": "Donne la distance à zéro de −2,7.",
+              "reponse": "2,7",
+              "points": 0.5,
+              "corrige": "2,7. La distance à zéro, c'est le nombre sans son signe.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            },
+            {
+              "type": "ordre",
+              "q": "Range ces nombres dans l'ordre croissant, du plus petit au plus grand.",
+              "elements": [
+                "−6",
+                "−2",
+                "−0,5",
+                "+1,5"
+              ],
+              "points": 1,
+              "corrige": "−6 < −2 < −0,5 < +1,5. Le seul positif est le plus grand. Entre deux négatifs, le plus grand est le plus près du zéro : −0,5 > −2 > −6.",
+              "lecon": "mathematiques-nombres-decimaux-relatifs"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Je construis",
+          "genre": "schema",
+          "points": 5,
+          "contexte": "Prends ta règle, ton rapporteur et ton crayon.",
+          "questions": [
+            {
+              "type": "papier",
+              "q": "Sur ta feuille, trace un angle AÔB de 60° avec ton rapporteur. Puis trace la demi-droite [OC) pour que l'angle BÔC mesure 30° et soit adjacent à AÔB. Écris les mesures sur la figure.",
+              "points": 3,
+              "modele": {
+                "svg": "<svg viewBox='0 0 320 230' role='img' aria-label='Le modèle : les angles AÔB de 60° et BÔC de 30° sont adjacents. Ils ont le même sommet O, le côté commun [OB), et ils sont de part et d’autre de [OB).'><g fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round'><line x1='50' y1='200' x2='300' y2='200'/><line x1='50' y1='200' x2='145' y2='35.46'/><line x1='50' y1='200' x2='50' y2='15'/></g><g fill='none' stroke-width='2' style='stroke:var(--rose)'><path d='M90 200 A40 40 0 0 0 70 165.36'/><path d='M77.5 152.37 A55 55 0 0 0 50 145'/></g><g font-size='14' font-weight='700' text-anchor='middle'><text x='38' y='218'>O</text><text x='296' y='220'>A</text><text x='159' y='42'>B</text><text x='65' y='24'>C</text></g><g font-size='13' text-anchor='middle' style='fill:var(--rose)'><text x='108' y='182'>60°</text><text x='72' y='118'>30°</text></g></svg>"
+              },
+              "criteres": [
+                "L'angle AÔB mesure 60°. Je l'ai vérifié au rapporteur.",
+                "L'angle BÔC mesure 30°.",
+                "Les deux angles ont le même sommet O.",
+                "[OC) est de l'autre côté de [OB), pas du côté de A : les deux angles ne se recouvrent pas.",
+                "Les demi-droites [OA), [OB) et [OC) sont tracées à la règle et nommées.",
+                "Les mesures 60° et 30° sont écrites dans les angles."
+              ],
+              "corrige": "Je trace [OA). Avec le rapporteur centré en O, je trace [OB) à 60° de [OA). Puis je trace [OC) à 30° de [OB), de l'autre côté de [OB) que A.",
+              "lecon": "mathematiques-angles"
+            },
+            {
+              "type": "saisie",
+              "q": "Quel est le côté commun des angles AÔB et BÔC ?",
+              "reponse": "[OB)",
+              "accepte": [
+                "OB",
+                "demi-droite [OB)",
+                "la demi-droite [OB)"
+              ],
+              "points": 0.5,
+              "corrige": "[OB). La lettre B est dans les deux noms, à côté de O : le côté commun est la demi-droite [OB).",
+              "lecon": "mathematiques-angles"
+            },
+            {
+              "type": "calcul",
+              "q": "Calcule la mesure de l'angle AÔC, en degrés.",
+              "reponse": "90",
+              "accepte": [
+                "90°",
+                "90 degrés",
+                "mes AÔC = 90°",
+                "AÔC = 90°"
+              ],
+              "points": 0.75,
+              "corrige": "90°. AÔB et BÔC sont adjacents, donc mes AÔC = mes AÔB + mes BÔC = 60° + 30° = 90°.",
+              "lecon": "mathematiques-angles"
+            },
+            {
+              "type": "choix",
+              "q": "Les angles AÔB et BÔC sont…",
+              "options": [
+                "supplémentaires",
+                "complémentaires",
+                "opposés par le sommet"
+              ],
+              "bonne": 1,
+              "points": 0.75,
+              "corrige": "Complémentaires : 60° + 30° = 90°. Deux angles sont complémentaires lorsque la somme de leurs mesures est égale à 90°.",
+              "lecon": "mathematiques-angles"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 4 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 6,
+          "contexte": "Pour la kermesse de son école, à Yopougon, Fatou envoie un message à 2 amies : c'est le 1er jour. Chaque personne qui reçoit le message l'envoie le lendemain à 2 nouvelles personnes. Le 2e jour, 2 × 2 = 4 personnes le reçoivent. Le 3e jour, 2 × 2 × 2 = 8 personnes le reçoivent. Son frère Yao dit : « Le 10e jour, 20 personnes recevront le message. » Fatou te demande ton avis.",
+          "questions": [
+            {
+              "type": "calcul",
+              "q": "Le 5e jour, 2 × 2 × 2 × 2 × 2 personnes reçoivent le message. Écris ce produit sous la forme d'une puissance de 2.",
+              "reponse": "2^5",
+              "accepte": [
+                "2⁵"
+              ],
+              "points": 1,
+              "corrige": "2⁵. Il y a 5 facteurs égaux à 2 : 2 × 2 × 2 × 2 × 2 = 2⁵.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Calcule le nombre de personnes qui reçoivent le message le 5e jour.",
+              "reponse": "32",
+              "accepte": [
+                "32 personnes"
+              ],
+              "points": 1,
+              "corrige": "32 personnes. 2⁵ = 2 × 2 × 2 × 2 × 2 : 2 × 2 = 4 ; 4 × 2 = 8 ; 8 × 2 = 16 ; 16 × 2 = 32.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "calcul",
+              "q": "Le 10e jour, le nombre de personnes qui reçoivent le message est 2¹⁰. Calcule 2¹⁰.",
+              "reponse": "1024",
+              "accepte": [
+                "1 024",
+                "1024 personnes",
+                "1 024 personnes"
+              ],
+              "points": 1,
+              "corrige": "2¹⁰ = 1 024. On multiplie par 2 au fur et à mesure : 2 ; 4 ; 8 ; 16 ; 32 ; 64 ; 128 ; 256 ; 512 ; 1 024.",
+              "lecon": "mathematiques-puissances-entieres"
+            },
+            {
+              "type": "redaction",
+              "q": "Yao a-t-il raison ? Donne ton avis et justifie ta réponse.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Yao a tort.",
+                  "mots": [
+                    "tort",
+                    "pas raison",
+                    "trompe",
+                    "faux",
+                    "erreur"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "2¹⁰ n'est pas 2 × 10 = 20 : c'est le produit de 10 facteurs égaux à 2.",
+                  "mots": [
+                    "pas 2x10",
+                    "pas 2 fois 10",
+                    "facteur",
+                    "10 fois le 2",
+                    "dix fois le 2",
+                    "2x2x2x2",
+                    "lui-meme",
+                    "pas 20",
+                    "pas egal a 20"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Le 10e jour, 1 024 personnes reçoivent le message.",
+                  "mots": [
+                    "1024"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Je donne mon avis : Yao a tort, car 2¹⁰ n'est pas 2 × 10 = 20. 2¹⁰ est le produit de 10 facteurs égaux à 2 : 2¹⁰ = 1 024. Donc le 10e jour, 1 024 personnes recevront le message.",
+              "lecon": "mathematiques-puissances-entieres"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

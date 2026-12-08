@@ -1,0 +1,630 @@
+{
+  "matiere": "anglais",
+  "nom": "Anglais",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Part 1 — Reading comprehension",
+          "genre": "texte",
+          "langue": "en-GB",
+          "points": 7,
+          "contexte": "Read the text carefully. Then do the activities.",
+          "document": {
+            "titre": "My school",
+            "texte": "My name is Awa. I am twelve and I am in 5e at a grammar school in Bouaké. My school is big. The library is upstairs, next to the science laboratory. The canteen is downstairs, behind the staff room.\n\nEvery morning, we line up in front of the classroom and we greet the teacher. English is my favourite subject. I find English easy, and I am good at it because I always have good marks. But I am bad at maths. I think maths is difficult.\n\nI like reading in the library, but I dislike cleaning the classroom. Today is Friday, and we are not in class. My friends and I are doing research in the library for our presentation."
+          },
+          "questions": [
+            {
+              "type": "vrai-faux",
+              "q": "True or false? Awa's school is a secondary school.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "False: Awa's school is a grammar school, a school from 6e to 3e.",
+              "lecon": "anglais-unit1-discover-my-school"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? The canteen is downstairs.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "True: the canteen is downstairs, behind the staff room.",
+              "lecon": "anglais-unit1-discover-my-school"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? Awa is good at maths.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "False: Awa is bad at maths. She thinks maths is difficult.",
+              "lecon": "anglais-unit1-lesson3-learn-at-school"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? English is Awa's favourite subject.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "True: “English is my favourite subject.”",
+              "lecon": "anglais-unit1-lesson3-learn-at-school"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. What do the students do every morning, before class?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "They line up (in front of the classroom).",
+                  "mots": [
+                    "line up",
+                    "lines up",
+                    "lining up",
+                    "queue"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "They greet the teacher.",
+                  "mots": [
+                    "greet",
+                    "say hello",
+                    "says hello"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "They line up in front of the classroom and they greet the teacher.",
+              "lecon": "anglais-unit1-lesson2-college"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. Where is the library?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "It's upstairs.",
+                  "mots": [
+                    "upstair"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "It's next to the science laboratory.",
+                  "mots": [
+                    "next to&labo",
+                    "next to&science",
+                    "next to&the lab"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "It's upstairs, next to the science laboratory.",
+              "lecon": "anglais-unit1-discover-my-school"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. What are Awa and her friends doing today?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "They are doing research (present continuous: are + doing).",
+                  "mots": [
+                    "are doing research",
+                    "'re doing research",
+                    "are doing some research",
+                    "are researching"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "They are in the library.",
+                  "mots": [
+                    "librar"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "They are doing research in the library for their presentation.",
+              "lecon": "anglais-unit1-lesson2-college"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text a word that means “a grade”.",
+              "reponse": "marks",
+              "accepte": [
+                "mark"
+              ],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Marks: “I always have good marks.” A mark = a grade.",
+              "lecon": "anglais-unit1-lesson3-learn-at-school"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text the opposite of “easy”.",
+              "reponse": "difficult",
+              "accepte": [],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Difficult: “I think maths is difficult.” Easy ≠ difficult, hard.",
+              "lecon": "anglais-unit1-lesson2-college"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text the meeting place of the teachers.",
+              "reponse": "staff room",
+              "accepte": [
+                "the staff room",
+                "staffroom"
+              ],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "The staff room: it's the meeting place of the teachers.",
+              "lecon": "anglais-unit1-discover-my-school"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text the opposite of “like”.",
+              "reponse": "dislike",
+              "accepte": [],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Dislike: “I dislike cleaning the classroom.”",
+              "lecon": "anglais-unit1-session2"
+            }
+          ]
+        },
+        {
+          "titre": "Part 2 — Language in use",
+          "genre": "application",
+          "langue": "en-GB",
+          "points": 7,
+          "questions": [
+            {
+              "type": "relier",
+              "q": "Match each word with its meaning.",
+              "paires": [
+                [
+                  "An aunt",
+                  "The sister of your father or of your mother."
+                ],
+                [
+                  "A cousin",
+                  "The child of your uncle or of your aunt."
+                ],
+                [
+                  "A husband",
+                  "A married man."
+                ],
+                [
+                  "Grandparents",
+                  "Your grandfather and your grandmother."
+                ]
+              ],
+              "points": 1,
+              "corrige": "An aunt: the sister of your father or of your mother. A cousin: the child of your uncle or of your aunt. A husband: a married man. Grandparents: your grandfather and your grandmother.",
+              "lecon": "anglais-unit2-family-tree"
+            },
+            {
+              "type": "choix",
+              "q": "The son of your brother or of your sister is your…",
+              "options": [
+                "nephew",
+                "niece",
+                "grandson",
+                "cousin"
+              ],
+              "bonne": 0,
+              "points": 0.5,
+              "corrige": "Nephew: the son of your brother or of your sister. A niece is a girl.",
+              "lecon": "anglais-unit2-family-tree-session2"
+            },
+            {
+              "type": "choix",
+              "q": "Choose the correct sentence.",
+              "options": [
+                "I like speak English.",
+                "I like speaking English.",
+                "I likes speaking English.",
+                "I liking English."
+              ],
+              "bonne": 1,
+              "points": 0.5,
+              "corrige": "I like speaking English. (Après like ou dislike : le verbe + -ing.)",
+              "lecon": "anglais-unit1-session2"
+            },
+            {
+              "type": "trous",
+              "q": "Put the verbs in the present continuous.",
+              "texte": "Listen! The teacher [[is speaking]] (speak) English. The students [[are listening]] (listen). Look, Koffi [[is cleaning]] (clean) the board. I [[am not sleeping]] (not / sleep)!",
+              "points": 1,
+              "corrige": "The teacher is speaking English. The students are listening. Koffi is cleaning the board. I am not sleeping! (Présent continu : am / is / are + verbe-ING.)",
+              "lecon": "anglais-unit1-lesson2-college"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with the possessive case ('s) or with Whose.",
+              "texte": "Adjoua is the sister of Yao: she is [[Yao's]] sister. — [[Whose]] pen is this? — It's Awa's pen.",
+              "points": 0.5,
+              "corrige": "She is Yao's sister. — Whose pen is this? (Le possesseur d'abord, avec 's. Whose = à qui.)",
+              "lecon": "anglais-unit2-family-tree"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with be going to: am, is or are + going to.",
+              "texte": "Tomorrow, I [[am going to]] visit my grandparents. Tonight, my mother [[is going to]] cook rice.",
+              "points": 0.5,
+              "corrige": "I am going to visit my grandparents. My mother is going to cook rice. (Futur proche : am / is / are + going to + verbe.)",
+              "lecon": "anglais-unit2-family-tree-session2"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with from, to, in or at.",
+              "texte": "On Monday, we have maths [[from]] 7:30 [[to]] 9:20. The break is [[at]] 10:15. We don't have class [[in]] the afternoon.",
+              "points": 1,
+              "corrige": "from 7:30 to 9:20 · at 10:15 · in the afternoon. (From … to … : le début et la fin. At + l'heure. In the + moment de la journée.)",
+              "lecon": "anglais-unit1-lesson3-learn-at-school"
+            },
+            {
+              "type": "relier",
+              "q": "Match each question with its answer.",
+              "paires": [
+                [
+                  "Where is the office?",
+                  "It's downstairs, next to the gate."
+                ],
+                [
+                  "May I go out, sir?",
+                  "No, you may not."
+                ],
+                [
+                  "What do you think about History?",
+                  "I think it is interesting."
+                ],
+                [
+                  "Are you learning French now?",
+                  "No, we aren't."
+                ]
+              ],
+              "points": 1,
+              "corrige": "Where is the office? — It's downstairs, next to the gate. May I go out, sir? — No, you may not. What do you think about History? — I think it is interesting. Are you learning French now? — No, we aren't.",
+              "lecon": "anglais-unit1-lesson2-college"
+            },
+            {
+              "type": "ordre",
+              "q": "Put the words in the right order to make a polite question.",
+              "elements": [
+                "Can you tell me",
+                "where",
+                "the canteen",
+                "is?"
+              ],
+              "points": 1,
+              "corrige": "Can you tell me where the canteen is? (Dans la question polie, is va à la fin.)",
+              "lecon": "anglais-unit1-discover-my-school"
+            }
+          ]
+        },
+        {
+          "titre": "Part 3 — Writing",
+          "genre": "production",
+          "langue": "en-GB",
+          "points": 6,
+          "contexte": "A new student arrives at your school. He doesn't know the school, and he asks you for help.",
+          "questions": [
+            {
+              "type": "production",
+              "q": "Write a short text (40 words at least) to present your school to him. Say: the name of your school and your class; where two places are; your opinion about two subjects; what you like doing and what you dislike doing at school.",
+              "points": 6,
+              "mots": 40,
+              "criteres": [
+                "Je dis le nom de mon école et ma classe : I am in 5e at …",
+                "Je dis où sont deux lieux de l'école, avec une préposition : upstairs, next to, behind…",
+                "Je donne mon avis sur deux matières : I find English easy. I think maths is difficult.",
+                "Je dis ce que j'aime et ce que je n'aime pas faire : I like / I dislike + verbe en -ing.",
+                "Chaque phrase commence par une majuscule et finit par un point."
+              ],
+              "exemple": "Welcome to my school! I am in 5e at Collège Moderne Kasséré. It's a grammar school. The library is upstairs, opposite the staff room. The playground is behind the classrooms. English is my favourite subject: I find English interesting. I think physics is difficult. I like playing in the playground, but I dislike cleaning the board.",
+              "lecon": "anglais-unit1-discover-my-school"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Part 1 — Reading comprehension",
+          "genre": "texte",
+          "langue": "en-GB",
+          "points": 7,
+          "contexte": "Read the text carefully. Then do the activities.",
+          "document": {
+            "titre": "A Sunday in Korhogo",
+            "texte": "My name is Fatou. I live in Yopougon with my parents and my little brother Konan. On school days, I get up at half past five, but Konan gets up at six o'clock. We go to school at a quarter to seven.\n\nLast Sunday, we visited our grandparents in Korhogo. It's hot and dry there in December. In the morning, Grandma bought dried fish and bean leaves at the market. Then we cooked the tchonron soup together. Grandma always says: “You must wash your hands before cooking.” Konan has to boil the water and I have to stir the soup.\n\nWe had lunch at midday. In the evening, Grandpa told stories and we played games. Time is money, but Sunday is for the family!"
+          },
+          "questions": [
+            {
+              "type": "vrai-faux",
+              "q": "True or false? Fatou lives in Korhogo.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "False: Fatou lives in Yopougon. Her grandparents live in Korhogo.",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? Konan gets up at half past five.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "False: Konan gets up at six o'clock. Fatou gets up at half past five.",
+              "lecon": "anglais-unit3-time-is-money"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? In December, it's hot and dry in Korhogo.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "True: “It's hot and dry there in December.”",
+              "lecon": "anglais-unit3-weather"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "True or false? In the evening, Grandpa told stories.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "True: “In the evening, Grandpa told stories and we played games.”",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. What time does Fatou go to school?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "At a quarter to seven.",
+                  "mots": [
+                    "quarter to seven",
+                    "quarter to 7",
+                    "6:45",
+                    "6 h 45",
+                    "six forty-five"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "She goes to school at a quarter to seven.",
+              "lecon": "anglais-unit3-time-is-money"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. What did Grandma buy at the market?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "Dried fish.",
+                  "mots": [
+                    "fish"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Bean leaves.",
+                  "mots": [
+                    "leaves",
+                    "leaf",
+                    "bean"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "She bought dried fish and bean leaves.",
+              "lecon": "anglais-unit2-tchonron-soup"
+            },
+            {
+              "type": "redaction",
+              "q": "Answer the question with a full sentence. Grandma has a rule. What must you do before cooking?",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "You must wash your hands.",
+                  "mots": [
+                    "wash&hand",
+                    "clean&hand"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "You must wash your hands before cooking.",
+              "lecon": "anglais-unit2-tchonron-soup"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text the simple past of “buy”.",
+              "reponse": "bought",
+              "accepte": [],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Bought: “Grandma bought dried fish.” Buy is irregular: buy → bought.",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text a word that means “your grandfather and your grandmother”.",
+              "reponse": "grandparents",
+              "accepte": [
+                "our grandparents"
+              ],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Grandparents: “we visited our grandparents in Korhogo.”",
+              "lecon": "anglais-unit2-family-tree"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text a verb that means “to mix with a spoon”.",
+              "reponse": "stir",
+              "accepte": [
+                "to stir"
+              ],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Stir: “I have to stir the soup.”",
+              "lecon": "anglais-unit2-tchonron-soup"
+            },
+            {
+              "type": "saisie",
+              "q": "Find in the text the opposite of “cold”.",
+              "reponse": "hot",
+              "accepte": [],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Hot: “It's hot and dry there.” Hot ≠ cold.",
+              "lecon": "anglais-unit3-weather"
+            }
+          ]
+        },
+        {
+          "titre": "Part 2 — Language in use",
+          "genre": "application",
+          "langue": "en-GB",
+          "points": 7,
+          "questions": [
+            {
+              "type": "relier",
+              "q": "Match each word with its meaning.",
+              "paires": [
+                [
+                  "Sunny",
+                  "The sun is shining."
+                ],
+                [
+                  "Rainy",
+                  "Water falls from the sky."
+                ],
+                [
+                  "Cloudy",
+                  "There are many clouds in the sky."
+                ],
+                [
+                  "Stormy",
+                  "There is rain, wind and thunder."
+                ]
+              ],
+              "points": 1,
+              "corrige": "Sunny: the sun is shining. Rainy: water falls from the sky. Cloudy: there are many clouds in the sky. Stormy: there is rain, wind and thunder.",
+              "lecon": "anglais-unit3-weather"
+            },
+            {
+              "type": "trous",
+              "q": "Put the verbs in the simple present.",
+              "texte": "Every Sunday, my mother [[cooks]] (cook) rice. My father [[goes]] (go) to the mosque. My little sister [[studies]] (study) in the evening. We [[don't sweep|do not sweep]] (not / sweep) the yard.",
+              "points": 1,
+              "corrige": "My mother cooks · my father goes · my little sister studies · we don't sweep. (Avec he, she, it : le verbe prend un -s. Go → goes, study → studies.)",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "trous",
+              "q": "Put the verbs in the simple past.",
+              "texte": "Last Sunday, we [[visited]] (visit) our aunt. We [[went]] (go) to the beach and we [[ate]] (eat) fish. I [[didn't take|did not take]] (not / take) photos.",
+              "points": 1,
+              "corrige": "We visited · we went · we ate · I didn't take. (Visit + ed. Go → went, eat → ate. Après didn't, le verbe reste à la base.)",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with have to or has to.",
+              "texte": "My brother [[has to]] wash the pot. We [[have to]] buy salt at the market.",
+              "points": 0.5,
+              "corrige": "My brother has to wash the pot. We have to buy salt. (Has to avec he, she, it ; have to avec I, you, we, they.)",
+              "lecon": "anglais-unit2-tchonron-soup"
+            },
+            {
+              "type": "trous",
+              "q": "Write the time in words.",
+              "texte": "7 h 00 → It's seven [[o'clock]]. 9 h 30 → It's [[half]] past nine. 5 h 15 → It's a quarter [[past]] five. 10 h 45 → It's a quarter to [[eleven]].",
+              "points": 1,
+              "corrige": "It's seven o'clock. It's half past nine. It's a quarter past five. It's a quarter to eleven. (Après la demie, on dit to et l'heure qui arrive.)",
+              "lecon": "anglais-unit3-time-is-money"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with in, on or at.",
+              "texte": "I sleep [[at]] night. It rains a lot [[in]] the rainy season.",
+              "points": 0.5,
+              "corrige": "At night · in the rainy season. (Attention : in the morning, mais at night.)",
+              "lecon": "anglais-unit3-weather"
+            },
+            {
+              "type": "relier",
+              "q": "Match each question with its answer.",
+              "paires": [
+                [
+                  "Did you go to the beach last Sunday?",
+                  "Yes, I did."
+                ],
+                [
+                  "Does your mother cook on Sundays?",
+                  "Yes, she does."
+                ],
+                [
+                  "What did you eat?",
+                  "We ate rice and chicken."
+                ],
+                [
+                  "What's the weather like today?",
+                  "It's cloudy."
+                ]
+              ],
+              "points": 1,
+              "corrige": "Did you go…? — Yes, I did. Does your mother cook…? — Yes, she does. What did you eat? — We ate rice and chicken. What's the weather like today? — It's cloudy.",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            },
+            {
+              "type": "ordre",
+              "q": "Put the words in the right order to make a question.",
+              "elements": [
+                "What time",
+                "does",
+                "your brother",
+                "get up?"
+              ],
+              "points": 1,
+              "corrige": "What time does your brother get up? (What time + does + sujet + verbe ?)",
+              "lecon": "anglais-unit3-time-is-money"
+            }
+          ]
+        },
+        {
+          "titre": "Part 3 — Writing",
+          "genre": "production",
+          "langue": "en-GB",
+          "points": 6,
+          "contexte": "Your English teacher asks the class: “What do you do on Sundays?”",
+          "questions": [
+            {
+              "type": "production",
+              "q": "Write a paragraph about your Sundays (40 words at least). Say: what time you get up; what you and your family usually do on Sundays; what you did last Sunday; what the weather is like today.",
+              "points": 6,
+              "mots": 40,
+              "criteres": [
+                "Je donne l'heure d'au moins deux activités, avec at : at seven o'clock, at half past six…",
+                "Je dis ce que je fais d'habitude au présent simple, avec un -s pour he ou she : my mother cooks…",
+                "Je raconte dimanche dernier au prétérit : I visited, we went, we ate…",
+                "Je dis le temps qu'il fait : It's sunny. It's rainy.",
+                "Chaque phrase commence par une majuscule et finit par un point."
+              ],
+              "exemple": "On Sundays, I get up at seven o'clock. I have a shower and I have breakfast with my family. My mother cooks rice and my father washes the car. We go to church at nine o'clock. Last Sunday, we visited my aunt in Bingerville. We ate chicken and I played games with my cousins. Today, it's sunny and hot.",
+              "lecon": "anglais-unit2-sunday-with-my-family"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

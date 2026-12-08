@@ -509,27 +509,37 @@ entraînait à reconnaître (QCM, indices) ; la composition demande d'écrire de
 mémoire, sans aide, en temps limité.
 
 - **Composition blanche** : `5e/composition.html?matiere=<matière>`
-  (`js/composition.js`, `css/composition.css`). Un sujet sur 20 en 45 min, ou
-  un exercice en 15 min. Chat et recherche fermés, aucune aide, correction à la
-  fin. Les sujets sont dans `data/compositions/<matière>.json` (format en tête
-  de `js/composition.js`) : restitution, schéma à compléter ou dessin sur
-  papier, situation d'évaluation. `&imprimer=1` : le sujet sur papier, puis le
-  corrigé et le barème. `&lancer=1&exo=2` : l'exercice 2 du sujet fait le
-  moins récemment. La note part au suivi (`composition/<matière>/<sujet>`,
-  score en quarts de point) : partie « Compositions blanches » de `suivi.html`.
+  (`js/composition.js`, `css/composition.css`), dans les 8 matières. Un sujet
+  sur 20 (45 ou 60 min), ou un exercice seul (sa part du temps). Chat et
+  recherche fermés, aucune aide, correction à la fin. Les sujets sont dans
+  `data/compositions/<matière>.json` ; le format, matière par matière, est
+  dans `docs/prompt-compositions.md`. Les formes d'évaluation : restitution,
+  texte à trous, vrai ou faux, QCM, relier, remettre dans l'ordre, calcul,
+  schéma à compléter, dessin ou construction sur papier, texte d'étude,
+  documents (tableau, figure), dictée lue par la voix du navigateur,
+  expression écrite, situation d'évaluation. `&imprimer=1` : le sujet sur
+  papier, puis le corrigé et le barème. `&lancer=1&exo=2` : l'exercice 2 du
+  sujet fait le moins récemment. La note part au suivi
+  (`composition/<matière>/<sujet>`, score en quarts de point) : partie
+  « Compositions blanches » de `suivi.html`.
+  `npm run verifier:compositions` (lancé par `build:all`) vérifie chaque sujet :
+  la réponse modèle rapporte tous les points, une copie vide n'en rapporte aucun.
 - **Carnet d'erreurs** (`js/progression.js`, `carnet`) : une question ratée dans
   un quiz de leçon, une interro ou une composition revient le lendemain, puis
   3 jours après. Juste deux fois de suite : elle sort. On les revoit dans
   `5e/erreurs.html` (`js/carnet.js`) ; celles de composition se réécrivent dans
   `5e/composition.html?matiere=…&erreurs=1`. Sauvegardé avec la progression.
 - **Programme du jour** (`js/accueil.js`, carte en haut de l'accueil) : mes
-  erreurs du jour (10 min), réciter (10 min), un exercice de composition
-  (20 min), la leçon du jour (20 min). Le week-end : la composition complète.
-  Chaque étape se coche toute seule.
+  erreurs du jour (10 min), réciter le cours (15 min, `&genre=restitution`),
+  un exercice de composition dans une autre matière (20 min, `&genre=autre`),
+  la leçon du jour (20 min). Le week-end : une composition complète. Chaque
+  étape prend la matière travaillée il y a le plus longtemps, et se coche
+  toute seule.
 
 Pour une nouvelle matière : écrire `data/compositions/<matière>.json`, puis
-ajouter la matière à `MATIERES_COMPOSITION` dans `js/accueil.js`. La carte de
-sa page de matière est générée par `npm run build:programme`.
+`npm run build:all`. Le catalogue (`composition` dans `js/programme-5e.js`)
+ajoute alors la matière à l'accueil, au programme du jour, au cache hors-ligne
+et à sa page de matière.
 
 ### 📅 Emploi du temps
 

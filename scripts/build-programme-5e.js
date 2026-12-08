@@ -79,17 +79,30 @@ function sommaireVide(matiere) {
  * La carte « Composition blanche » (5e/composition.html), si la matière a des
  * sujets dans data/compositions/<matiere>.json.
  */
-function carteComposition(matiere) {
+/** Ce que l'accueil doit savoir des compositions d'une matière, ou null. */
+function infoComposition(matiere) {
     const fichier = path.join(DOSSIER_COMPOSITIONS, matiere.id + '.json');
-    if (!fs.existsSync(fichier)) return '';
-    const sujets = (JSON.parse(fs.readFileSync(fichier, 'utf8')).sujets || []).length;
-    if (!sujets) return '';
+    if (!fs.existsSync(fichier)) return null;
+    const sujets = JSON.parse(fs.readFileSync(fichier, 'utf8')).sujets || [];
+    if (!sujets.length) return null;
+    const genres = [];
+    sujets.forEach((s) => (s.exercices || []).forEach((ex, i) => {
+        const g = ex.genre || (i === 0 ? 'restitution' : 'application');
+        if (!genres.includes(g)) genres.push(g);
+    }));
+    return { sujets: sujets.length, duree: Math.max(...sujets.map((s) => s.duree || 45)), genres };
+}
+
+function carteComposition(matiere) {
+    const info = infoComposition(matiere);
+    if (!info) return '';
+    const sujets = info.sujets;
     return `      <div class="composition-matiere">
         <a class="interro-carte" href="composition.html?matiere=${encodeURIComponent(matiere.id)}">
           <span class="interro-eclair" aria-hidden="true">📝</span>
           <span class="interro-texte">
             <strong class="interro-titre">Composition blanche</strong>
-            <span class="interro-detail">${sujets} sujet${sujets > 1 ? 's' : ''} sur 20, comme en classe · 45 min, ou un exercice en 15 min</span>
+            <span class="interro-detail">${sujets} sujet${sujets > 1 ? 's' : ''} sur 20, comme en classe · ${info.duree} min, ou un exercice à la fois</span>
           </span>
           <span class="interro-fleche" aria-hidden="true">→</span>
         </a>
@@ -278,6 +291,9 @@ function ecrireProgrammeJS(programme, matieres) {
             icone: m.icone,
             couleur: m.couleur || null,
             description: m.description,
+            // `composition` : les compositions blanches de la matière
+            // (data/compositions/<id>.json), pour le programme du jour de l'accueil.
+            composition: infoComposition(m),
             lecons: (m.lecons || []).map((l) => Object.assign({
                 id: l.id,
                 titre: l.titre,

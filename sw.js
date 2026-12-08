@@ -10,7 +10,7 @@
 // Seules les images et les polices, qui ne changent jamais, restent
 // « cache d'abord ».
 
-const CACHE_NAME = 'karniella-cache-v97';
+const CACHE_NAME = 'karniella-cache-v98';
 const DATA_CACHE_NAME = 'karniella-data-v1';
 
 // Au-delà, on sert la copie en cache (si on en a une) et le réseau continue
@@ -89,7 +89,6 @@ const FILES_TO_CACHE = [
 
     '/data/section-questions.json',
     '/data/programme-5e.json',
-    '/data/compositions/physique-chimie.json',
 
     '/manifest.json',
     '/icons/icon-192x192.png',
@@ -117,6 +116,17 @@ try {
 } catch (err) {
     // Index pas encore généré : le chat retombera sur sa base en dur.
     console.warn('[ServiceWorker] base du chat absente', err);
+}
+
+/* Les sujets de composition blanche : la liste vient du catalogue
+   (`composition` des matières dans js/programme-5e.js). */
+try {
+    importScripts('/js/programme-5e.js');
+    for (const m of (self.KarniellaProgramme || {}).matieres || []) {
+        if (m.composition) FICHIERS_CHAT.push('/data/compositions/' + m.id + '.json');
+    }
+} catch (err) {
+    console.warn('[ServiceWorker] catalogue absent', err);
 }
 
 /* Les questions des interros surprises (`npm run build:interros`), pour

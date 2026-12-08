@@ -240,15 +240,92 @@ body.composition-page {
 .cb-feuille .cb-exercice { padding: 0; border: 0; margin-top: 18px; }
 .cb-feuille h1 { font-size: 22px; }
 .cb-feuille-tete p { margin: 4px 0; }
-.cb-lignes { border-bottom: 1px dotted var(--doux); }
-.cb-lignes-1 { height: 30px; }
-.cb-lignes-3 {
-    height: 90px;
-    border-bottom: 0;
-    background: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, var(--bord) 29px, var(--bord) 30px);
-}
+.cb-ligne { height: 30px; border-bottom: 1px dotted var(--doux); }
 .cb-cadre-dessin { height: 220px; border: 1.5px solid var(--bord); border-radius: 8px; }
 .cb-feuille-corrige.cb-sans { display: none; }
+
+/* Les supports : texte d'étude, tableau, figure */
+.cb-document {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--bord);
+    border-radius: 12px;
+    background: var(--surface);
+}
+.cb-document-titre { margin: 0 0 8px; font-weight: 700; text-align: center; }
+.cb-paragraphe { margin: 0 0 8px; line-height: 1.6; }
+.cb-numero { font-weight: 700; color: var(--doux); }
+.cb-source { margin: 4px 0 0; font-size: 14px; font-style: italic; color: var(--doux); text-align: right; }
+.cb-tableau { margin: 0 0 12px; overflow-x: auto; }
+.cb-tableau table { border-collapse: collapse; min-width: 100%; font-size: 15px; }
+.cb-tableau caption { margin-bottom: 6px; font-weight: 700; text-align: left; }
+.cb-tableau th, .cb-tableau td { padding: 6px 8px; border: 1px solid var(--bord); text-align: left; vertical-align: top; }
+.cb-tableau th { background: var(--surface-douce); }
+.cb-figure { margin: 0 0 12px; }
+.cb-figure-dessin { max-width: 340px; color: var(--encre); }
+.cb-figure-dessin svg, .cb-modele svg { display: block; width: 100%; height: auto; }
+.cb-figure figcaption { font-size: 14px; color: var(--doux); }
+.cb-relire { margin: 0 0 12px; }
+.cb-relire > summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+
+/* Relier, remettre dans l'ordre, calcul */
+.cb-calcul { max-width: 260px; }
+.cb-relier, .cb-ordre { display: grid; gap: 8px; }
+.cb-relier-ligne, .cb-ordre-ligne {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--bord);
+    border-radius: 10px;
+}
+.cb-relier-gauche { flex: 1 1 140px; font-weight: 700; }
+.cb-relier-choix, .cb-ordre-rang {
+    min-height: 40px;
+    border: 2px solid var(--bord);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--encre);
+    font: inherit;
+}
+.cb-relier-choix { flex: 1 1 160px; width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.cb-ordre-rang { width: 64px; flex: none; }
+.cb-ordre-ligne span { flex: 1; min-width: 0; text-align: left; }
+
+/* La dictée et le texte à écrire */
+.cb-dictee-lecteur { display: grid; gap: 6px; }
+.cb-dictee-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-dictee-info { margin: 0; font-size: 15px; color: var(--doux); }
+.cb-compte { margin: 0; font-size: 15px; color: var(--doux); }
+.cb-compte-ok { color: var(--succes-texte, green); font-weight: 700; }
+.cb-ta-copie {
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-douce);
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+.cb-exemple { margin: 6px 0; }
+.cb-exemple > summary { cursor: pointer; font-weight: 700; }
+.cb-legende-dictee { margin: 0 0 4px; font-size: 15px; }
+.cb-dictee-corrigee { margin: 0 0 8px; line-height: 1.8; }
+.cb-mot-faux {
+    padding: 0 3px;
+    border-radius: 4px;
+    background: var(--erreur-fond, #fde8e6);
+    color: var(--erreur-texte, red);
+    font-weight: 700;
+    text-decoration: underline wavy;
+}
+
+/* Sur la feuille imprimée */
+.cb-relier-papier { border-collapse: collapse; width: 100%; }
+.cb-relier-papier td { padding: 6px 4px; width: 50%; vertical-align: top; }
+.cb-relier-papier td:first-child { text-align: right; padding-right: 28px; }
+.cb-relier-papier td:last-child { padding-left: 28px; }
+.cb-ordre-papier { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 
 @media (max-width: 420px) {
     .cb-barre { flex-wrap: wrap; }
@@ -266,6 +343,8 @@ body.composition-page {
     .cb-feuille-corrige { break-before: page; }
     .cb-question { break-inside: avoid; }
     .cb-feuille h2 { break-after: avoid; }
-    .cb-feuille .cb-contexte { break-inside: avoid; break-after: avoid; }
+    .cb-feuille .cb-contexte, .cb-feuille .cb-document, .cb-feuille .cb-tableau, .cb-feuille .cb-figure { break-inside: avoid; }
+    .cb-feuille .cb-contexte { break-after: avoid; }
+    .cb-tableau { overflow: visible; }
     .cb-schema-dessin { max-width: 300px; }
 }
