@@ -67,11 +67,13 @@
             return '🚀 Mission : ' + (l ? l.titre : page.slice(8));
         }
         if (page.indexOf('saisie-') === 0) { return '✍️ Leçon ajoutée n° ' + page.slice(7); }
+        if (page === 'carnet') { return '📒 Mes erreurs du jour'; }
         if (page.indexOf('composition/') === 0) {
             // composition/<matiere>/<sujet>[/<exercice>] : js/composition.js
             var c = page.split('/');
-            return '📝 Composition blanche n° ' + c[2] + (c[3] ? ', exercice ' + c[3] : '') +
-                (MATIERES[c[1]] ? ' · ' + MATIERES[c[1]].nom : '');
+            var nomM = MATIERES[c[1]] ? ' · ' + MATIERES[c[1]].nom : '';
+            if (c[2] === 'erreurs') { return '📒 Erreurs de composition réécrites' + nomM; }
+            return '📝 Composition blanche n° ' + c[2] + (c[3] ? ', exercice ' + c[3] : '') + nomM;
         }
         if (LECONS[page]) { return (LECONS[page].icone || '📘') + ' ' + LECONS[page].titre; }
         if (MATIERES[page]) { return (MATIERES[page].icone || '') + ' Sommaire ' + MATIERES[page].nom; }

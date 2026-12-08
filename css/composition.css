@@ -48,6 +48,7 @@ body.composition-page {
 .cb-conseils ul { margin: 0; padding-left: 22px; }
 .cb-reprise { border-color: var(--orange, var(--rose)); background: var(--orange-pale, var(--surface)); }
 .cb-reprise p { margin: 0 0 10px; font-weight: 700; }
+.cb-erreurs { border: 3px solid var(--orange, var(--rose)); background: var(--orange-pale, var(--surface)); }
 .cb-derniere { margin: 0 0 12px; color: var(--doux); }
 .cb-exos { margin-top: 14px; }
 .cb-exos-titre { margin: 0 0 8px; font-weight: 700; }

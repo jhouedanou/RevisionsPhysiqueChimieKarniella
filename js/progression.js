@@ -228,6 +228,111 @@
         return (page && page.erreurs) ? page.erreurs.slice() : [];
     }
 
+    /* ============================================================
+       Le carnet d'erreurs : une erreur revient plusieurs jours de suite
+       ============================================================
+       Chaque question ratée (quiz de leçon, interro, composition blanche)
+       entre dans `donnees.carnet`. Elle revient le lendemain, puis 3 jours
+       après. Deux bonnes réponses de suite, ces jours-là : elle sort. Une
+       question déjà ratée deux fois revient une 3e fois, 7 jours après.
+       Une nouvelle erreur la fait repartir du début.
+
+       Une entrée : { o: origine (lecon, interro, composition), l: leçon,
+       r: sujet de composition, q: texte de la question, f: nombre de jours
+       d'erreur, b: bonnes réponses de suite, p: jour où elle revient,
+       e: dernier jour d'erreur, a: ajout, m: dernière modification }.
+       La question entière est relue dans les données au moment de revoir
+       (js/carnet.js, js/composition.js). `carnetSortis` garde la date de
+       sortie, pour que la sauvegarde (js/sauvegarde.js) ne la fasse pas revenir. */
+
+    var INTERVALLES = [1, 3, 7];   // jours avant le retour, selon les bonnes réponses déjà faites
+    var MAX_CARNET = 200;
+
+    function plusJours(cle, n) {
+        var m = cle.split('-');
+        return jourDe(new Date(+m[0], +m[1] - 1, +m[2] + n));
+    }
+
+    function cleCarnet(x) {
+        return (x.origine || x.o) + '|' + (x.ref || x.r || x.lecon || x.l || '') + '|' + String(x.q).slice(0, 200);
+    }
+
+    /** Bonnes réponses de suite pour sortir du carnet. */
+    function besoin(e) { return e.f >= 2 ? 3 : 2; }
+
+    /**
+     * `liste` : [{ origine, lecon, ref, q, ok }] — les questions d'un quiz
+     * qui vient de finir. Une erreur entre (ou repart du début) ; une bonne
+     * réponse ne compte que le jour où la question revient (pas avant).
+     */
+    function carnetNoter(liste) {
+        if (!liste || !liste.length) { return; }
+        var donnees = lire();
+        var carnet = donnees.carnet || (donnees.carnet = {});
+        var sortis = donnees.carnetSortis || (donnees.carnetSortis = {});
+        var aujourdhui = jourDe(), maintenant = Date.now(), change = false;
+        liste.forEach(function (x) {
+            if (!x || !x.q || !x.origine) { return; }
+            var cle = cleCarnet(x), e = carnet[cle];
+            if (!x.ok) {
+                if (!e) {
+                    e = carnet[cle] = { o: x.origine, l: x.lecon || null, q: String(x.q).slice(0, 300), f: 0, b: 0, a: maintenant };
+                    if (x.ref) { e.r = String(x.ref); }
+                }
+                if (e.e !== aujourdhui) { e.f += 1; e.e = aujourdhui; }
+                e.b = 0;
+                e.p = plusJours(aujourdhui, INTERVALLES[0]);
+                e.m = maintenant;
+                delete sortis[cle];
+                change = true;
+            } else if (e && e.p <= aujourdhui) {
+                e.b += 1;
+                e.m = maintenant;
+                if (e.b >= besoin(e)) {
+                    delete carnet[cle];
+                    sortis[cle] = maintenant;
+                } else {
+                    e.p = plusJours(aujourdhui, INTERVALLES[Math.min(e.b, INTERVALLES.length - 1)]);
+                }
+                change = true;
+            }
+        });
+        if (!change) { return; }
+        // Trop d'entrées : les plus anciennes partent.
+        var cles = Object.keys(carnet);
+        if (cles.length > MAX_CARNET) {
+            cles.sort(function (a, b) { return carnet[a].a - carnet[b].a; })
+                .slice(0, cles.length - MAX_CARNET)
+                .forEach(function (k) { delete carnet[k]; });
+        }
+        ecrire(donnees);
+    }
+
+    /** Une question introuvable dans les données (leçon modifiée) : elle sort. */
+    function carnetRetirer(cle) {
+        var donnees = lire();
+        if (!donnees.carnet || !donnees.carnet[cle]) { return; }
+        delete donnees.carnet[cle];
+        (donnees.carnetSortis || (donnees.carnetSortis = {}))[cle] = Date.now();
+        ecrire(donnees);
+    }
+
+    /**
+     * Les entrées du carnet, avec leur clé. `quand` : 'jour' (à revoir
+     * aujourd'hui, les plus en retard d'abord), sinon toutes.
+     */
+    function carnet(quand) {
+        var c = lire().carnet || {}, aujourdhui = jourDe();
+        return Object.keys(c).map(function (k) {
+            var e = c[k];
+            return { cle: k, origine: e.o, lecon: e.l, ref: e.r || null, q: e.q, fois: e.f, bonnes: e.b, prochaine: e.p };
+        }).filter(function (e) {
+            return quand !== 'jour' || e.prochaine <= aujourdhui;
+        }).sort(function (a, b) {
+            return a.prochaine < b.prochaine ? -1 : a.prochaine > b.prochaine ? 1 : b.fois - a.fois;
+        });
+    }
+
     /** Meilleure tentative chronométrée : d'abord le score, puis le temps le plus court. */
     function majRecord(page, t) {
         var r = page.record;
@@ -421,6 +526,10 @@
         enregistrerRevision: enregistrerRevision,
         noterErreurs: noterErreurs,
         erreurs: erreurs,
+        carnetNoter: carnetNoter,
+        carnetRetirer: carnetRetirer,
+        carnet: carnet,
+        jour: function () { return jourDe(); },
         enregistrerQuestion: enregistrerQuestion,
         marquerLecture: marquerLecture,
         record: record,

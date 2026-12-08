@@ -100,7 +100,62 @@
     }
 
     function sujetDe(id) {
+        if (String(id) === 'erreurs') { return (etat && etat.sujetErreurs) || sujetErreurs(); }
         return (data.sujets || []).filter(function (s) { return String(s.id) === String(id); })[0] || null;
+    }
+
+    /* ============================================================
+       Mes erreurs à réécrire : le carnet d'erreurs (js/progression.js)
+       ============================================================
+       Les questions de composition ratées reviennent le lendemain, puis
+       3 jours après. On les réécrit, sans aide, dans un « sujet » fait de
+       leurs exercices d'origine (avec leur texte de départ). */
+
+    var MAX_ERREURS = 6;             // questions réécrites par séance
+
+    function carnetDuJour() {
+        var P = window.KarniellaProgression;
+        if (!P || !P.carnet) { return []; }
+        return P.carnet('jour').filter(function (e) {
+            return e.origine === 'composition' && String(e.ref || '').indexOf(matiere + '/') === 0;
+        });
+    }
+
+    function sujetErreurs() {
+        var P = window.KarniellaProgression;
+        var exos = {}, ordre = [], n = 0;
+        carnetDuJour().forEach(function (e) {
+            if (n >= MAX_ERREURS) { return; }
+            var sujet = sujetDe(e.ref.split('/')[1]);
+            var trouve = null;
+            (sujet ? sujet.exercices : []).forEach(function (ex, i) {
+                ex.questions.forEach(function (q) {
+                    if (!trouve && String(q.q).slice(0, 200) === String(e.q).slice(0, 200)) { trouve = { ex: ex, i: i, q: q }; }
+                });
+            });
+            if (!trouve) { if (P && P.carnetRetirer) { P.carnetRetirer(e.cle); } return; }
+            var k = sujet.id + '/' + trouve.i;
+            if (!exos[k]) {
+                exos[k] = {
+                    titre: trouve.ex.titre.replace(/^Exercice \d — /, '') + ' · ' + sujet.titre.replace('Composition blanche', 'sujet'),
+                    genre: trouve.ex.genre,
+                    contexte: trouve.ex.contexte,
+                    points: 0,
+                    questions: []
+                };
+                ordre.push(k);
+            }
+            exos[k].questions.push(Object.assign({}, trouve.q, { ref: e.ref }));
+            exos[k].points += trouve.q.points;
+            n++;
+        });
+        if (!n) { return null; }
+        return {
+            id: 'erreurs',
+            titre: '📒 Mes erreurs à réécrire',
+            duree: DUREE_EXO,
+            exercices: ordre.map(function (k) { return exos[k]; })
+        };
     }
 
     function cleDe(sujet, exo) {
@@ -435,12 +490,36 @@
         zone.appendChild(conseils);
 
         var enCours = lireJSON(CLE_EN_COURS);
-        if (enCours && enCours.matiere === matiere && sujetDe(enCours.sujet)) {
+        var sujetEnCours = enCours && enCours.matiere === matiere ? (enCours.sujetErreurs || sujetDe(enCours.sujet)) : null;
+        if (sujetEnCours) {
             var reprise = el('div', 'cb-reprise');
-            reprise.appendChild(el('p', '', '⏱ Tu as une composition en cours : ' + sujetDe(enCours.sujet).titre +
+            reprise.appendChild(el('p', '', '⏱ Tu as une composition en cours : ' + sujetEnCours.titre +
                 (enCours.exo != null ? ', exercice ' + (enCours.exo + 1) : '') + '.'));
             reprise.appendChild(bouton('Reprendre', 'cb-bouton cb-principal', function () { reprendre(enCours); }));
             zone.appendChild(reprise);
+        }
+
+        var aReecrire = carnetDuJour().length;
+        var plusTard = 0;
+        var P = window.KarniellaProgression;
+        if (P && P.carnet) {
+            plusTard = P.carnet().filter(function (e) {
+                return e.origine === 'composition' && String(e.ref || '').indexOf(matiere + '/') === 0;
+            }).length - aReecrire;
+        }
+        if (aReecrire) {
+            var carteErreurs = el('section', 'cb-sujet cb-erreurs');
+            carteErreurs.appendChild(el('h2', '', '📒 Mes erreurs à réécrire'));
+            carteErreurs.appendChild(el('p', 'cb-derniere', aReecrire + (aReecrire > 1 ? ' questions ratées reviennent' : ' question ratée revient') +
+                ' aujourd\'hui. Réécris-' + (aReecrire > 1 ? 'les' : 'la') + ' sans aide.'));
+            carteErreurs.appendChild(bouton('Les réécrire · ' + DUREE_EXO + ' min', 'cb-bouton cb-principal', function () {
+                var s = sujetErreurs();
+                if (s) { commencer(s, null); } else { ecranDepart(); }
+            }));
+            zone.appendChild(carteErreurs);
+        } else if (plusTard > 0) {
+            zone.appendChild(el('p', 'cb-intro', '📒 ' + plusTard + (plusTard > 1 ? ' erreurs reviendront' : ' erreur reviendra') +
+                ' les prochains jours, pour les réécrire.'));
         }
 
         data.sujets.forEach(function (sujet) {
@@ -482,6 +561,8 @@
     function commencer(sujet, exo) {
         var duree = (exo == null ? sujet.duree : DUREE_EXO) * 60000;
         etat = { matiere: matiere, sujet: sujet.id, exo: exo, debut: Date.now(), fin: Date.now() + duree, reponses: {} };
+        // Le sujet des erreurs change chaque jour : on le garde tel quel pour la reprise.
+        if (sujet.id === 'erreurs') { etat.sujetErreurs = sujet; }
         sauver();
         epreuve();
     }
@@ -795,7 +876,7 @@
         total = quart(total);
         var sur20 = max ? total * 20 / max : 0;
         var cle = cleDe(sujet, etat.exo);
-        var avant = etat.noteFaite ? null : dernier(cle);
+        var avant = etat.noteFaite || sujet.id === 'erreurs' ? null : dernier(cle);
         var duree = Math.round(((etat.rendu || Date.now()) - etat.debut) / 1000);
 
         if (!etat.noteFaite) {
@@ -810,6 +891,18 @@
                 duree: Math.min(duree, 86400),
                 details: details
             });
+            // Le carnet d'erreurs : une question pas entièrement juste revient demain.
+            var P = window.KarniellaProgression;
+            if (P && P.carnetNoter) {
+                var carnet = [];
+                exos.forEach(function (x) {
+                    x.ex.questions.forEach(function (q, iq) {
+                        var c = corriger(q, etat.reponses[idQ(x.i, iq)]);
+                        carnet.push({ origine: 'composition', lecon: q.lecon || null, ref: q.ref || (matiere + '/' + sujet.id), q: q.q, ok: c.pts >= c.max });
+                    });
+                });
+                P.carnetNoter(carnet);
+            }
             document.dispatchEvent(new CustomEvent('karniella:composition-finie', {
                 detail: { cle: cle, note: total, max: max, details: details }
             }));
@@ -1025,6 +1118,12 @@
             .then(function (d) {
                 data = d;
                 document.title = 'Composition blanche · ' + nomMatiere() + ' - Révisions Karniella';
+                if (params.get('erreurs')) {
+                    var enCoursE = lireJSON(CLE_EN_COURS);
+                    if (enCoursE && enCoursE.matiere === matiere && enCoursE.sujet === 'erreurs' && enCoursE.sujetErreurs) { reprendre(enCoursE); return; }
+                    var se = sujetErreurs();
+                    if (se) { commencer(se, null); return; }
+                }
                 var sujet = params.get('sujet') ? sujetDe(params.get('sujet')) : null;
                 if (sujet && params.get('imprimer')) { feuille(sujet); return; }
                 if (sujet && params.get('lancer')) {

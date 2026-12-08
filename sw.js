@@ -32,6 +32,7 @@ const FILES_TO_CACHE = [
     '/5e/interro.html',
     '/5e/imprimer-quiz.html',
     '/5e/composition.html',
+    '/5e/erreurs.html',
     '/5e/emploi-du-temps.html',
     '/5e/lecon.html',
 
@@ -54,6 +55,7 @@ const FILES_TO_CACHE = [
     '/js/accueil.js',
     '/js/imprimer-quiz.js',
     '/js/composition.js',
+    '/js/carnet.js',
     '/js/programme-5e.js',
     '/js/inscrire-sw.js',
     '/js/chat-assistant.js',
