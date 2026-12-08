@@ -158,6 +158,18 @@
         };
     }
 
+    /** Le sujet fait le moins récemment (pour cet exercice), ou jamais fait. */
+    function sujetAuChoix(exo) {
+        var choix = null, plusVieux = Infinity;
+        (data.sujets || []).forEach(function (s) {
+            if (exo != null && !s.exercices[exo]) { return; }
+            var d = dernier(cleDe(s, exo));
+            var quand = d ? d.date : 0;
+            if (quand < plusVieux) { plusVieux = quand; choix = s; }
+        });
+        return choix;
+    }
+
     function cleDe(sujet, exo) {
         return matiere + '/' + sujet.id + (exo == null ? '' : '/' + (exo + 1));
     }
@@ -1126,10 +1138,17 @@
                 }
                 var sujet = params.get('sujet') ? sujetDe(params.get('sujet')) : null;
                 if (sujet && params.get('imprimer')) { feuille(sujet); return; }
-                if (sujet && params.get('lancer')) {
+                if (params.get('lancer')) {
                     var exo = params.get('exo') ? Number(params.get('exo')) - 1 : null;
-                    if (exo != null && !sujet.exercices[exo]) { exo = null; }
                     var enCours = lireJSON(CLE_EN_COURS);
+                    // Sans sujet (le programme du jour, js/accueil.js) : celui en cours,
+                    // sinon celui fait le moins récemment.
+                    if (!sujet && enCours && enCours.matiere === matiere && enCours.exo === exo && enCours.sujet !== 'erreurs') {
+                        sujet = sujetDe(enCours.sujet);
+                    }
+                    if (!sujet) { sujet = sujetAuChoix(exo); }
+                    if (!sujet) { ecranDepart(); return; }
+                    if (exo != null && !sujet.exercices[exo]) { exo = null; }
                     if (enCours && enCours.matiere === matiere && String(enCours.sujet) === String(sujet.id) && enCours.exo === exo) {
                         reprendre(enCours);
                     } else {

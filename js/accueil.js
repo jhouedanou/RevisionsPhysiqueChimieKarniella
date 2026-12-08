@@ -407,12 +407,89 @@
         return 'Salut Karniella 👋';
     }
 
-    function etapeObjectif(fait, texte) {
+    /* ------------------------------------------------------------
+       Le programme du jour : 1 h, comme une composition qui se prépare
+       ------------------------------------------------------------
+       1. Mes erreurs du jour (le carnet, js/progression.js, 5e/erreurs.html).
+       2. Réciter : l'exercice 1 d'une composition blanche (5e/composition.html).
+       3. Un exercice de composition : le schéma ou la situation, un jour sur deux.
+          Le week-end, 2 et 3 deviennent la composition complète (45 min).
+       4. La leçon du jour : lire une leçon et faire son quiz.
+       Chaque case se coche toute seule quand c'est fait. */
+
+    /** Les compositions blanches faites aujourd'hui (js/composition.js, karniella-compositions). */
+    function compositionsDuJour(matiere) {
+        var faites = [];
+        try {
+            var tous = JSON.parse(window.localStorage.getItem('karniella-compositions')) || {};
+            var aujourdhui = new Date().toDateString();
+            Object.keys(tous).forEach(function (cle) {
+                var morceaux = cle.split('/');
+                if (morceaux[0] !== matiere || morceaux[1] === 'erreurs') { return; }
+                if ((tous[cle] || []).some(function (r) { return new Date(r.date).toDateString() === aujourdhui; })) {
+                    faites.push(morceaux[2] ? Number(morceaux[2]) : 0);   // 0 : la composition complète
+                }
+            });
+        } catch (err) { /* stockage indisponible : rien de coché */ }
+        return faites;
+    }
+
+    function erreursDuJour() {
+        var P = window.KarniellaProgression;
+        return P && P.carnet ? P.carnet('jour').length : 0;
+    }
+
+    function etapeProgramme(fait, lien, texte, duree, detail) {
         var li = creer('li', fait ? 'fait' : '');
         li.appendChild(creer('span', 'coche', fait ? '✓' : '')).setAttribute('aria-hidden', 'true');
-        li.appendChild(document.createTextNode(texte));
+        var corps = creer('span', 'programme-texte');
+        var a = creer('a', '', texte);
+        a.href = lien;
+        corps.appendChild(a);
+        corps.appendChild(creer('span', 'programme-duree', ' · ' + duree));
+        if (detail) { corps.appendChild(creer('span', 'detail', detail)); }
+        li.appendChild(corps);
         if (fait) { li.appendChild(creer('span', 'lecteur-seul', ' (fait)')); }
         return li;
+    }
+
+    function carteProgramme(jour, lecon) {
+        var matiere = MATIERES_COMPOSITION[0];
+        var lienCompo = '5e/composition.html?matiere=' + encodeURIComponent(matiere) + '&lancer=1';
+        var faites = compositionsDuJour(matiere);
+        var aujourdhui = new Date();
+        var weekend = aujourdhui.getDay() === 0 || aujourdhui.getDay() === 6;
+        var nbErreurs = erreursDuJour();
+        var etapes = [];
+
+        etapes.push(etapeProgramme(nbErreurs === 0, '5e/erreurs.html', 'Mes erreurs du jour', '10 min',
+            nbErreurs ? (nbErreurs > 1 ? nbErreurs + ' questions reviennent' : '1 question revient') : 'Rien à revoir aujourd\'hui'));
+        if (weekend) {
+            etapes.push(etapeProgramme(faites.indexOf(0) !== -1, lienCompo, 'Composition blanche complète', '45 min',
+                'Sans aide, comme en classe'));
+        } else {
+            etapes.push(etapeProgramme(faites.indexOf(1) !== -1 || faites.indexOf(0) !== -1, lienCompo + '&exo=1',
+                'Réciter le cours', '10 min', 'L\'exercice 1 d\'une composition'));
+            // Un jour le schéma, le lendemain la situation d'évaluation.
+            var numeroJour = Math.floor(Date.UTC(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()) / 86400000);
+            var exo = numeroJour % 2 ? 2 : 3;
+            etapes.push(etapeProgramme(faites.indexOf(2) !== -1 || faites.indexOf(3) !== -1 || faites.indexOf(0) !== -1,
+                lienCompo + '&exo=' + exo, exo === 2 ? 'Faire un schéma' : 'Une situation d\'évaluation', '20 min',
+                'Un exercice de composition'));
+        }
+        etapes.push(etapeProgramme(jour.lecons > 0 && jour.quiz > 0, lecon ? '5e/' + lecon.id + '.html' : '#titre-matieres',
+            'La leçon du jour', '20 min', lecon ? 'Lis « ' + lecon.titre + ' », puis fais son quiz' : 'Lis une leçon, puis fais son quiz'));
+
+        var finies = etapes.filter(function (li) { return li.classList.contains('fait'); }).length;
+        var carte = creer('div', 'galop-carte galop-objectif galop-programme');
+        carte.appendChild(creer('strong', 'titre-carte', finies === etapes.length
+            ? 'Programme du jour fini ! 🎉'
+            : '📅 Mon programme du jour · ' + (weekend ? '1 h 15' : '1 h')));
+        carte.appendChild(creer('span', 'detail', finies + ' sur ' + etapes.length + ' · dans l\'ordre, c\'est mieux'));
+        var liste = creer('ol', 'etapes');
+        etapes.forEach(function (li) { liste.appendChild(li); });
+        carte.appendChild(liste);
+        return carte;
     }
 
     /* ------------------------------------------------------------
@@ -441,6 +518,11 @@
 
     /** Ce que dit Aya : le plus utile d'abord. L'objectif du jour a déjà sa carte. */
     function conseilAya(jour, bilan, lecon) {
+        var duJour = erreursDuJour();
+        if (duJour) {
+            return { pose: 'point', titre: 'Tes erreurs du jour', texte: (duJour > 1 ? duJour + ' questions ratées reviennent' : '1 question ratée revient') +
+                ' aujourd\'hui. Commence par elles : c\'est comme ça qu\'on retient.' };
+        }
         if (bilan.aReviser) {
             var n = bilan.aReviser.erreurs;
             return { pose: 'point', titre: 'Petit défi', texte: 'Révise ' + (n > 1 ? 'tes ' + n + ' erreurs' : 'ton erreur') +
@@ -518,18 +600,11 @@
         carteSerie.appendChild(bloc);
         grille.appendChild(carteSerie);
 
-        // -- L'objectif du jour
-        var carteObjectif = creer('div', 'galop-carte galop-objectif');
-        var fini = jour.lecons > 0 && jour.quiz > 0;
-        carteObjectif.appendChild(creer('strong', 'titre-carte', fini ? 'Objectif du jour atteint ! 🎉' : '🎯 Objectif du jour'));
-        var etapes = creer('ul', 'etapes');
-        etapes.appendChild(etapeObjectif(jour.lecons > 0, 'Ouvrir une leçon'));
-        etapes.appendChild(etapeObjectif(jour.quiz > 0, 'Faire un quiz'));
-        carteObjectif.appendChild(etapes);
-        grille.appendChild(carteObjectif);
+        // -- Le programme du jour (1 h)
+        var lecon = leconAReprendre();
+        grille.appendChild(carteProgramme(jour, lecon));
 
         // -- La leçon à reprendre
-        var lecon = leconAReprendre();
         if (lecon) {
             var reprendre = creer('a', 'galop-carte galop-reprendre');
             reprendre.href = '5e/' + lecon.id + '.html';

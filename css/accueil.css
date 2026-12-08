@@ -438,27 +438,27 @@ html[data-theme="dark"] .mission-lecon { color: #1B1418; }
 .galop-grille {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-areas: "reprendre serie" "reprendre objectif";
+    grid-template-areas: "objectif objectif" "reprendre serie";
     gap: 12px;
 }
 
 @media (max-width: 640px) {
     .galop-grille {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "reprendre" "serie" "objectif";
+        grid-template-areas: "objectif" "reprendre" "serie";
     }
 }
 
-/* Sans leçon à reprendre, série et objectif se partagent la ligne. */
+/* Sans leçon à reprendre, le programme du jour et la série se partagent la ligne. */
 .galop-grille.sans-reprendre {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "serie objectif";
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-areas: "objectif serie";
 }
 
 @media (max-width: 640px) {
     .galop-grille.sans-reprendre {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "serie" "objectif";
+        grid-template-areas: "objectif" "serie";
     }
 }
 
@@ -520,6 +520,18 @@ html[data-theme="dark"] .mission-lecon { color: #1B1418; }
 
 .galop-objectif li.fait { color: var(--ac-doux); text-decoration: line-through; }
 .galop-objectif li.fait .coche { background: var(--succes-bord); border-color: var(--succes-bord); }
+
+/* Le programme du jour (1 h) : quatre étapes, chacune un lien. */
+.galop-programme { border: 3px solid var(--contour, var(--ac-bord)); }
+.galop-programme .titre-carte { font-family: var(--police-titre, inherit); font-size: 18px; }
+.galop-programme .etapes { margin: 0; padding: 0; width: 100%; gap: 10px; }
+.galop-programme li { align-items: flex-start; font-size: 16px; }
+.galop-programme .coche { flex: 0 0 auto; margin-top: 2px; }
+.galop-programme .programme-texte { min-width: 0; }
+.galop-programme a { color: var(--encre); font-weight: 800; }
+.galop-programme a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.galop-programme .programme-duree { color: var(--ac-doux); font-size: 14px; font-weight: 700; }
+.galop-programme li.fait a { color: var(--ac-doux); }
 
 /* Le héros : reprendre là où on s'est arrêtée. */
 .galop-reprendre {
