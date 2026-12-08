@@ -1232,6 +1232,18 @@ class SectionQuiz {
                 P.enregistrerQuiz(this.slug, correct, total, null, { temps: temps, fantome: this.fantomeActif, details: this.details, suite: this.meilleureSuite });
             }
             if (P.noterErreurs) { P.noterErreurs(this.slug, ratees); }
+            // Le carnet d'erreurs : les erreurs reviennent les jours suivants.
+            // Le quiz d'une leçon y va tout seul ; une autre page le demande
+            // avec `carnet: 'interro'` (ou 'revue' : chaque question dit d'où elle vient).
+            const origine = this.options.carnet !== undefined ? this.options.carnet : (this.options.slug ? null : 'lecon');
+            if (origine && P.carnetNoter) {
+                P.carnetNoter(jouees.map((q, k) => ({
+                    origine: q.carnetOrigine || origine,
+                    lecon: q.lecon || this.slug,
+                    q: q.question,
+                    ok: Boolean(this.reponses[k])
+                })));
+            }
         }
         if (pct >= 80 && window.KarniellaFete) { window.KarniellaFete(); }
 

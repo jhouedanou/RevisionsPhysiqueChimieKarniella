@@ -1,0 +1,707 @@
+{
+  "matiere": "svt",
+  "nom": "SVT",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Définis la prolifération.",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "Se multiplier très vite : devenir très nombreux.",
+                  "mots": [
+                    "multipli",
+                    "nombreu",
+                    "grand nombre",
+                    "beaucoup",
+                    "pullul"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "La prolifération, c'est le fait de se multiplier très vite. Les criquets ou les moustiques deviennent alors très nombreux.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Tous les moustiques piquent, les mâles et les femelles.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : seule la femelle pique. Elle a besoin de sang pour ses œufs.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "La moustiquaire imprégnée protège des piqûres et tue les moustiques.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : elle est traitée avec un insecticide. Le moustique meurt quand il se pose dessus.",
+              "lecon": "svt-lutte-moustiques"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Un criquet solitaire n'est pas dangereux.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : un criquet seul ne fait presque rien. C'est la prolifération des criquets qui cause d'énormes dégâts.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque moyen de lutte contre les criquets et les moustiques à son type de lutte.",
+              "paires": [
+                [
+                  "Curer les caniveaux",
+                  "Lutte mécanique (physique)"
+                ],
+                [
+                  "Verser un larvicide dans l'eau",
+                  "Lutte chimique"
+                ],
+                [
+                  "Mettre dans une mare des poissons qui mangent les larves",
+                  "Lutte biologique"
+                ],
+                [
+                  "Ramasser et détruire les criquets et leurs œufs",
+                  "Lutte mécanique (physique)"
+                ]
+              ],
+              "points": 2,
+              "corrige": "Curer les caniveaux et ramasser les criquets : lutte mécanique (on utilise ses mains et des outils). Le larvicide : lutte chimique (un produit). Les poissons : lutte biologique (un être vivant).",
+              "lecon": "svt-lutte-moustiques"
+            },
+            {
+              "type": "choix",
+              "q": "Quel moustique transmet le paludisme ?",
+              "options": [
+                "L'aedes (le moustique tigre)",
+                "L'anophèle",
+                "Le moustique mâle"
+              ],
+              "bonne": 1,
+              "points": 0.5,
+              "corrige": "L'anophèle femelle transmet le paludisme. L'aedes transmet la fièvre jaune, la dengue et la fièvre Zika.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "saisie",
+              "q": "Comment appelle-t-on un endroit avec de l'eau qui ne coule pas, où vivent les larves de moustiques ?",
+              "reponse": "gîte larvaire",
+              "accepte": [
+                "un gîte larvaire",
+                "gite larvaire",
+                "gîtes larvaires",
+                "gites larvaires",
+                "les gîtes larvaires"
+              ],
+              "points": 1,
+              "corrige": "Un gîte larvaire : une flaque, un caniveau bouché, un vieux pneu, une boîte vide…",
+              "lecon": "svt-lutte-moustiques"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je légende un schéma",
+          "genre": "schema",
+          "points": 5,
+          "figure": {
+            "svg": "<svg viewBox='0 0 320 220' role='img' aria-label='Un champignon à chapeau. Cinq parties sont numérotées de 1 à 5. Les numéros 1 à 4 sont au-dessus du sol, le numéro 5 est dans le sol.'><line x1='20' y1='140' x2='300' y2='140' stroke='currentColor' stroke-width='1.5' stroke-dasharray='6 4'/><text x='298' y='158' font-size='12' text-anchor='end'>sol</text><path d='M85 90.5 Q160 -30.5 235 90.5 Q160 104 85 90.5 Z' fill='none' stroke='currentColor' stroke-width='2'/><line x1='85' y1='90.5' x2='235' y2='90.5' stroke='currentColor' stroke-width='0.8'/><line x1='100' y1='90.5' x2='100' y2='93.23' stroke='currentColor' stroke-width='0.8'/><line x1='115' y1='90.5' x2='115' y2='95.12' stroke='currentColor' stroke-width='0.8'/><line x1='130' y1='90.5' x2='130' y2='96.47' stroke='currentColor' stroke-width='0.8'/><line x1='190' y1='90.5' x2='190' y2='96.47' stroke='currentColor' stroke-width='0.8'/><line x1='205' y1='90.5' x2='205' y2='95.12' stroke='currentColor' stroke-width='0.8'/><line x1='220' y1='90.5' x2='220' y2='93.23' stroke='currentColor' stroke-width='0.8'/><line x1='148' y1='97.25' x2='148' y2='140' stroke='currentColor' stroke-width='2'/><line x1='172' y1='97.25' x2='172' y2='140' stroke='currentColor' stroke-width='2'/><ellipse cx='160' cy='111.29' rx='16' ry='3' fill='none' stroke='currentColor' stroke-width='1.5'/><path d='M160 140 C150 158 125 160 95 175' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M160 140 C170 158 195 160 225 175' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M160 140 C158 160 162 175 155 195' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M128 162 C120 170 118 180 110 192' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M192 162 C200 170 202 180 212 192' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M150 165 C140 175 138 185 135 198' fill='none' stroke='currentColor' stroke-width='1.2'/><path d='M168 168 C178 178 182 186 185 198' fill='none' stroke='currentColor' stroke-width='1.2'/><line x1='205' y1='55' x2='247' y2='46' stroke='currentColor' stroke-width='0.8'/><circle cx='256' cy='44' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='256' y='48.5' font-size='13' font-weight='700' text-anchor='middle'>1</text><line x1='200' y1='94' x2='247' y2='98' stroke='currentColor' stroke-width='0.8'/><circle cx='256' cy='98' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='256' y='102.5' font-size='13' font-weight='700' text-anchor='middle'>2</text><line x1='144' y1='111' x2='73' y2='100' stroke='currentColor' stroke-width='0.8'/><circle cx='64' cy='99' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='64' y='103.5' font-size='13' font-weight='700' text-anchor='middle'>3</text><line x1='148' y1='124' x2='73' y2='124' stroke='currentColor' stroke-width='0.8'/><circle cx='64' cy='124' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='64' y='128.5' font-size='13' font-weight='700' text-anchor='middle'>4</text><line x1='213' y1='191' x2='239' y2='197' stroke='currentColor' stroke-width='0.8'/><circle cx='248' cy='199' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='248' y='203.5' font-size='13' font-weight='700' text-anchor='middle'>5</text></svg>",
+            "legende": "Document : un champignon à chapeau."
+          },
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Écris le nom de chaque partie numérotée du champignon.",
+              "texte": "1 : [[chapeau|le chapeau]] · 2 : [[lamelles|les lamelles|lamelle]] · 3 : [[anneau|l'anneau]] · 4 : [[pied|le pied]] · 5 : [[mycélium|le mycélium|mycelium]]",
+              "points": 2.5,
+              "corrige": "1 : chapeau · 2 : lamelles · 3 : anneau · 4 : pied · 5 : mycélium.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "saisie",
+              "q": "Les parties 1 à 4 sont au-dessus du sol. Comment s'appelle cette partie du champignon ?",
+              "reponse": "la partie aérienne",
+              "accepte": [
+                "partie aérienne",
+                "aérienne",
+                "partie aerienne",
+                "aerienne",
+                "sa partie aérienne"
+              ],
+              "points": 0.5,
+              "corrige": "La partie aérienne. La partie dans le sol (5) est la partie souterraine.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "redaction",
+              "q": "Un morceau de la partie 5 peut donner de nouveaux champignons. Explique comment, avec l'expérience de ton cours.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "On le pose sur du fumier humide, dans un endroit chaud.",
+                  "mots": [
+                    "humide",
+                    "fumier",
+                    "chaud"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Il grandit, se ramifie et envahit le fumier.",
+                  "mots": [
+                    "grandi",
+                    "envahi",
+                    "allong",
+                    "ramifi",
+                    "developp"
+                  ],
+                  "points": 0.75
+                },
+                {
+                  "texte": "Il porte de nouveaux champignons (de petites boules blanches).",
+                  "mots": [
+                    "nouveaux champignons",
+                    "nouveau champignon",
+                    "boules blanches",
+                    "porte des champignons",
+                    "donne des champignons",
+                    "autres champignons"
+                  ],
+                  "points": 0.75
+                }
+              ],
+              "corrige": "On pose un morceau de mycélium sur du fumier humide, dans un endroit chaud et sombre. Le mycélium grandit, se ramifie et envahit le fumier. Puis de petites boules blanches apparaissent : elles deviennent de nouveaux champignons.",
+              "lecon": "svt-reproduction-champignons"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — J'exploite un document",
+          "genre": "documents",
+          "points": 9,
+          "contexte": "Konan cultive du maïs et du manioc dans un village près de Korhogo. Un jour, un énorme essaim de criquets passe sur la région. Konan note ce qu'il observe, avant et après le passage des criquets.",
+          "tableau": {
+            "titre": "Le champ de Konan, avant et après les criquets",
+            "entetes": [
+              "Ce que Konan observe",
+              "Avant les criquets",
+              "Après les criquets"
+            ],
+            "lignes": [
+              [
+                "Le maïs et le manioc",
+                "Verts, pleins de feuilles et d'épis",
+                "Plus une feuille, plus un épi : il reste des tiges"
+              ],
+              [
+                "Le sol du champ",
+                "Couvert de plantes",
+                "Nu"
+              ],
+              [
+                "L'eau du marigot",
+                "Claire",
+                "Pleine de cadavres et de crottes de criquets"
+              ],
+              [
+                "La récolte de maïs",
+                "40 sacs",
+                "4 sacs"
+              ],
+              [
+                "Les greniers du village",
+                "Pleins",
+                "Presque vides"
+              ]
+            ]
+          },
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Relève, dans le tableau, les deux actions néfastes des criquets sur l'environnement.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "Ils détruisent les cultures et les végétaux : ils mangent le maïs et le manioc.",
+                  "mots": [
+                    "detrui",
+                    "destruction",
+                    "ravag",
+                    "devor",
+                    "mange",
+                    "consomm",
+                    "plus une feuille"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Ils polluent l'eau du marigot avec leurs cadavres et leurs crottes.",
+                  "mots": [
+                    "pollu",
+                    "cadavre",
+                    "crotte",
+                    "dejection",
+                    "excrement"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Les criquets détruisent les cultures et les végétaux : ils mangent le maïs et le manioc. Ils polluent l'eau du marigot avec leurs cadavres et leurs crottes (leurs déjections).",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "ordre",
+              "q": "Le sol du champ est nu. Remets dans l'ordre ce qui va lui arriver.",
+              "elements": [
+                "Les criquets mangent toutes les plantes du champ.",
+                "La pluie et le vent emportent le sol nu : c'est l'érosion.",
+                "Le sol devient pauvre : il perd sa fertilité.",
+                "Les récoltes suivantes sont mauvaises."
+              ],
+              "points": 1,
+              "corrige": "Plantes mangées → sol nu → érosion → sol pauvre (perte de la fertilité) → mauvaises récoltes.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "redaction",
+              "q": "Les habitants ne peuvent plus boire l'eau du marigot. Explique pourquoi.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "L'eau est polluée par les cadavres et les crottes des criquets.",
+                  "mots": [
+                    "pollu",
+                    "cadavre",
+                    "crotte",
+                    "dejection",
+                    "excrement",
+                    "sale"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Elle est impropre à la consommation : elle peut donner des maladies hydriques.",
+                  "mots": [
+                    "impropre",
+                    "maladie",
+                    "malade",
+                    "hydrique",
+                    "dangereu"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "L'eau du marigot est polluée par les cadavres et les crottes des criquets. Elle est impropre à la consommation : en la buvant, on peut attraper des maladies hydriques.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "redaction",
+              "q": "La récolte de Konan passe de 40 sacs à 4 sacs, et les greniers sont presque vides. Quelles conséquences cela a-t-il pour les habitants ? Explique.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "Ils n'ont plus assez de nourriture : c'est la famine et la malnutrition.",
+                  "mots": [
+                    "famine",
+                    "malnutrition",
+                    "faim",
+                    "nourri",
+                    "manger"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Ils deviennent pauvres ; certains tombent malades, meurent ou partent (exode).",
+                  "mots": [
+                    "pauvre",
+                    "revenu",
+                    "argent",
+                    "maladie",
+                    "malade",
+                    "mort",
+                    "mourir",
+                    "exode",
+                    "exil",
+                    "partir",
+                    "quitt"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Les habitants n'ont plus assez de nourriture : c'est la famine et la malnutrition. Konan vend moins de maïs : ses revenus chutent et il devient pauvre. Affaiblis, des gens tombent malades et peuvent mourir, ou partir chercher des terres plus fertiles (exode).",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "redaction",
+              "q": "Conclus : comment la prolifération des criquets agit-elle sur l'environnement et sur l'Homme ?",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "Elle détruit (dégrade) l'environnement.",
+                  "mots": [
+                    "detrui",
+                    "destruction",
+                    "degrad",
+                    "ravag",
+                    "devast"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Elle a d'énormes conséquences sur l'Homme : famine, pauvreté, maladies.",
+                  "mots": [
+                    "consequence",
+                    "famine",
+                    "pauvre",
+                    "malnutrition",
+                    "maladie",
+                    "menace",
+                    "mort",
+                    "exode"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "La prolifération des criquets agit par la destruction de l'environnement et par d'énormes conséquences sur l'Homme : la famine, la pauvreté, les maladies et même la mort.",
+              "lecon": "svt-proliferation-criquets"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Définis le mycélium.",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "Un ensemble de filaments blancs très fins.",
+                  "mots": [
+                    "filament"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "C'est la partie souterraine du champignon : il vit dans le sol.",
+                  "mots": [
+                    "souterrain",
+                    "dans le sol",
+                    "sous le sol",
+                    "sous la terre",
+                    "dans la terre",
+                    "bois mort",
+                    "fumier"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "Le mycélium est un ensemble de filaments blancs très fins. C'est la partie souterraine du champignon à chapeau : il vit dans le sol, le bois mort ou le fumier.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le nombre de criquets n'a aucune influence sur la végétation.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : plus les criquets sont nombreux, plus ils détruisent la végétation.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Pour obtenir une sporée, on pose le chapeau sur un papier blanc, les lamelles vers le bas.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : 24 heures après, une fine poussière de spores dessine les lamelles sur le papier.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Une seule opération de salubrité suffit pour toute l'année.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : l'eau et les ordures reviennent. Il faut nettoyer souvent.",
+              "lecon": "svt-lutte-moustiques"
+            },
+            {
+              "type": "trous",
+              "q": "Complète les phrases.",
+              "texte": "Un très grand groupe de criquets qui se déplacent ensemble s'appelle un [[essaim|essaims]]. Après son passage, le sol est nu : il subit l'[[érosion]] et perd sa [[fertilité]].",
+              "points": 1.5,
+              "corrige": "Un essaim. Le sol nu subit l'érosion et perd sa fertilité.",
+              "lecon": "svt-proliferation-criquets"
+            },
+            {
+              "type": "choix",
+              "q": "Par quoi le champignon à chapeau se reproduit-il ?",
+              "options": [
+                "Par ses graines et ses fleurs",
+                "Par son mycélium et par ses spores",
+                "Par ses racines"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Par son mycélium (la partie souterraine) et par ses spores (la partie aérienne). Il n'a ni fleur ni graine.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "relier",
+              "q": "Classe chaque conséquence de la prolifération des criquets : sur l'Homme ou sur l'environnement.",
+              "paires": [
+                [
+                  "La destruction de la végétation",
+                  "Sur l'environnement"
+                ],
+                [
+                  "La famine",
+                  "Sur l'Homme"
+                ],
+                [
+                  "La pollution des puits",
+                  "Sur l'environnement"
+                ],
+                [
+                  "La pauvreté",
+                  "Sur l'Homme"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Si ça parle des gens, c'est sur l'Homme : la famine, la pauvreté. Si ça parle des plantes, du sol ou de l'eau, c'est sur l'environnement : la végétation, les puits.",
+              "lecon": "svt-proliferation-criquets"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je légende un cycle",
+          "genre": "schema",
+          "points": 5,
+          "figure": {
+            "svg": "<svg viewBox='0 0 320 256' role='img' aria-label='Le cycle de développement du moustique. En bas, un bac d’eau qui ne coule pas. Des flèches relient les étapes. Le numéro 1 est à la surface de l’eau, les numéros 2 et 3 sont dans l’eau, le numéro 4 est dans l’air, le numéro 5 est sur la flèche qui sort de l’eau.'><defs><marker id='fleche-compo-svt' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto'><path d='M0 0 L10 5 L0 10 z' style='fill:var(--rose)'/></marker></defs><path d='M6 112 L6 246 Q6 252 12 252 L308 252 Q314 252 314 246 L314 112' fill='none' stroke='currentColor' stroke-width='1.5'/><path d='M6 118 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0' fill='none' stroke='currentColor' stroke-width='1.5'/><text x='222' y='243' font-size='12' text-anchor='middle'>eau qui ne coule pas</text><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><ellipse cx='168' cy='55' rx='16' ry='4'/><ellipse cx='156' cy='40' rx='14' ry='5' transform='rotate(-20 156 40)'/><ellipse cx='162' cy='43' rx='12' ry='4' transform='rotate(-35 162 43)'/><path d='M146 57 L134 72 M149 57 L150 74 M152 57 L166 72'/><path d='M136 51 L124 57'/></g><g fill='currentColor'><circle cx='148' cy='53' r='6'/><circle cx='139' cy='51' r='3.5'/><ellipse cx='248' cy='115' rx='3.5' ry='2'/><ellipse cx='255' cy='115' rx='3.5' ry='2'/><ellipse cx='262' cy='115' rx='3.5' ry='2'/><ellipse cx='269' cy='115' rx='3.5' ry='2'/><circle cx='195' cy='178' r='4.5'/><circle cx='100' cy='176' r='8'/></g><g fill='none' stroke='currentColor' stroke-linecap='round'><path d='M200 178 H236' stroke-width='5'/><path d='M238 178 L244 173 M238 178 L245 182' stroke-width='2'/><path d='M104 182 q8 10 0 18' stroke-width='3'/><path d='M95 169 L92 162 M101 168 L103 161' stroke-width='2'/></g><g fill='none' stroke-width='2' stroke-linecap='round' marker-end='url(#fleche-compo-svt)' style='stroke:var(--rose)'><path d='M188 46 Q250 30 258 104'/><path d='M238 126 Q228 148 226 166'/><path d='M190 186 Q155 200 120 186'/><path d='M90 162 Q62 100 124 70'/></g><line x1='284' y1='130' x2='272' y2='118' stroke='currentColor' stroke-width='0.8'/><circle cx='292' cy='137' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='292' y='141.5' font-size='13' font-weight='700' text-anchor='middle'>1</text><line x1='218' y1='196' x2='218' y2='183' stroke='currentColor' stroke-width='0.8'/><circle cx='218' cy='205' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='218' y='209.5' font-size='13' font-weight='700' text-anchor='middle'>2</text><line x1='100' y1='214' x2='103' y2='203' stroke='currentColor' stroke-width='0.8'/><circle cx='100' cy='223' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='100' y='227.5' font-size='13' font-weight='700' text-anchor='middle'>3</text><line x1='189' y1='76' x2='180' y2='60' stroke='currentColor' stroke-width='0.8'/><circle cx='196' cy='84' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='196' y='88.5' font-size='13' font-weight='700' text-anchor='middle'>4</text><line x1='49' y1='103' x2='80' y2='112' stroke='currentColor' stroke-width='0.8'/><circle cx='40' cy='100' r='9' fill='none' stroke-width='1.5' style='stroke:var(--rose)'/><text x='40' y='104.5' font-size='13' font-weight='700' text-anchor='middle'>5</text></svg>",
+            "legende": "Document : le cycle de développement du moustique."
+          },
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Écris le nom de chaque numéro du schéma.",
+              "texte": "1 : [[œufs|oeufs|œuf|oeuf|les œufs]] · 2 : [[larve|larves|une larve]] · 3 : [[nymphe|nymphes|une nymphe]] · 4 : [[adulte|moustique adulte|l'adulte|le moustique adulte|moustique]] · 5 : [[émergence|l'émergence|emergence]]",
+              "points": 2.5,
+              "corrige": "1 : œufs · 2 : larve · 3 : nymphe · 4 : adulte · 5 : émergence (la cuticule de la nymphe se déchire et l'adulte sort).",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "redaction",
+              "q": "Le développement du moustique se fait dans deux milieux. Nomme-les, et dis ce qui vit dans chacun.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Le milieu aquatique (l'eau) : les œufs, les larves et les nymphes.",
+                  "mots": [
+                    "aquatique",
+                    "acquatique",
+                    "dans l'eau",
+                    "milieu de l'eau"
+                  ],
+                  "points": 0.75
+                },
+                {
+                  "texte": "Le milieu aérien (l'air) : le moustique adulte.",
+                  "mots": [
+                    "aerien",
+                    "dans l'air",
+                    "milieu de l'air"
+                  ],
+                  "points": 0.75
+                }
+              ],
+              "corrige": "Le milieu aquatique : les œufs, les larves et les nymphes vivent dans l'eau. Le milieu aérien : le moustique adulte vit dans l'air, pour se nourrir et se reproduire.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "choix",
+              "q": "D'après le schéma, que se passe-t-il s'il n'y a plus d'eau qui stagne ?",
+              "options": [
+                "Les moustiques se multiplient plus vite.",
+                "Il n'y a plus de nouveaux moustiques.",
+                "Les moustiques pondent dans le sable sec."
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Sans eau stagnante, la femelle ne peut plus pondre : il n'y a plus de nouveaux moustiques.",
+              "lecon": "svt-proliferation-moustiques"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 9,
+          "contexte": "Fatou est en 5e dans un internat de Bouaké. Après de fortes pluies, beaucoup d'élèves tombent malades. L'infirmière demande à la classe de Fatou de l'aider.",
+          "document": {
+            "titre": "Ce que la classe a observé",
+            "texte": "Dans la cour, l'eau de pluie reste dans des flaques, des boîtes vides et de vieux pneus. Les caniveaux sont bouchés par les ordures. Derrière le dortoir, l'herbe est haute.\n\nLe soir, les moustiques sont très nombreux. Au dortoir, les fenêtres n'ont pas de grillage. Plusieurs lits n'ont pas de moustiquaire.\n\nUne semaine plus tard, douze élèves ont de la fièvre, des frissons et mal à la tête. Ils manquent les cours."
+          },
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Relève, dans le texte, les conditions du milieu qui favorisent la prolifération des moustiques.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "L'eau stagnante : les flaques, les boîtes vides, les vieux pneus.",
+                  "mots": [
+                    "stagn",
+                    "flaque",
+                    "pneu",
+                    "boite"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Les ordures dans les caniveaux et l'herbe haute.",
+                  "mots": [
+                    "ordure",
+                    "herbe",
+                    "caniveau",
+                    "broussaille"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "L'eau stagnante : les flaques, les boîtes vides et les vieux pneus pleins d'eau de pluie. Les ordures qui bouchent les caniveaux, et l'herbe haute derrière le dortoir.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "saisie",
+              "q": "D'après leurs signes, de quelle maladie ces élèves souffrent-ils sans doute ?",
+              "reponse": "le paludisme",
+              "accepte": [
+                "paludisme",
+                "palu",
+                "le palu"
+              ],
+              "points": 1,
+              "corrige": "Le paludisme : la fièvre, les frissons et les maux de tête sont ses signes.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "ordre",
+              "q": "Remets dans l'ordre ce qui s'est passé à l'internat.",
+              "elements": [
+                "L'eau de pluie reste dans les flaques, les boîtes et les pneus.",
+                "Les femelles de moustiques pondent dans cette eau.",
+                "Les moustiques deviennent très nombreux.",
+                "Les moustiques piquent les élèves au dortoir.",
+                "Des élèves tombent malades et manquent les cours."
+              ],
+              "points": 1.25,
+              "corrige": "Eau stagnante → ponte → beaucoup de moustiques → piqûres → élèves malades et absents.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "redaction",
+              "q": "Explique comment les moustiques ont donné cette maladie aux élèves.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "La femelle anophèle pique et suce le sang : c'est le repas sanguin.",
+                  "mots": [
+                    "piqu",
+                    "suce",
+                    "repas sanguin"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Un microbe passe dans le sang ; il se multiplie et détruit les globules rouges.",
+                  "mots": [
+                    "microbe",
+                    "parasite",
+                    "globule"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "La femelle du moustique anophèle pique les élèves et suce leur sang : c'est le repas sanguin. Pendant ce repas, le microbe du paludisme passe dans le sang. Il se multiplie dans le foie et dans le sang, où il détruit les globules rouges.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "choix",
+              "q": "Quand beaucoup d'élèves et de travailleurs manquent l'école ou le travail à cause d'une maladie, on parle…",
+              "options": [
+                "de salubrité",
+                "d'absentéisme",
+                "de prolifération"
+              ],
+              "bonne": 1,
+              "points": 0.75,
+              "corrige": "D'absentéisme. Le paludisme fait aussi baisser le travail et l'économie.",
+              "lecon": "svt-proliferation-moustiques"
+            },
+            {
+              "type": "redaction",
+              "q": "Propose deux actions pour lutter contre les moustiques : une dans la cour et une au dortoir.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "Dans la cour : vider l'eau des boîtes et des pneus, curer les caniveaux, ramasser les ordures ou couper l'herbe.",
+                  "mots": [
+                    "vider",
+                    "vide l'eau",
+                    "vide les",
+                    "curer",
+                    "cure les",
+                    "cures",
+                    "debouch",
+                    "ramass",
+                    "jeter",
+                    "combl",
+                    "coupe",
+                    "debroussaill",
+                    "nettoy",
+                    "salubrite",
+                    "larvicide",
+                    "poisson"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Au dortoir : une moustiquaire imprégnée sur chaque lit, du grillage aux fenêtres.",
+                  "mots": [
+                    "moustiquaire",
+                    "grillage",
+                    "insecticide",
+                    "repulsif",
+                    "vetements longs"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Dans la cour, il faut vider l'eau des boîtes et des pneus, curer les caniveaux, ramasser les ordures et couper l'herbe haute. Au dortoir, il faut une moustiquaire imprégnée sur chaque lit et du grillage aux fenêtres.",
+              "lecon": "svt-lutte-moustiques"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

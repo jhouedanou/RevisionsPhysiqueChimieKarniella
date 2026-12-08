@@ -1,0 +1,510 @@
+{
+  "matiere": "edhc",
+  "nom": "EDHC",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 8,
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Complète la définition des droits au développement de l'enfant.",
+              "texte": "Les droits au développement de l'enfant sont des [[garanties fondamentales|garantie fondamentale]] reconnues par les [[États|État]]. Ils permettent à l'enfant de recevoir tout ce dont il a [[besoin|besoins]] pour vivre et développer toutes ses [[capacités|capacité]]. Ils sont inscrits dans la CIDE.",
+              "points": 2,
+              "corrige": "Les droits au développement de l'enfant sont des garanties fondamentales reconnues par les États. Ils permettent à l'enfant de recevoir tout ce dont il a besoin pour vivre et développer toutes ses capacités. Ils sont inscrits dans la CIDE.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "saisie",
+              "q": "Comment appelle-t-on une règle de base qu'on respecte toujours ?",
+              "reponse": "un principe",
+              "accepte": [
+                "principe",
+                "le principe",
+                "principes",
+                "les principes"
+              ],
+              "points": 1,
+              "corrige": "Un principe : c'est une règle de base. On la respecte toujours.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque droit de l'enfant à un exemple.",
+              "paires": [
+                [
+                  "Le droit à la santé et aux soins médicaux",
+                  "Se faire vacciner"
+                ],
+                [
+                  "Le droit aux loisirs",
+                  "Jouer au football avec ses amis"
+                ],
+                [
+                  "La liberté d'association",
+                  "Créer un club avec ses camarades"
+                ],
+                [
+                  "Le droit à l'information",
+                  "Écouter les nouvelles à la radio"
+                ]
+              ],
+              "points": 2,
+              "corrige": "Santé : se faire vacciner. Loisirs : jouer au football. Association : créer un club. Information : écouter la radio.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Les droits de l'homme sont seulement pour les adultes.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : toute personne a ces droits dès sa naissance, les enfants aussi.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le droit aux loisirs est un droit à la participation.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : c'est un droit au développement, comme le droit à la santé et le droit à l'éducation.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le 20 novembre est la Journée internationale des droits de l'enfant.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : c'est le jour où l'ONU a adopté la CIDE, en 1989.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Personne ne peut t'enlever tes droits : c'est l'inaliénabilité.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : tu ne peux ni vendre ni donner tes droits.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "choix",
+              "q": "La Déclaration universelle des droits de l'homme (DUDH) a été adoptée par l'ONU le…",
+              "options": [
+                "20 novembre 1989",
+                "10 décembre 1948",
+                "7 août 1960",
+                "1er janvier 2000"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Le 10 décembre 1948. Le 20 novembre 1989, c'est la CIDE, pour les enfants.",
+              "lecon": "edhc-principes-droits-homme"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 12,
+          "contexte": "Adjoua a 12 ans. Elle vit chez sa tante, à Yopougon. Depuis la rentrée, elle ne va plus au collège : sa tante l'envoie vendre de l'eau glacée au marché toute la journée. Un soir, Adjoua dit qu'elle veut retourner en classe. Sa tante répond : « Tais-toi ! Un enfant ne donne pas son avis. Je te nourris et je te soigne, ça suffit. »",
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Quel droit d'Adjoua n'est pas respecté quand elle vend au marché au lieu d'aller au collège ?",
+              "options": [
+                "Le droit à l'éducation",
+                "La liberté d'association",
+                "Le droit à l'information",
+                "La liberté de pensée, de conscience et de religion"
+              ],
+              "bonne": 0,
+              "points": 1.5,
+              "corrige": "Le droit à l'éducation. C'est un droit au développement.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "redaction",
+              "q": "Explique pourquoi la tante n'a pas le droit de garder Adjoua au marché.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "En Côte d'Ivoire, l'école est obligatoire de 6 à 16 ans. Adjoua a 12 ans.",
+                  "mots": [
+                    "obligatoire",
+                    "16 ans",
+                    "6 a 16",
+                    "seize"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "La priver d'école pour travailler, c'est une violation de ses droits au développement : elle ne peut plus développer ses capacités.",
+                  "mots": [
+                    "violation",
+                    "viole",
+                    "developp",
+                    "capacit"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "En Côte d'Ivoire, l'école est obligatoire de 6 à 16 ans, et Adjoua a 12 ans. La priver d'école pour vendre au marché, c'est une violation de ses droits au développement : elle ne peut plus développer toutes ses capacités.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "redaction",
+              "q": "La tante dit : « Tais-toi ! Un enfant ne donne pas son avis. » Quel droit d'Adjoua n'est pas respecté ? Justifie ta réponse.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "La liberté d'opinion (ou d'expression) : c'est un droit à la participation.",
+                  "mots": [
+                    "opinion",
+                    "expression",
+                    "exprim",
+                    "particip"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Adjoua a le droit de donner son avis sur toutes les décisions qui la concernent.",
+                  "mots": [
+                    "concern",
+                    "decision",
+                    "droit de donner",
+                    "droit de dire",
+                    "droit de parler",
+                    "droit de s'exprimer",
+                    "droit d'exprimer",
+                    "peut donner",
+                    "peut dire",
+                    "peut parler",
+                    "ce qu'elle pense"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "C'est la liberté d'opinion, un droit à la participation. Adjoua a le droit de donner son avis sur toutes les décisions qui la concernent, comme son école.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "saisie",
+              "q": "« Je te nourris et je te soigne, ça suffit. » Avec cette phrase, quel principe des droits de l'homme la tante ne respecte-t-elle pas ?",
+              "reponse": "l'indivisibilité",
+              "accepte": [
+                "indivisibilité",
+                "le principe d'indivisibilité",
+                "principe d'indivisibilité",
+                "indivisible",
+                "l'indivisibilité des droits"
+              ],
+              "points": 1.5,
+              "corrige": "L'indivisibilité : les droits forment un tout. On ne peut pas soigner Adjoua et l'empêcher d'aller à l'école.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "redaction",
+              "q": "Propose deux solutions pour que les droits d'Adjoua soient respectés.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Sa tante doit la réinscrire au collège et arrêter de l'envoyer vendre au marché.",
+                  "mots": [
+                    "inscri",
+                    "ecole",
+                    "college",
+                    "classe",
+                    "scolaris",
+                    "etudi",
+                    "arret&vend",
+                    "plus vendre",
+                    "vend plus"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Sa tante doit écouter Adjoua et la laisser donner son avis. Adjoua peut aussi demander de l'aide à un adulte ou à une ONG, comme l'UNICEF.",
+                  "mots": [
+                    "ecout",
+                    "avis",
+                    "opinion",
+                    "parler",
+                    "exprim",
+                    "dialog",
+                    "discut",
+                    "demander de l'aide",
+                    "demande de l'aide",
+                    "chercher de l'aide",
+                    "unicef"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "Sa tante doit réinscrire Adjoua au collège et arrêter de l'envoyer vendre au marché. Elle doit aussi écouter Adjoua et la laisser donner son avis sur les décisions qui la concernent.",
+              "lecon": "edhc-droits-developpement-participation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 8,
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Complète la définition des droits à la participation de l'enfant.",
+              "texte": "Les droits à la participation de l'enfant sont des [[libertés|liberté]] reconnues par les États. Ils sont accordés à l'enfant pour lui permettre de donner son [[avis]] sur toutes les [[décisions|décision]] qui le concernent. Ils sont inscrits dans la [[CIDE|Convention internationale relative aux droits de l'enfant]].",
+              "points": 2,
+              "corrige": "Les droits à la participation de l'enfant sont des libertés reconnues par les États. Ils sont accordés à l'enfant pour lui permettre de donner son avis sur toutes les décisions qui le concernent. Ils sont inscrits dans la CIDE.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "trous",
+              "q": "Complète la définition des droits de l'homme.",
+              "texte": "Les droits de l'homme sont les droits que toute personne a dès sa [[naissance]], parce qu'elle est un [[être humain]].",
+              "points": 1,
+              "corrige": "Les droits de l'homme sont les droits que toute personne a dès sa naissance, parce qu'elle est un être humain.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque principe des droits de l'homme à sa définition.",
+              "paires": [
+                [
+                  "L'universalité",
+                  "Les droits sont les mêmes pour tous, partout dans le monde."
+                ],
+                [
+                  "L'inaliénabilité",
+                  "Personne ne peut t'enlever tes droits."
+                ],
+                [
+                  "L'indivisibilité",
+                  "Les droits forment un tout."
+                ],
+                [
+                  "L'interdépendance",
+                  "Les droits dépendent les uns des autres."
+                ],
+                [
+                  "L'égalité et la non-discrimination",
+                  "On ne traite personne moins bien à cause de son sexe, sa religion ou son handicap."
+                ]
+              ],
+              "points": 2.5,
+              "corrige": "Universalité : les mêmes droits pour tous, partout. Inaliénabilité : personne ne peut t'enlever tes droits. Indivisibilité : les droits forment un tout. Interdépendance : les droits dépendent les uns des autres. Égalité et non-discrimination : personne n'est traité moins bien.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "La liberté d'expression permet d'insulter les autres.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : tu donnes ton avis poliment et tu écoutes celui des autres.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le droit à l'information est un droit à la participation.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : il donne accès aux livres, aux journaux, à la radio et à la télévision.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Dans « droits de l'homme », le mot « homme » veut dire seulement les hommes adultes.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : « homme » veut dire tout être humain : fille ou garçon, enfant ou adulte.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "choix",
+              "q": "Lequel de ces exemples est un devoir de l'enfant ?",
+              "options": [
+                "Se reposer et jouer",
+                "Donner son avis",
+                "Respecter ses parents et ses enseignants",
+                "S'informer à la radio"
+              ],
+              "bonne": 2,
+              "points": 1,
+              "corrige": "Respecter ses parents et ses enseignants est un devoir. Les autres sont des droits.",
+              "lecon": "edhc-droits-developpement-participation"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 12,
+          "contexte": "Au collège de Yao, à Bouaké, des élèves de 5e créent un club environnement. Yao a 13 ans et se déplace en fauteuil roulant. Il veut entrer dans le club. Konan, le président du club, lui répond : « Tu as un handicap, tu ne peux pas être avec nous. » Le même jour, Konan refuse aussi Fatou, parce qu'elle n'a pas la même religion que lui.",
+          "questions": [
+            {
+              "type": "saisie",
+              "q": "En voulant entrer dans le club, Yao utilise un droit à la participation. Lequel ?",
+              "reponse": "la liberté d'association",
+              "accepte": [
+                "liberté d'association",
+                "le droit d'association",
+                "droit d'association",
+                "l'association",
+                "association"
+              ],
+              "points": 1.5,
+              "corrige": "La liberté d'association : former un club ou une association, ou y entrer.",
+              "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "choix",
+              "q": "Quel principe des droits de l'homme Konan ne respecte-t-il pas ?",
+              "options": [
+                "L'universalité",
+                "L'inaliénabilité",
+                "L'égalité et la non-discrimination",
+                "L'interdépendance"
+              ],
+              "bonne": 2,
+              "points": 1.5,
+              "corrige": "L'égalité et la non-discrimination.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "redaction",
+              "q": "Justifie ta réponse à la question 2.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Yao et Fatou ont les mêmes droits que les autres élèves.",
+                  "mots": [
+                    "memes droits",
+                    "meme droit",
+                    "egalit",
+                    "egaux",
+                    "comme les autres",
+                    "comme tout le monde",
+                    "pareil"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "On ne traite personne moins bien à cause de son handicap ou de sa religion : c'est une discrimination.",
+                  "mots": [
+                    "discrimin",
+                    "moins bien",
+                    "a cause",
+                    "rejet",
+                    "exclu",
+                    "mis de cote",
+                    "a l'ecart"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "Yao et Fatou ont les mêmes droits que les autres élèves. On ne traite personne moins bien à cause de son handicap ou de sa religion : c'est une discrimination.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "redaction",
+              "q": "Propose trois solutions pour que Yao et Fatou soient respectés.",
+              "points": 4.5,
+              "idees": [
+                {
+                  "texte": "Konan doit accepter Yao et Fatou dans le club.",
+                  "mots": [
+                    "accept",
+                    "accueil",
+                    "admet",
+                    "admis",
+                    "integr",
+                    "inscri",
+                    "rejoindre",
+                    "membre",
+                    "laisser entrer",
+                    "faire entrer",
+                    "entrer dans le club"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Les membres du club doivent les traiter comme les autres, sans se moquer de leur différence.",
+                  "mots": [
+                    "comme les autres",
+                    "meme facon",
+                    "meme maniere",
+                    "egalit",
+                    "moqu",
+                    "difference",
+                    "different",
+                    "respecter leur",
+                    "respecte leur",
+                    "respecter yao",
+                    "respecter fatou"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Yao et Fatou peuvent en parler à un adulte du collège (un professeur, l'éducateur, le directeur) : l'école organise les clubs.",
+                  "mots": [
+                    "professeur",
+                    "educateur",
+                    "directeur",
+                    "adulte",
+                    "enseignant",
+                    "parents",
+                    "administration",
+                    "censeur",
+                    "maitre"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "Konan doit accepter Yao et Fatou dans le club. Les membres du club doivent les traiter comme les autres, sans se moquer de leur différence. Yao et Fatou peuvent aussi en parler à un professeur ou au directeur : l'école organise les clubs et doit faire respecter les droits des élèves.",
+              "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "redaction",
+              "q": "Le club accepte enfin Yao : ses droits sont respectés. Cite un bienfait de ce respect pour lui.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Une enfance heureuse, une intégration harmonieuse dans la communauté, le développement de ses capacités ou une ouverture d'esprit.",
+                  "mots": [
+                    "heureu",
+                    "bonheur",
+                    "joie",
+                    "content",
+                    "harmoni",
+                    "integr",
+                    "communaut",
+                    "capacit",
+                    "ouverture",
+                    "dignit",
+                    "epanoui",
+                    "croissance"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "Yao aura une intégration harmonieuse dans la communauté du collège. Il aura aussi une enfance heureuse, parce qu'on reconnaît sa dignité.",
+              "lecon": "edhc-droits-developpement-participation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

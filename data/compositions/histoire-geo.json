@@ -1,0 +1,813 @@
+{
+  "matiere": "histoire-geo",
+  "nom": "Histoire-Géographie",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Complète la définition.",
+              "texte": "La migration est un [[déplacement]] collectif ou individuel d'un peuple, d'un [[territoire]] à un autre, en vue de s'y installer [[définitivement]].",
+              "points": 1.5,
+              "corrige": "La migration est un déplacement collectif ou individuel d'un peuple, d'un territoire à un autre, en vue de s'y installer définitivement.",
+              "lecon": "histoire-geo-mouvements-migratoires"
+            },
+            {
+              "type": "saisie",
+              "q": "Que veut dire le préfixe « proto » ?",
+              "reponse": "premier",
+              "accepte": [
+                "premiers",
+                "le premier",
+                "antérieur à",
+                "antérieur",
+                "avant",
+                "le plus ancien",
+                "plus ancien",
+                "premier, antérieur à",
+                "antérieur à, premier"
+              ],
+              "points": 0.5,
+              "corrige": "« Proto » veut dire « antérieur à », « premier ».",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque groupe des premiers habitants à sa région.",
+              "paires": [
+                [
+                  "Les Protoakan",
+                  "Au centre et à l'est"
+                ],
+                [
+                  "Les Protokrou",
+                  "À l'ouest"
+                ],
+                [
+                  "Les Protomandé",
+                  "Au nord-ouest"
+                ],
+                [
+                  "Les Protogur",
+                  "Au nord"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Protoakan : au centre et à l'est · Protokrou : à l'ouest · Protomandé : au nord-ouest · Protogur : au nord.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "ordre",
+              "q": "Range ces moments du peuplement de la Côte d'Ivoire, du plus ancien au plus récent. Donne le rang de chacun (1 = le plus ancien).",
+              "elements": [
+                "Les Pygmées, ou Négrilles, dont parlent les légendes",
+                "Les Protoakan, Protokrou, Protomandé et Protogur",
+                "Plusieurs vagues migratoires d'origines diverses",
+                "Le peuplement actuel de la Côte d'Ivoire"
+              ],
+              "points": 1,
+              "corrige": "1. Les Pygmées, les plus anciens selon les légendes. 2. Les premières ethnies, les groupes « proto ». 3. Les vagues migratoires. 4. Le peuplement actuel, qui en est le résultat.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "On ne connaît les Pygmées de Côte d'Ivoire que par les légendes des traditions orales.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : personne n'a trouvé leurs traces. Les légendes en parlent dans presque tout le pays.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le climat attiéen, ou subéquatorial, se trouve au nord de la Côte d'Ivoire.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : le climat attiéen, ou subéquatorial, se trouve au sud.",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Les Gban préfèrent qu'on les appelle Gagou.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : ils trouvent le nom Gagou péjoratif. Ils préfèrent Gban, qui veut dire « puces ».",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "saisie",
+              "q": "En quelle année la Côte d'Ivoire compte-t-elle environ 22,7 millions d'habitants ?",
+              "reponse": "2014",
+              "accepte": [
+                "en 2014"
+              ],
+              "points": 0.5,
+              "corrige": "En 2014. En 1960, elle n'en comptait qu'environ 3,7 millions.",
+              "lecon": "histoire-geo-croissance-demographique"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — J'exploite un document",
+          "genre": "documents",
+          "points": 6,
+          "document": {
+            "titre": "Les traces des premiers habitants",
+            "texte": "Les premiers habitants de la Côte d'Ivoire sont très anciens. Pour les connaître, l'historien cherche leurs traces. On en trouve dans presque tout le pays.\n\nIl y a d'abord les traces orales : ce sont les traditions, des récits transmis de bouche à oreille. Par exemple, les Ehotilé disent qu'ils sont sortis de l'eau, de la lagune.\n\nIl y a aussi les traces matérielles : d'anciennes nécropoles, des fragments de poterie et des restes de la métallurgie du fer. Ces sites et ces vestiges montrent que la Côte d'Ivoire est habitée depuis la préhistoire."
+          },
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Quelle est la nature de ce document ?",
+              "options": [
+                "Une carte",
+                "Un texte",
+                "Un tableau de chiffres",
+                "Une photo"
+              ],
+              "bonne": 1,
+              "points": 0.5,
+              "corrige": "C'est un texte, écrit en trois paragraphes.",
+              "lecon": "histoire-geo-exploitation-documents"
+            },
+            {
+              "type": "redaction",
+              "q": "Donne l'idée générale du texte. Fais une phrase complète avec une formule du cours.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Une formule du cours : « Dans le texte, il s'agit de… ».",
+                  "mots": [
+                    "il s'agit",
+                    "parle de",
+                    "parle du",
+                    "montre que",
+                    "affirme que"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "L'idée : les traces des premiers habitants.",
+                  "mots": [
+                    "premiers habitant",
+                    "premier habitant",
+                    "trace",
+                    "vestige"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Dans le texte, il s'agit des traces laissées par les premiers habitants de la Côte d'Ivoire.",
+              "lecon": "histoire-geo-exploitation-documents"
+            },
+            {
+              "type": "saisie",
+              "q": "Relève dans le § 2 le nom donné aux traces orales.",
+              "reponse": "les traditions",
+              "accepte": [
+                "traditions",
+                "tradition",
+                "la tradition",
+                "traditions orales",
+                "tradition orale",
+                "les traditions orales",
+                "récits",
+                "les récits",
+                "des récits"
+              ],
+              "points": 0.5,
+              "corrige": "Les traditions : des récits transmis de bouche à oreille.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "redaction",
+              "q": "Relève dans le § 3 deux traces matérielles.",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "Une trace matérielle : les nécropoles, la poterie ou la métallurgie du fer.",
+                  "mots": [
+                    "nécropole",
+                    "cimetière",
+                    "poterie",
+                    "métallurgie",
+                    "du fer",
+                    "le fer",
+                    "de fer"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Une deuxième trace matérielle, différente.",
+                  "mots": [
+                    "nécropole&poterie",
+                    "cimetière&poterie",
+                    "nécropole&métallurgie",
+                    "nécropole&du fer",
+                    "nécropole&le fer",
+                    "nécropole&de fer",
+                    "cimetière&métallurgie",
+                    "cimetière&du fer",
+                    "cimetière&le fer",
+                    "cimetière&de fer",
+                    "poterie&métallurgie",
+                    "poterie&du fer",
+                    "poterie&le fer",
+                    "poterie&de fer"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "Les anciennes nécropoles et les fragments de poterie. On trouve aussi des restes de la métallurgie du fer.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "redaction",
+              "q": "§ 2 : les Ehotilé disent qu'ils sont sortis de l'eau. Explique ce qu'ils veulent montrer par ce récit.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Ils sont nés ici : ils ne sont pas venus d'ailleurs.",
+                  "mots": [
+                    "ailleurs",
+                    "nés ici",
+                    "né ici",
+                    "née ici",
+                    "depuis toujours",
+                    "sur place"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Ils sont autochtones : ce récit est une preuve orale.",
+                  "mots": [
+                    "autochton",
+                    "preuve"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "Les Ehotilé veulent montrer qu'ils sont nés ici, sans venir d'ailleurs. Ce récit est une preuve orale : ils sont autochtones.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "redaction",
+              "q": "§ 1 : l'historien cherche des traces pour connaître les premiers habitants. Explique pourquoi.",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "Les premiers habitants n'écrivaient pas : ils n'ont pas laissé de livres.",
+                  "mots": [
+                    "écrivai",
+                    "écrire",
+                    "écriture",
+                    "pas écrit",
+                    "aucun écrit",
+                    "livre"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Parce que les premiers habitants n'écrivaient pas : ils n'ont pas laissé de livres. On les connaît donc par les traditions orales et par les objets trouvés dans le sol.",
+              "lecon": "histoire-geo-exploitation-documents"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 8,
+          "contexte": "Fatou vit dans un petit village du nord de la Côte d'Ivoire. Pendant les vacances, elle va en car chez sa tante, à Abidjan, au sud. Par la fenêtre, elle voit d'abord la savane, puis la forêt dense. Plus le car avance vers le sud, plus il y a de villages et de monde. Fatou demande : « Pourquoi y a-t-il plus d'habitants au sud qu'au nord ? »",
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Identifie la zone de densité où vit Fatou, puis celle où vit sa tante.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "Fatou vit au nord, dans la zone de faible densité.",
+                  "mots": [
+                    "faible",
+                    "peu peupl",
+                    "peu d'habitants",
+                    "peu de monde"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Sa tante vit au sud, dans la zone de forte densité.",
+                  "mots": [
+                    "forte",
+                    "très peupl",
+                    "beaucoup d'habitants",
+                    "beaucoup de monde",
+                    "très dense",
+                    "densément"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Fatou vit au nord, dans la zone de faible densité. Sa tante vit à Abidjan, au sud, dans la zone de forte densité.",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "redaction",
+              "q": "Explique pourquoi le nord, où vit Fatou, est peu peuplé. Donne trois raisons.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "La longue saison sèche avec l'harmattan.",
+                  "mots": [
+                    "harmattan",
+                    "harmatan",
+                    "saison sèche",
+                    "sécheresse",
+                    "longue saison"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "La végétation de savane.",
+                  "mots": [
+                    "savane"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "La faiblesse de la pluviométrie : il pleut peu.",
+                  "mots": [
+                    "pluvio",
+                    "pluie",
+                    "pleut"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Le nord est peu peuplé à cause de la longue saison sèche avec l'harmattan, de la végétation de savane et de la faiblesse de la pluviométrie. Ces éléments sont peu favorables à l'installation des populations.",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "redaction",
+              "q": "Sa tante répond : « Au sud, le milieu physique est très favorable à l'installation des populations. » Justifie sa réponse avec deux éléments du milieu physique du sud.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Un élément favorable : bonne pluviométrie, sols fertiles, relief plat ou forêt dense.",
+                  "mots": [
+                    "pluvio",
+                    "pluie",
+                    "pleut",
+                    "fertile",
+                    "riche",
+                    "plane",
+                    "plaine",
+                    "accidenté",
+                    "forêt"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Un deuxième élément favorable, différent du premier.",
+                  "mots": [
+                    "pluvio&fertile",
+                    "pluvio&riche",
+                    "pluie&fertile",
+                    "pluie&riche",
+                    "pleut&fertile",
+                    "pleut&riche",
+                    "pluvio&plane",
+                    "pluvio&plaine",
+                    "pluvio&accidenté",
+                    "pluie&plane",
+                    "pluie&plaine",
+                    "pluie&accidenté",
+                    "pleut&plane",
+                    "pleut&plaine",
+                    "pleut&accidenté",
+                    "pluvio&forêt",
+                    "pluie&forêt",
+                    "pleut&forêt",
+                    "fertile&plane",
+                    "fertile&plaine",
+                    "fertile&accidenté",
+                    "riche&plane",
+                    "riche&plaine",
+                    "riche&accidenté",
+                    "fertile&forêt",
+                    "riche&forêt",
+                    "plane&forêt",
+                    "plaine&forêt",
+                    "accidenté&forêt"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "La tante a raison. Au sud, il y a une bonne pluviométrie et des sols fertiles. Le relief est dominé par des surfaces planes, et il y a la forêt dense. Tous ces éléments sont très favorables à l'installation des populations.",
+              "lecon": "histoire-geo-milieu-physique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Complète les phrases.",
+              "texte": "La densité est le nombre d'[[habitants|habitant]] au kilomètre carré. On la calcule ainsi : densité = population totale ÷ [[superficie]]. Au bord des cours d'eau, on trouve la forêt [[galerie]].",
+              "points": 1.5,
+              "corrige": "La densité est le nombre d'habitants au kilomètre carré. Densité = population totale ÷ superficie. Au bord des cours d'eau, on trouve la forêt galerie.",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque forme de relief à sa région.",
+              "paires": [
+                [
+                  "Les plaines",
+                  "Au sud"
+                ],
+                [
+                  "Les bas plateaux",
+                  "Au centre"
+                ],
+                [
+                  "Les hauts plateaux",
+                  "Au nord"
+                ],
+                [
+                  "Les montagnes",
+                  "À l'ouest"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Plaines : au sud (0 à 200 m) · bas plateaux : au centre (200 à 500 m) · hauts plateaux : au nord (500 à 900 m) · montagnes : à l'ouest (900 à 1 752 m).",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "ordre",
+              "q": "Devant un texte à étudier, que fais-tu ? Range ces gestes dans l'ordre. Donne le rang de chacun.",
+              "elements": [
+                "Numéroter les lignes du texte",
+                "Faire une lecture approfondie, crayon en main",
+                "Souligner les mots difficiles et les mots clés",
+                "Lire les questions, puis y répondre"
+              ],
+              "points": 1,
+              "corrige": "1. Numéroter les lignes. 2. Lire crayon en main. 3. Souligner les mots difficiles et les mots clés. 4. Ensuite seulement, lire les questions et répondre.",
+              "lecon": "histoire-geo-exploitation-documents"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Les Pygmées sont aussi appelés les Négrilles.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : Négrilles est l'autre nom des Pygmées.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le Cavally est le plus long fleuve de la Côte d'Ivoire.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : le plus long est la Comoé (1 160 km). Le Cavally mesure 700 km.",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Les sols hydromorphes se trouvent au bord des cours d'eau, dans les bas-fonds et les marais.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : ce sont des sols gorgés d'eau (hydro = eau).",
+              "lecon": "histoire-geo-milieu-physique"
+            },
+            {
+              "type": "saisie",
+              "q": "Comment appelle-t-on la grande famille formée de tous les descendants d'un même ancêtre ?",
+              "reponse": "le lignage",
+              "accepte": [
+                "lignage",
+                "un lignage"
+              ],
+              "points": 0.5,
+              "corrige": "Le lignage : tous les descendants d'un même ancêtre.",
+              "lecon": "histoire-geo-premiers-habitants"
+            },
+            {
+              "type": "saisie",
+              "q": "Comment appelle-t-on l'ensemble des cours d'eau d'un pays : fleuves, rivières, lagunes ?",
+              "reponse": "l'hydrographie",
+              "accepte": [
+                "hydrographie",
+                "le réseau hydrographique",
+                "réseau hydrographique"
+              ],
+              "points": 0.5,
+              "corrige": "L'hydrographie : l'ensemble des cours d'eau.",
+              "lecon": "histoire-geo-milieu-physique"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — J'exploite un document",
+          "genre": "documents",
+          "points": 6,
+          "tableau": {
+            "titre": "La population de la Côte d'Ivoire de 1960 à 2014",
+            "entetes": [
+              "Année",
+              "Population (environ)"
+            ],
+            "lignes": [
+              [
+                "1960",
+                "3,7 millions d'habitants"
+              ],
+              [
+                "1975",
+                "6,7 millions d'habitants"
+              ],
+              [
+                "1988",
+                "10,8 millions d'habitants"
+              ],
+              [
+                "1998",
+                "15,4 millions d'habitants"
+              ],
+              [
+                "2014",
+                "22,7 millions d'habitants"
+              ]
+            ]
+          },
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Quelle est la nature de ce document ?",
+              "options": [
+                "Un texte",
+                "Une carte",
+                "Un tableau de chiffres",
+                "Une photo"
+              ],
+              "bonne": 2,
+              "points": 0.5,
+              "corrige": "C'est un tableau de chiffres : des années et des nombres d'habitants.",
+              "lecon": "histoire-geo-exploitation-documents"
+            },
+            {
+              "type": "redaction",
+              "q": "Donne l'idée générale du document. Fais une phrase complète avec une formule du cours.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Une formule du cours : « Dans le document, il s'agit de… ».",
+                  "mots": [
+                    "il s'agit",
+                    "parle de",
+                    "parle du",
+                    "montre que",
+                    "affirme que"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "L'idée : la croissance de la population ivoirienne.",
+                  "mots": [
+                    "croissance",
+                    "augment",
+                    "évolution",
+                    "hausse",
+                    "accroi",
+                    "population",
+                    "nombre d'habitants"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Dans le document, il s'agit de la croissance de la population ivoirienne de 1960 à 2014.",
+              "lecon": "histoire-geo-exploitation-documents"
+            },
+            {
+              "type": "saisie",
+              "q": "Relève la population de la Côte d'Ivoire en 1988.",
+              "reponse": "10,8 millions d'habitants",
+              "accepte": [
+                "10,8 millions",
+                "10,8",
+                "environ 10,8 millions",
+                "environ 10,8 millions d'habitants",
+                "10,8 millions habitants",
+                "10 800 000",
+                "10 800 000 habitants"
+              ],
+              "points": 0.5,
+              "corrige": "En 1988, environ 10,8 millions d'habitants.",
+              "lecon": "histoire-geo-croissance-demographique"
+            },
+            {
+              "type": "redaction",
+              "q": "Décris l'évolution de la population de 1960 à 2014.",
+              "points": 1,
+              "idees": [
+                {
+                  "texte": "La population augmente sans arrêt.",
+                  "mots": [
+                    "augment",
+                    "croissance",
+                    "hausse",
+                    "accroi",
+                    "grandit",
+                    "monte"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Elle passe de 3,7 millions à 22,7 millions d'habitants.",
+                  "mots": [
+                    "3,7&22,7"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "La population augmente sans arrêt. Elle passe de 3,7 millions d'habitants en 1960 à 22,7 millions en 2014.",
+              "lecon": "histoire-geo-croissance-demographique"
+            },
+            {
+              "type": "calcul",
+              "q": "Calcule de combien la population a augmenté entre 1960 et 2014, en millions d'habitants.",
+              "reponse": "19",
+              "accepte": [
+                "19 millions",
+                "19 millions d'habitants",
+                "19000000",
+                "19 000 000"
+              ],
+              "points": 1,
+              "corrige": "22,7 − 3,7 = 19 millions d'habitants en plus.",
+              "lecon": "histoire-geo-croissance-demographique"
+            },
+            {
+              "type": "redaction",
+              "q": "La croissance de la population ivoirienne est rapide. Explique pourquoi on peut le dire.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "La population est multipliée par environ 6.",
+                  "mots": [
+                    "multipli",
+                    "6 fois",
+                    "six fois",
+                    "fois plus"
+                  ],
+                  "points": 0.75
+                },
+                {
+                  "texte": "En 54 ans, elle gagne 19 millions d'habitants.",
+                  "mots": [
+                    "19 million",
+                    "54 ans",
+                    "cinquante-quatre",
+                    "22,7-3,7"
+                  ],
+                  "points": 0.75
+                }
+              ],
+              "corrige": "On peut le dire parce qu'en 54 ans, de 1960 à 2014, la population est multipliée par environ 6. Elle gagne 19 millions d'habitants (22,7 − 3,7 = 19).",
+              "lecon": "histoire-geo-croissance-demographique"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 8,
+          "contexte": "En classe, le professeur organise un débat sur l'histoire des familles. Konan raconte ce que dit son grand-père : « Il y a très longtemps, nos ancêtres ont quitté leur pays à cause d'une guerre. Ils sont venus en Côte d'Ivoire, et ils y sont restés. » Adjoua ajoute : « Chez nous, on raconte que nos ancêtres sont venus chercher des terres fertiles et de l'or. »",
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Identifie le phénomène dont parlent Konan et Adjoua. Puis donne sa définition.",
+              "points": 2,
+              "idees": [
+                {
+                  "texte": "C'est une migration.",
+                  "mots": [
+                    "migra",
+                    "migre"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Un déplacement d'un peuple, d'un territoire à un autre.",
+                  "mots": [
+                    "déplace",
+                    "territoire",
+                    "quitte"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Pour s'y installer définitivement.",
+                  "mots": [
+                    "définitiv",
+                    "pour toujours",
+                    "installe",
+                    "établir",
+                    "reste"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "C'est une migration. La migration est un déplacement collectif ou individuel d'un peuple, d'un territoire à un autre, en vue de s'y installer définitivement.",
+              "lecon": "histoire-geo-mouvements-migratoires"
+            },
+            {
+              "type": "redaction",
+              "q": "Explique pourquoi les ancêtres de Konan et ceux d'Adjoua sont partis. Dis à quelle sorte de cause correspond chaque départ.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Les ancêtres de Konan fuient une guerre : c'est une cause politique.",
+                  "mots": [
+                    "politique"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "Ceux d'Adjoua cherchent des terres fertiles et de l'or : c'est une cause économique.",
+                  "mots": [
+                    "économique"
+                  ],
+                  "points": 1
+                },
+                {
+                  "texte": "La guerre touche au pouvoir ; l'or et les terres fertiles sont des richesses.",
+                  "mots": [
+                    "pouvoir",
+                    "richesse",
+                    "commerce"
+                  ],
+                  "points": 1
+                }
+              ],
+              "corrige": "Les ancêtres de Konan ont fui une guerre : c'est une cause politique, car la guerre touche au pouvoir. Les ancêtres d'Adjoua cherchaient des terres fertiles et de l'or, des richesses : c'est une cause économique.",
+              "lecon": "histoire-geo-mouvements-migratoires"
+            },
+            {
+              "type": "redaction",
+              "q": "Awa dit : « Alors, nos familles ne viennent pas toutes du même endroit ! » Justifie sa phrase avec ta leçon. Puis propose un slogan pour l'unité des peuples.",
+              "points": 3,
+              "idees": [
+                {
+                  "texte": "Le peuplement actuel est le résultat de plusieurs vagues migratoires d'origines diverses.",
+                  "mots": [
+                    "vague",
+                    "diverse",
+                    "origines différentes",
+                    "plusieurs migrations",
+                    "plusieurs peuples"
+                  ],
+                  "points": 1.5
+                },
+                {
+                  "texte": "Un slogan pour l'unité des peuples.",
+                  "mots": [
+                    "unité",
+                    "unis",
+                    "ensemble",
+                    "une seule",
+                    "un seul",
+                    "frères",
+                    "sœurs",
+                    "paix",
+                    "tous ivoiriens",
+                    "même famille"
+                  ],
+                  "points": 1.5
+                }
+              ],
+              "corrige": "Awa a raison : le peuplement actuel de la Côte d'Ivoire est le résultat de plusieurs vagues migratoires d'origines diverses. Slogan : « Krou, Akan, Mandé, Gur : une seule Côte d'Ivoire ! »",
+              "lecon": "histoire-geo-mouvements-migratoires"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

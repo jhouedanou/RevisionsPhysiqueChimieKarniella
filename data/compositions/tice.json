@@ -1,0 +1,476 @@
+{
+  "matiere": "tice",
+  "nom": "TICE",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Définis l'informatique.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "C'est une science.",
+                  "mots": ["science"],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Elle permet de traiter des informations.",
+                  "mots": ["trait&information", "trait&donnee"],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Elle les traite automatiquement.",
+                  "mots": ["automati"],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "L'informatique est la science qui permet de traiter automatiquement des informations.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "trous",
+              "q": "Complète les phrases.",
+              "texte": "La partie matérielle est la partie [[physique|physiques]] de l'ordinateur. On l'appelle aussi le [[hardware|le hardware]]. Elle comprend l'[[unité centrale|l'unité centrale|UC]] et les périphériques. La partie logicielle porte le nom de [[software|le software]].",
+              "points": 2,
+              "corrige": "physique · hardware · unité centrale · software",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Windows, Mac OS et Linux sont des logiciels d'application.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : ce sont des systèmes d'exploitation. Ils gèrent tous les composants de l'ordinateur.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "1 octet est égal à 8 bits.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : 1 octet = 8 bits. Le bit est la plus petite unité.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Saisir un texte, c'est le sortir sur une feuille de papier.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : saisir, c'est taper le texte au clavier. Le sortir sur une feuille, c'est l'imprimer.",
+              "lecon": "tice-traitement-texte"
+            },
+            {
+              "type": "choix",
+              "q": "Un fichier, c'est…",
+              "options": [
+                "un ensemble d'informations enregistrées sous un nom",
+                "un endroit pour ranger des dossiers",
+                "un périphérique de sortie",
+                "le cerveau de l'ordinateur"
+              ],
+              "bonne": 0,
+              "points": 1,
+              "corrige": "Un fichier est un ensemble d'informations enregistrées sous un nom. Pour ranger des fichiers, on crée un dossier.",
+              "lecon": "tice-traitement-texte"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je légende et je compare",
+          "genre": "schema",
+          "points": 6,
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Voici un ordinateur de bureau. Écris le nom de chaque élément numéroté.",
+              "figure": {
+                "svg": "<svg viewBox='0 0 320 222' role='img' aria-label='Un ordinateur de bureau. Quatre éléments portent un numéro, de 1 à 4.'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><rect x='16' y='12' width='156' height='100' rx='6'/><rect x='25' y='21' width='138' height='82' rx='2'/><rect x='86' y='112' width='16' height='14'/><rect x='64' y='126' width='60' height='7' rx='2'/><rect x='206' y='12' width='64' height='132' rx='6'/><path d='M218 32 H258 M218 44 H258'/><circle cx='238' cy='118' r='7'/><path d='M238 112 V119'/><rect x='16' y='152' width='156' height='40' rx='5'/><ellipse cx='204' cy='174' rx='12' ry='17'/><path d='M204 157 V169'/></g><g fill='none' stroke='currentColor' stroke-width='1.5'><rect x='33' y='29' width='11' height='9' rx='1'/><rect x='33' y='45' width='11' height='9' rx='1'/><path d='M25 94 H163'/></g><g fill='none' stroke='currentColor' stroke-width='5'><path d='M26 163 H162 M26 172 H162' stroke-dasharray='8 4'/><path d='M26 182 H54 M62 182 H126 M134 182 H162'/></g><path d='M150 40 H179 M258 90 H287 M94 192 V198 M208 180 H232' fill='none' stroke='currentColor' stroke-width='1.5'/><g fill='currentColor'><circle cx='150' cy='40' r='2.5'/><circle cx='258' cy='90' r='2.5'/><circle cx='94' cy='192' r='2.5'/><circle cx='208' cy='180' r='2.5'/></g><g fill='none' stroke-width='2' style='stroke:var(--rose)'><circle cx='189' cy='40' r='10'/><circle cx='297' cy='90' r='10'/><circle cx='94' cy='208' r='10'/><circle cx='242' cy='180' r='10'/></g><text x='189' y='44.5' font-size='13' font-weight='700' text-anchor='middle'>1</text><text x='297' y='94.5' font-size='13' font-weight='700' text-anchor='middle'>2</text><text x='94' y='212.5' font-size='13' font-weight='700' text-anchor='middle'>3</text><text x='242' y='184.5' font-size='13' font-weight='700' text-anchor='middle'>4</text></svg>",
+                "legende": "Document 1 : un ordinateur de bureau."
+              },
+              "texte": "1 : [[écran|l'écran|moniteur]] · 2 : [[unité centrale|l'unité centrale|UC]] · 3 : [[clavier|le clavier]] · 4 : [[souris|la souris]]",
+              "points": 2,
+              "corrige": "1 : l'écran · 2 : l'unité centrale · 3 : le clavier · 4 : la souris.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "relier",
+              "q": "Classe chaque périphérique : d'entrée, de sortie ou de stockage.",
+              "paires": [
+                ["l'imprimante", "périphérique de sortie"],
+                ["le scanner", "périphérique d'entrée"],
+                ["la clé USB", "périphérique de stockage"],
+                ["le microphone", "périphérique d'entrée"],
+                ["les haut-parleurs", "périphérique de sortie"],
+                ["le disque dur externe", "périphérique de stockage"]
+              ],
+              "points": 1.5,
+              "corrige": "Entrée : le scanner, le microphone. Sortie : l'imprimante, les haut-parleurs. Stockage : la clé USB, le disque dur externe.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "calcul",
+              "q": "Le processeur de l'ordinateur d'Awa a une fréquence de 2 500 MHz. Convertis cette fréquence en GHz.",
+              "reponse": "2,5",
+              "accepte": ["2,5 GHz", "2.5 GHz"],
+              "points": 1.5,
+              "corrige": "1 GHz = 1 000 MHz. Donc 2 500 MHz = 2 500 ÷ 1 000 = 2,5 GHz.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "choix",
+              "q": "Le processeur de Koffi a une fréquence de 2 GHz. Celui d'Awa a une fréquence de 2 500 MHz. Lequel est le plus rapide ?",
+              "options": [
+                "celui de Koffi",
+                "celui d'Awa",
+                "ils vont à la même vitesse"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Celui d'Awa : 2 500 MHz = 2,5 GHz, c'est plus que 2 GHz. Plus la fréquence est grande, plus le processeur est rapide.",
+              "lecon": "tice-performance-ordinateur"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 8,
+          "contexte": "La famille Koné habite à Yopougon, à Abidjan. Elle veut acheter un ordinateur de bureau pour Aya, élève en 5e. Aya veut un ordinateur rapide, qui ne ralentit pas. Au magasin, le vendeur lui montre trois ordinateurs.",
+          "tableau": {
+            "titre": "Les trois ordinateurs du magasin",
+            "entetes": ["Ordinateur", "Processeur", "Mémoire RAM"],
+            "lignes": [
+              ["A", "1,8 GHz", "4 Go"],
+              ["B", "3,2 GHz", "8 Go"],
+              ["C", "2 400 MHz", "4 Go"]
+            ]
+          },
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Quel ordinateur conseilles-tu à Aya ?",
+              "options": [
+                "l'ordinateur A",
+                "l'ordinateur B",
+                "l'ordinateur C"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "L'ordinateur B : il a le processeur le plus rapide et le plus de RAM.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "redaction",
+              "q": "Justifie ton choix. Compare d'abord les processeurs, puis les mémoires RAM.",
+              "points": 2.5,
+              "idees": [
+                {
+                  "texte": "Le processeur de B est le plus rapide : 3,2 GHz, c'est la plus grande fréquence.",
+                  "mots": ["3.2", "plus rapide", "plus grande frequence", "frequence la plus", "frequence plus"],
+                  "points": 1
+                },
+                {
+                  "texte": "B a le plus de RAM : 8 Go.",
+                  "mots": ["8go", "plus de ram", "plus de memoire", "plus grande ram", "ram la plus"],
+                  "points": 0.75
+                },
+                {
+                  "texte": "Plus il y a de RAM, plus on peut ouvrir d'applications en même temps.",
+                  "mots": ["application", "en meme temps", "a la fois", "plusieurs logiciel", "memoire de travail"],
+                  "points": 0.75
+                }
+              ],
+              "corrige": "Je conseille l'ordinateur B. Son processeur est le plus rapide : 3,2 GHz, c'est la plus grande fréquence (2 400 MHz, c'est seulement 2,4 GHz). Il a aussi le plus de RAM : 8 Go. Plus il y a de RAM, plus on peut ouvrir d'applications en même temps sans ralentir.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "ordre",
+              "q": "Le soir, Aya a fini ses devoirs. Remets dans l'ordre les étapes pour éteindre l'ordinateur avec le menu Démarrer.",
+              "elements": [
+                "Enregistrer son travail et fermer ses logiciels.",
+                "Faire un clic gauche sur Démarrer.",
+                "Choisir l'option « Marche/Arrêt ».",
+                "Cliquer sur le bouton « Arrêter »."
+              ],
+              "points": 2,
+              "corrige": "1. Enregistrer son travail et fermer ses logiciels. 2. Clic gauche sur Démarrer. 3. « Marche/Arrêt ». 4. « Arrêter ».",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "redaction",
+              "q": "Son petit frère Yao dit : « C'est trop long ! Débranche la prise, ça ira plus vite. » A-t-il raison ? Explique.",
+              "points": 2.5,
+              "idees": [
+                {
+                  "texte": "Non : on ne débranche jamais un ordinateur allumé.",
+                  "mots": ["jamais", "tort", "pas raison", "faut pas", "doit pas"],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Ce qui n'est pas enregistré serait perdu.",
+                  "mots": ["perd", "efface", "disparai"],
+                  "points": 1
+                },
+                {
+                  "texte": "Un fichier pourrait être abîmé.",
+                  "mots": ["abim", "endommag", "casse", "detrui", "deteriore"],
+                  "points": 1
+                }
+              ],
+              "corrige": "Non, Yao a tort : on ne débranche jamais un ordinateur allumé. Ce qui n'est pas enregistré serait perdu, et un fichier pourrait être abîmé. Il faut choisir « Arrêter » : l'ordinateur range tout, puis il s'éteint.",
+              "lecon": "tice-initiation-ordinateur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 45,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Je récite le cours",
+          "genre": "restitution",
+          "points": 6,
+          "questions": [
+            {
+              "type": "redaction",
+              "q": "Qu'est-ce qu'un système informatique ?",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "C'est un ensemble de composants.",
+                  "mots": ["composant", "un ensemble", "ensemble d"],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Ces composants sont des logiciels et des matériels.",
+                  "mots": ["logiciel&materiel", "software&hardware"],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Ils fonctionnent ensemble et permettent de traiter les informations.",
+                  "mots": ["trait"],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "Un système informatique est un ensemble de composants (logiciels et matériels) qui fonctionnent ensemble et permettent de traiter les informations.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "trous",
+              "q": "Complète les phrases.",
+              "texte": "Il existe deux catégories de logiciels. Les logiciels d'[[application|applications]] répondent à un besoin précis. Les systèmes d'[[exploitation]] permettent de gérer tous les [[composants|composant|les composants]]. Un exemple de système d'exploitation : [[Windows|Linux|Mac OS|macOS|Android]].",
+              "points": 2,
+              "corrige": "application · exploitation · composants · Windows (ou Mac OS, ou Linux)",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "La RAM garde tout son contenu quand on éteint l'ordinateur.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : la RAM est la mémoire vive. Elle s'efface quand on éteint l'ordinateur.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le bit est la plus petite unité de mesure informatique.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : dans l'ordre, bit, octet, Ko, Mo, Go, To. Il faut 8 bits pour faire 1 octet.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Pour démarrer un ordinateur de bureau, on appuie d'abord sur le bouton d'allumage. Ensuite, on branche l'unité centrale sur une prise.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : on vérifie que tous les composants sont connectés. On branche l'écran et l'unité centrale sur une prise. Puis on appuie sur le bouton d'allumage.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "choix",
+              "q": "Pour éteindre l'ordinateur à partir du clavier, on fait…",
+              "options": [
+                "Ctrl + C, puis Espace",
+                "Alt + F4, puis la touche Entrée",
+                "Maj + A, puis Échap",
+                "on débranche la prise"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Alt + F4 ouvre une boîte de dialogue. On valide l'option « Arrêter » avec la touche Entrée.",
+              "lecon": "tice-initiation-ordinateur"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Je légende et je compare",
+          "genre": "schema",
+          "points": 6,
+          "tableau": {
+            "titre": "Pour les questions 3, 4 et 5 : l'ordinateur de Fatou et celui de Konan",
+            "entetes": ["Ordinateur", "Processeur", "Mémoire RAM", "Disque dur"],
+            "lignes": [
+              ["de Fatou", "1,6 GHz", "8 Go", "500 Go"],
+              ["de Konan", "1 200 MHz", "4 Go", "1 To"]
+            ]
+          },
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Voici l'intérieur d'une unité centrale, ouverte. Écris le nom de chaque élément numéroté.",
+              "figure": {
+                "svg": "<svg viewBox='0 0 320 250' role='img' aria-label='L’intérieur d’une unité centrale, ouverte. Trois éléments portent un numéro, de 1 à 3.'><rect x='62' y='10' width='166' height='228' rx='10' fill='none' stroke='currentColor' stroke-width='2'/><g fill='none' stroke='currentColor' stroke-width='1.6'><rect x='80' y='28' width='14' height='84' rx='2'/><rect x='102' y='28' width='14' height='84' rx='2'/><rect x='150' y='34' width='50' height='50' rx='4'/><rect x='162' y='46' width='26' height='26' rx='2'/><rect x='86' y='146' width='122' height='76' rx='6'/><circle cx='128' cy='184' r='28'/><circle cx='128' cy='184' r='12'/></g><g fill='currentColor' opacity='.45'><rect x='83' y='36' width='8' height='11'/><rect x='83' y='54' width='8' height='11'/><rect x='83' y='72' width='8' height='11'/><rect x='83' y='90' width='8' height='11'/><rect x='105' y='36' width='8' height='11'/><rect x='105' y='54' width='8' height='11'/><rect x='105' y='72' width='8' height='11'/><rect x='105' y='90' width='8' height='11'/></g><path d='M158 28 v6 M167 28 v6 M175 28 v6 M183 28 v6 M192 28 v6 M158 84 v6 M167 84 v6 M175 84 v6 M183 84 v6 M192 84 v6 M144 42 h6 M144 51 h6 M144 59 h6 M144 67 h6 M144 76 h6 M200 42 h6 M200 51 h6 M200 59 h6 M200 67 h6 M200 76 h6' fill='none' stroke='currentColor' stroke-width='1.4'/><circle cx='128' cy='184' r='4' fill='currentColor'/><path d='M184 158 L148 178' stroke='currentColor' stroke-width='4' stroke-linecap='round'/><circle cx='184' cy='158' r='5' fill='currentColor'/><path d='M175 59 H252 M87 70 H40 M196 206 H252' fill='none' stroke='currentColor' stroke-width='1.2'/><g fill='currentColor'><circle cx='175' cy='59' r='2.5'/><circle cx='87' cy='70' r='2.5'/><circle cx='196' cy='206' r='2.5'/></g><g fill='none' stroke-width='2' style='stroke:var(--rose)'><circle cx='262' cy='59' r='10'/><circle cx='30' cy='70' r='10'/><circle cx='262' cy='206' r='10'/></g><text x='262' y='63.5' font-size='13' font-weight='700' text-anchor='middle'>1</text><text x='30' y='74.5' font-size='13' font-weight='700' text-anchor='middle'>2</text><text x='262' y='210.5' font-size='13' font-weight='700' text-anchor='middle'>3</text></svg>",
+                "legende": "Document 1 : l'intérieur d'une unité centrale."
+              },
+              "texte": "1 : [[processeur|le processeur|microprocesseur]] · 2 : [[RAM|la RAM|mémoire RAM|la mémoire RAM|mémoire vive|mémoire de travail|barrettes de RAM]] · 3 : [[disque dur|le disque dur]]",
+              "points": 1.5,
+              "corrige": "1 : le processeur · 2 : la mémoire RAM (deux barrettes) · 3 : le disque dur.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "relier",
+              "q": "Classe chaque périphérique : d'entrée, de sortie ou de stockage.",
+              "paires": [
+                ["le clavier", "périphérique d'entrée"],
+                ["l'écran", "périphérique de sortie"],
+                ["la clé USB", "périphérique de stockage"],
+                ["la souris", "périphérique d'entrée"],
+                ["l'imprimante", "périphérique de sortie"],
+                ["les haut-parleurs", "périphérique de sortie"]
+              ],
+              "points": 1.5,
+              "corrige": "Entrée : le clavier, la souris. Sortie : l'écran, l'imprimante, les haut-parleurs. Stockage : la clé USB.",
+              "lecon": "tice-initiation-ordinateur"
+            },
+            {
+              "type": "calcul",
+              "q": "Convertis en MHz la fréquence du processeur de Fatou.",
+              "reponse": "1600",
+              "accepte": ["1 600", "1600 MHz", "1 600 MHz"],
+              "points": 1,
+              "corrige": "1 GHz = 1 000 MHz. Donc 1,6 GHz = 1,6 × 1 000 = 1 600 MHz.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "choix",
+              "q": "Quel ordinateur a le processeur le plus rapide ?",
+              "options": [
+                "celui de Fatou",
+                "celui de Konan",
+                "ils vont à la même vitesse"
+              ],
+              "bonne": 0,
+              "points": 1,
+              "corrige": "Celui de Fatou : 1 600 MHz, c'est plus que 1 200 MHz. Plus la fréquence est grande, plus le processeur est rapide.",
+              "lecon": "tice-performance-ordinateur"
+            },
+            {
+              "type": "choix",
+              "q": "Quel ordinateur peut garder le plus de photos, même quand il est éteint ?",
+              "options": [
+                "celui de Fatou, car il a 8 Go de RAM",
+                "celui de Konan, car son disque dur fait 1 To",
+                "celui de Fatou, car son processeur est plus rapide"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Celui de Konan : c'est le disque dur qui garde les fichiers, même éteint. 1 To, c'est plus que 500 Go. La RAM, elle, s'efface quand on éteint.",
+              "lecon": "tice-performance-ordinateur"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Situation d'évaluation",
+          "genre": "situation",
+          "points": 8,
+          "contexte": "Adjoua, élève en 5e à Bouaké, prépare un exposé sur le cacao. Dans la salle informatique du collège, elle ouvre Microsoft Word. Elle doit rendre son exposé sur une feuille, avec un titre en gras. Elle veut aussi le garder sur sa clé USB.",
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Microsoft Word est…",
+              "options": [
+                "un périphérique d'entrée",
+                "un logiciel de traitement de texte",
+                "la mémoire de travail",
+                "un fichier"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Un logiciel de traitement de texte : il permet de saisir un texte, de le mettre en forme, de l'enregistrer et de l'imprimer.",
+              "lecon": "tice-traitement-texte"
+            },
+            {
+              "type": "ordre",
+              "q": "Remets dans l'ordre le travail d'Adjoua.",
+              "elements": [
+                "Elle tape son exposé au clavier.",
+                "Elle met le titre en gras.",
+                "Elle enregistre son exposé terminé sur sa clé USB.",
+                "Elle imprime son exposé pour le rendre."
+              ],
+              "points": 2,
+              "corrige": "1. Saisir (taper au clavier). 2. Mettre en forme (le titre en gras). 3. Enregistrer (sur la clé USB). 4. Imprimer (sur une feuille).",
+              "lecon": "tice-traitement-texte"
+            },
+            {
+              "type": "redaction",
+              "q": "Le fichier de son exposé s'appelle « cacao.docx ». Qu'est-ce qu'un fichier ? Que dit « .docx » ?",
+              "points": 2.5,
+              "idees": [
+                {
+                  "texte": "Un fichier est un ensemble d'informations.",
+                  "mots": ["information", "donnee"],
+                  "points": 0.75
+                },
+                {
+                  "texte": "Ces informations sont enregistrées sous un nom.",
+                  "mots": ["sous un nom", "sous le nom", "un nom", "son nom", "nomme", "porte un nom"],
+                  "points": 0.75
+                },
+                {
+                  "texte": "« .docx » dit le type du fichier : un texte de Word.",
+                  "mots": ["type", "texte de word", "document word", "fichier word", "sorte de fichier", "genre de fichier", "extension"],
+                  "points": 1
+                }
+              ],
+              "corrige": "Un fichier est un ensemble d'informations enregistrées sous un nom. Dans « cacao.docx », « .docx » dit le type du fichier : c'est un texte de Word.",
+              "lecon": "tice-traitement-texte"
+            },
+            {
+              "type": "redaction",
+              "q": "Adjoua a déjà quatre exposés sur sa clé USB. Elle veut les garder ensemble, au même endroit. Que doit-elle créer ? À quoi cela sert-il ?",
+              "points": 2.5,
+              "idees": [
+                {
+                  "texte": "Elle doit créer un dossier.",
+                  "mots": ["dossier", "repertoire"],
+                  "points": 1.25
+                },
+                {
+                  "texte": "Un dossier sert à ranger des fichiers et d'autres dossiers.",
+                  "mots": ["ranger", "range", "contient", "contenir", "regroup", "rassembl", "classer"],
+                  "points": 1.25
+                }
+              ],
+              "corrige": "Elle doit créer un dossier. Un dossier sert à ranger des fichiers et d'autres dossiers : ses exposés seront tous au même endroit.",
+              "lecon": "tice-traitement-texte"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

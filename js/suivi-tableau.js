@@ -67,6 +67,14 @@
             return '🚀 Mission : ' + (l ? l.titre : page.slice(8));
         }
         if (page.indexOf('saisie-') === 0) { return '✍️ Leçon ajoutée n° ' + page.slice(7); }
+        if (page === 'carnet') { return '📒 Mes erreurs du jour'; }
+        if (page.indexOf('composition/') === 0) {
+            // composition/<matiere>/<sujet>[/<exercice>] : js/composition.js
+            var c = page.split('/');
+            var nomM = MATIERES[c[1]] ? ' · ' + MATIERES[c[1]].nom : '';
+            if (c[2] === 'erreurs') { return '📒 Erreurs de composition réécrites' + nomM; }
+            return '📝 Composition blanche n° ' + c[2] + (c[3] ? ', exercice ' + c[3] : '') + nomM;
+        }
         if (LECONS[page]) { return (LECONS[page].icone || '📘') + ' ' + LECONS[page].titre; }
         if (MATIERES[page]) { return (MATIERES[page].icone || '') + ' Sommaire ' + MATIERES[page].nom; }
         return page;
@@ -289,6 +297,19 @@
         return el('span', 'pastille ' + classe, score + '/' + total + ' · ' + p + ' %');
     }
 
+    /** Une composition blanche : js/composition.js envoie des quarts de point. */
+    function estComposition(q) { return (q.page || '').indexOf('composition/') === 0; }
+
+    function points(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
+
+    /** La note de la composition, puis la même ramenée sur 20. */
+    function pastilleNote(q) {
+        var note = (q.score || 0) / 4, max = (q.total || 0) / 4;
+        var sur20 = max ? Math.round(20 * note / max * 4) / 4 : 0;
+        var classe = sur20 >= 14 ? 'bon' : sur20 >= 10 ? 'moyen' : 'faible';
+        return el('span', 'pastille ' + classe, points(note) + '/' + points(max) + (max === 20 ? '' : ' · ' + points(sur20) + '/20'));
+    }
+
     function tableau(table, entetes, rangees, vide) {
         table.innerHTML = '';
         if (!rangees.length) {
@@ -322,6 +343,7 @@
             var li = el('li');
             li.appendChild(el('span', d.ok ? 'ok' : 'ko', d.ok ? '✓ ' : '✗ '));
             li.appendChild(document.createTextNode(d.q || ''));
+            if (typeof d.m === 'number') { li.appendChild(el('span', 'muet', ' (' + points(d.p || 0) + '/' + points(d.m) + ' pt)')); }
             li.appendChild(el('br'));
             li.appendChild(el('span', 'muet', 'Sa réponse : '));
             li.appendChild(document.createTextNode(d.r || '—'));
@@ -349,8 +371,21 @@
             'Aucune erreur enregistrée pour l\'instant.');
     }
 
+    function rendreCompositions(L) {
+        var rangees = quizUniques(L).filter(estComposition).slice(0, 25).map(function (q) {
+            return [
+                heure(dateDe(q)),
+                celluleQuiz(q),
+                q.duree ? duree(q.duree) : '',
+                pastilleNote(q)
+            ];
+        });
+        tableau($('compositions'), [['Quand'], ['Sujet'], ['Durée', true], ['Note', true]], rangees,
+            'Aucune composition blanche pour l\'instant.');
+    }
+
     function rendreQuiz(L) {
-        var rangees = quizUniques(L).slice(0, 25).map(function (q) {
+        var rangees = quizUniques(L).filter(function (q) { return !estComposition(q); }).slice(0, 25).map(function (q) {
             return [
                 heure(dateDe(q)),
                 celluleQuiz(q),
@@ -383,7 +418,7 @@
         var rangees = L.slice(0, 60).map(function (l) {
             var detail = '';
             if (l.type === 'temps') { detail = duree(l.duree); }
-            if (l.type === 'quiz') { detail = (l.score || 0) + '/' + (l.total || 0); }
+            if (l.type === 'quiz') { detail = estComposition(l) ? pastilleNote(l).textContent : (l.score || 0) + '/' + (l.total || 0); }
             // js/relance.js : `duree` sans rien faire, `score` le palier (1 à 3).
             if (l.type === 'relance') { detail = 'inactive ' + duree(l.duree) + (l.score > 1 ? ' · alerte ' + l.score : ''); }
             return [heure(dateDe(l)), TYPES[l.type] || l.type, nomPage(l.page), detail];
@@ -513,6 +548,7 @@
         rendreCalendrier(L);
         rendreMatieres(L);
         rendreQuiz(L);
+        rendreCompositions(L);
         rendreErreurs(L);
         rendreJamais(L);
         rendreJournal(L);

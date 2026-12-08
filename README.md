@@ -495,12 +495,51 @@ Chargée par `chat-assistant.js` : aucune page HTML à modifier.
 ### 🔥 Série de jours et 🏅 badges
 
 `js/progression.js` note chaque jour de révision (leçon ouverte ou quiz fait).
-L'accueil affiche la série, l'objectif du jour (une leçon + un quiz) et la dernière
+L'accueil affiche la série, le programme du jour (plus bas) et la dernière
 leçon ouverte. `js/badges.js` déduit les badges de la progression, les garde une fois
 gagnés (clé `karniella-badges`) et affiche un message de félicitations à chaque nouveau
 badge, ou au premier progrès du jour quand la série continue. Chaque nouveau badge
 s'affiche dans la bannière « Récompense débloquée » avec sa médaille dessinée
 (`js/jeu.js`). Badges du quiz : Série de 5, Éclair, Niveau expert, Réviseuse.
+
+### 📝 Compositions blanches, 📒 carnet d'erreurs, 📅 programme du jour
+
+Ajoutés le 08/12 : 8/20 de moyenne, 3/20 à la composition de physique. Le site
+entraînait à reconnaître (QCM, indices) ; la composition demande d'écrire de
+mémoire, sans aide, en temps limité.
+
+- **Composition blanche** : `5e/composition.html?matiere=<matière>`
+  (`js/composition.js`, `css/composition.css`), dans les 8 matières. Un sujet
+  sur 20 (45 ou 60 min), ou un exercice seul (sa part du temps). Chat et
+  recherche fermés, aucune aide, correction à la fin. Les sujets sont dans
+  `data/compositions/<matière>.json` ; le format, matière par matière, est
+  dans `docs/prompt-compositions.md`. Les formes d'évaluation : restitution,
+  texte à trous, vrai ou faux, QCM, relier, remettre dans l'ordre, calcul,
+  schéma à compléter, dessin ou construction sur papier, texte d'étude,
+  documents (tableau, figure), dictée lue par la voix du navigateur,
+  expression écrite, situation d'évaluation. `&imprimer=1` : le sujet sur
+  papier, puis le corrigé et le barème. `&lancer=1&exo=2` : l'exercice 2 du
+  sujet fait le moins récemment. La note part au suivi
+  (`composition/<matière>/<sujet>`, score en quarts de point) : partie
+  « Compositions blanches » de `suivi.html`.
+  `npm run verifier:compositions` (lancé par `build:all`) vérifie chaque sujet :
+  la réponse modèle rapporte tous les points, une copie vide n'en rapporte aucun.
+- **Carnet d'erreurs** (`js/progression.js`, `carnet`) : une question ratée dans
+  un quiz de leçon, une interro ou une composition revient le lendemain, puis
+  3 jours après. Juste deux fois de suite : elle sort. On les revoit dans
+  `5e/erreurs.html` (`js/carnet.js`) ; celles de composition se réécrivent dans
+  `5e/composition.html?matiere=…&erreurs=1`. Sauvegardé avec la progression.
+- **Programme du jour** (`js/accueil.js`, carte en haut de l'accueil) : mes
+  erreurs du jour (10 min), réciter le cours (15 min, `&genre=restitution`),
+  un exercice de composition dans une autre matière (20 min, `&genre=autre`),
+  la leçon du jour (20 min). Le week-end : une composition complète. Chaque
+  étape prend la matière travaillée il y a le plus longtemps, et se coche
+  toute seule.
+
+Pour une nouvelle matière : écrire `data/compositions/<matière>.json`, puis
+`npm run build:all`. Le catalogue (`composition` dans `js/programme-5e.js`)
+ajoute alors la matière à l'accueil, au programme du jour, au cache hors-ligne
+et à sa page de matière.
 
 ### 📅 Emploi du temps
 

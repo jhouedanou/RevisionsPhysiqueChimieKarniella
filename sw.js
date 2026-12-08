@@ -10,7 +10,7 @@
 // Seules les images et les polices, qui ne changent jamais, restent
 // « cache d'abord ».
 
-const CACHE_NAME = 'karniella-cache-v96';
+const CACHE_NAME = 'karniella-cache-v98';
 const DATA_CACHE_NAME = 'karniella-data-v1';
 
 // Au-delà, on sert la copie en cache (si on en a une) et le réseau continue
@@ -31,6 +31,8 @@ const FILES_TO_CACHE = [
     '/5e/mission.html',
     '/5e/interro.html',
     '/5e/imprimer-quiz.html',
+    '/5e/composition.html',
+    '/5e/erreurs.html',
     '/5e/emploi-du-temps.html',
     '/5e/lecon.html',
 
@@ -41,6 +43,7 @@ const FILES_TO_CACHE = [
     '/css/mission.css',
     '/css/interro.css',
     '/css/imprimer-quiz.css',
+    '/css/composition.css',
     '/css/accueil.css',
     '/css/lecon-5e.css',
     '/css/section-quiz.css',
@@ -51,6 +54,8 @@ const FILES_TO_CACHE = [
 
     '/js/accueil.js',
     '/js/imprimer-quiz.js',
+    '/js/composition.js',
+    '/js/carnet.js',
     '/js/programme-5e.js',
     '/js/inscrire-sw.js',
     '/js/chat-assistant.js',
@@ -111,6 +116,17 @@ try {
 } catch (err) {
     // Index pas encore généré : le chat retombera sur sa base en dur.
     console.warn('[ServiceWorker] base du chat absente', err);
+}
+
+/* Les sujets de composition blanche : la liste vient du catalogue
+   (`composition` des matières dans js/programme-5e.js). */
+try {
+    importScripts('/js/programme-5e.js');
+    for (const m of (self.KarniellaProgramme || {}).matieres || []) {
+        if (m.composition) FICHIERS_CHAT.push('/data/compositions/' + m.id + '.json');
+    }
+} catch (err) {
+    console.warn('[ServiceWorker] catalogue absent', err);
 }
 
 /* Les questions des interros surprises (`npm run build:interros`), pour

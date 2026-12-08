@@ -4,7 +4,7 @@
  * Quatre clés localStorage partent dans la table `sauvegarde` du projet
  * Supabase « karniella » (supabase/sauvegarde.sql) :
  *   karniella-xp           XP, cadeaux, achats et récompenses actives
- *   karniella-progression  scores, records, erreurs, jours, leçons lues
+ *   karniella-progression  scores, records, erreurs, carnet d'erreurs, jours, leçons lues
  *   karniella-badges       badges obtenus
  *   karniella-interros     interros faites
  *   karniella-prononciation  meilleur score de chaque phrase dite au micro
@@ -263,7 +263,29 @@
         var r = { version: max(a.version, b.version), pages: pages, jours: jours };
         var record = max(a.record, b.record);
         if (record) { r.record = record; }
+        fusionCarnet(a, b, r);
         return r;
+    }
+
+    // Le carnet d'erreurs (js/progression.js) : pour chaque question, l'entrée
+    // modifiée en dernier. Une question sortie après sa dernière modification
+    // (`carnetSortis`, date de sortie) ne revient pas.
+    var GARDER_SORTIS = 60 * 86400000;
+
+    function fusionCarnet(a, b, r) {
+        var sortis = maxParCle(a.carnetSortis, b.carnetSortis);
+        var recent = Math.max.apply(null, [0].concat(Object.keys(sortis).map(function (k) { return sortis[k]; })));
+        Object.keys(sortis).forEach(function (k) { if (sortis[k] < recent - GARDER_SORTIS) { delete sortis[k]; } });
+        var carnet = {};
+        cles(a.carnet, b.carnet).forEach(function (k) {
+            var x = (a.carnet || {})[k], y = (b.carnet || {})[k], e;
+            if (!x || !y) { e = x || y; }
+            else if ((x.m || 0) !== (y.m || 0)) { e = (x.m || 0) > (y.m || 0) ? x : y; }
+            else { e = JSON.stringify(x) >= JSON.stringify(y) ? x : y; }
+            if (!(sortis[k] >= (e.m || 0))) { carnet[k] = e; }
+        });
+        if (Object.keys(carnet).length) { r.carnet = carnet; }
+        if (Object.keys(sortis).length) { r.carnetSortis = sortis; }
     }
 
     function fusionBadges(a, b) {

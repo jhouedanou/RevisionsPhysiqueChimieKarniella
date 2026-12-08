@@ -202,6 +202,16 @@
             titre.appendChild(imprimer);
         }
 
+        // Les compositions blanches (5e/composition.html), pour les matières qui en ont.
+        if (matiere.composition) {
+            var compo = document.createElement('a');
+            compo.className = 'imprimer-quiz-lien';
+            compo.href = '5e/composition.html?matiere=' + encodeURIComponent(matiere.id);
+            compo.textContent = '📝 Composition blanche';
+            compo.setAttribute('aria-label', 'Composition blanche de ' + matiere.nom);
+            titre.appendChild(compo);
+        }
+
         section.appendChild(titre);
 
         var liste = document.createElement('ul');
@@ -395,12 +405,153 @@
         return 'Salut Karniella 👋';
     }
 
-    function etapeObjectif(fait, texte) {
+    /* ------------------------------------------------------------
+       Le programme du jour : 1 h, comme une composition qui se prépare
+       ------------------------------------------------------------
+       1. Mes erreurs du jour (le carnet, js/progression.js, 5e/erreurs.html).
+       2. Réciter le cours : un exercice de restitution d'une composition
+          blanche (5e/composition.html, genre=restitution).
+       3. Un exercice de composition : schéma, texte, situation… (genre=autre),
+          dans une autre matière.
+          Le week-end, 2 et 3 deviennent une composition complète.
+       4. La leçon du jour : lire une leçon et faire son quiz.
+       Les matières tournent : chaque étape prend celle travaillée il y a le
+       plus longtemps, sans compter aujourd'hui (le programme ne change pas
+       dans la journée). Chaque case se coche toute seule quand c'est fait. */
+
+    var NOMS_GENRES = {
+        schema: 'schéma', application: 'exercice', texte: 'texte', documents: 'documents',
+        dictee: 'dictée', production: 'rédaction', situation: 'situation'
+    };
+
+    /** Les matières qui ont des compositions blanches (`composition` dans js/programme-5e.js). */
+    function matieresComposition() {
+        var P = window.KarniellaProgramme;
+        return (P && P.matieres || []).filter(function (m) { return m.composition; });
+    }
+
+    /** Les résultats des compositions blanches (js/composition.js) : [{ matiere, genre, date }]. */
+    function resultatsCompositions() {
+        var liste = [];
+        try {
+            var tous = JSON.parse(window.localStorage.getItem('karniella-compositions')) || {};
+            Object.keys(tous).forEach(function (cle) {
+                var m = cle.split('/');
+                // Sans genre (avant le 08/12) : l'exercice 1 était la restitution.
+                var ancien = m[1] === 'erreurs' ? 'erreurs' : !m[2] ? 'complete' : m[2] === '1' ? 'restitution' : 'application';
+                (tous[cle] || []).forEach(function (r) {
+                    liste.push({ matiere: m[0], genre: r.genre || ancien, date: r.date || 0 });
+                });
+            });
+        } catch (err) { /* stockage indisponible : rien de coché */ }
+        return liste;
+    }
+
+    /** restitution, autre (schéma, texte, situation…), complete ou erreurs. */
+    function famille(genre) {
+        return genre === 'restitution' || genre === 'complete' || genre === 'erreurs' ? genre : 'autre';
+    }
+
+    /** La matière de cette étape : celle travaillée il y a le plus longtemps, avant aujourd'hui. */
+    function matiereDuJour(fam, resultats, debutJour, numeroJour, sauf) {
+        var candidates = matieresComposition().filter(function (m) {
+            var genres = m.composition.genres || [];
+            if (fam === 'restitution') { return genres.indexOf('restitution') !== -1; }
+            if (fam === 'autre') { return genres.some(function (g) { return g !== 'restitution'; }); }
+            return true;
+        });
+        if (candidates.length > 1 && sauf) { candidates = candidates.filter(function (m) { return m.id !== sauf; }); }
+        if (!candidates.length) { return null; }
+        var n = candidates.length;
+        return candidates.map(function (m, i) {
+            var derniere = 0;
+            resultats.forEach(function (r) {
+                var compte = famille(r.genre) === fam || r.genre === 'complete';
+                if (r.matiere === m.id && compte && r.date < debutJour && r.date > derniere) { derniere = r.date; }
+            });
+            // À égalité (jamais faites), l'ordre tourne chaque jour.
+            return { m: m, derniere: derniere, tour: ((i - numeroJour) % n + n) % n };
+        }).sort(function (x, y) { return x.derniere - y.derniere || x.tour - y.tour; })[0].m;
+    }
+
+    function dureeTexte(minutes) {
+        var h = Math.floor(minutes / 60), mn = minutes % 60;
+        return h ? h + ' h' + (mn ? ' ' + (mn < 10 ? '0' : '') + mn : '') : mn + ' min';
+    }
+
+    function erreursDuJour() {
+        var P = window.KarniellaProgression;
+        return P && P.carnet ? P.carnet('jour').length : 0;
+    }
+
+    function etapeProgramme(fait, lien, texte, duree, detail) {
         var li = creer('li', fait ? 'fait' : '');
         li.appendChild(creer('span', 'coche', fait ? '✓' : '')).setAttribute('aria-hidden', 'true');
-        li.appendChild(document.createTextNode(texte));
+        var corps = creer('span', 'programme-texte');
+        var a = creer('a', '', texte);
+        a.href = lien;
+        corps.appendChild(a);
+        corps.appendChild(creer('span', 'programme-duree', ' · ' + duree));
+        if (detail) { corps.appendChild(creer('span', 'detail', detail)); }
+        li.appendChild(corps);
         if (fait) { li.appendChild(creer('span', 'lecteur-seul', ' (fait)')); }
         return li;
+    }
+
+    function carteProgramme(jour, lecon) {
+        var aujourdhui = new Date();
+        var debutJour = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()).getTime();
+        var numeroJour = Math.floor(Date.UTC(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()) / 86400000);
+        var weekend = aujourdhui.getDay() === 0 || aujourdhui.getDay() === 6;
+        var resultats = resultatsCompositions();
+        var duJour = resultats.filter(function (r) { return r.date >= debutJour; });
+        function faitAujourdhui(fam) {
+            return duJour.some(function (r) { return r.genre === 'complete' || famille(r.genre) === fam; });
+        }
+        function lien(m, suite) {
+            return '5e/composition.html?matiere=' + encodeURIComponent(m.id) + '&lancer=1' + (suite || '');
+        }
+        var nbErreurs = erreursDuJour();
+        var etapes = [], minutes = 10 + 20;
+
+        etapes.push(etapeProgramme(nbErreurs === 0, '5e/erreurs.html', 'Mes erreurs du jour', '10 min',
+            nbErreurs ? (nbErreurs > 1 ? nbErreurs + ' questions reviennent' : '1 question revient') : 'Rien à revoir aujourd\'hui'));
+        if (weekend) {
+            var mc = matiereDuJour('complete', resultats, debutJour, numeroJour);
+            if (mc) {
+                minutes += mc.composition.duree;
+                etapes.push(etapeProgramme(faitAujourdhui('complete'), lien(mc), 'Composition blanche complète',
+                    mc.composition.duree + ' min', mc.icone + ' ' + mc.nom + ' · sans aide, comme en classe'));
+            }
+        } else {
+            var mr = matiereDuJour('restitution', resultats, debutJour, numeroJour);
+            if (mr) {
+                minutes += 15;
+                etapes.push(etapeProgramme(faitAujourdhui('restitution'), lien(mr, '&genre=restitution'),
+                    'Réciter le cours', '15 min', mr.icone + ' ' + mr.nom + ' · de mémoire, comme en composition'));
+            }
+            var ma = matiereDuJour('autre', resultats, debutJour, numeroJour, mr && mr.id);
+            if (ma) {
+                minutes += 20;
+                var genres = (ma.composition.genres || []).filter(function (g) { return g !== 'restitution'; })
+                    .map(function (g) { return NOMS_GENRES[g] || g; });
+                etapes.push(etapeProgramme(faitAujourdhui('autre'), lien(ma, '&genre=autre'),
+                    'Un exercice de composition', '20 min', ma.icone + ' ' + ma.nom + ' · ' + genres.join(', ')));
+            }
+        }
+        etapes.push(etapeProgramme(jour.lecons > 0 && jour.quiz > 0, lecon ? '5e/' + lecon.id + '.html' : '#titre-matieres',
+            'La leçon du jour', '20 min', lecon ? 'Lis « ' + lecon.titre + ' », puis fais son quiz' : 'Lis une leçon, puis fais son quiz'));
+
+        var finies = etapes.filter(function (li) { return li.classList.contains('fait'); }).length;
+        var carte = creer('div', 'galop-carte galop-objectif galop-programme');
+        carte.appendChild(creer('strong', 'titre-carte', finies === etapes.length
+            ? 'Programme du jour fini ! 🎉'
+            : '📅 Mon programme du jour · ' + dureeTexte(Math.round(minutes / 5) * 5)));
+        carte.appendChild(creer('span', 'detail', finies + ' sur ' + etapes.length + ' · dans l\'ordre, c\'est mieux'));
+        var liste = creer('ol', 'etapes');
+        etapes.forEach(function (li) { liste.appendChild(li); });
+        carte.appendChild(liste);
+        return carte;
     }
 
     /* ------------------------------------------------------------
@@ -429,6 +580,11 @@
 
     /** Ce que dit Aya : le plus utile d'abord. L'objectif du jour a déjà sa carte. */
     function conseilAya(jour, bilan, lecon) {
+        var duJour = erreursDuJour();
+        if (duJour) {
+            return { pose: 'point', titre: 'Tes erreurs du jour', texte: (duJour > 1 ? duJour + ' questions ratées reviennent' : '1 question ratée revient') +
+                ' aujourd\'hui. Commence par elles : c\'est comme ça qu\'on retient.' };
+        }
         if (bilan.aReviser) {
             var n = bilan.aReviser.erreurs;
             return { pose: 'point', titre: 'Petit défi', texte: 'Révise ' + (n > 1 ? 'tes ' + n + ' erreurs' : 'ton erreur') +
@@ -506,18 +662,11 @@
         carteSerie.appendChild(bloc);
         grille.appendChild(carteSerie);
 
-        // -- L'objectif du jour
-        var carteObjectif = creer('div', 'galop-carte galop-objectif');
-        var fini = jour.lecons > 0 && jour.quiz > 0;
-        carteObjectif.appendChild(creer('strong', 'titre-carte', fini ? 'Objectif du jour atteint ! 🎉' : '🎯 Objectif du jour'));
-        var etapes = creer('ul', 'etapes');
-        etapes.appendChild(etapeObjectif(jour.lecons > 0, 'Ouvrir une leçon'));
-        etapes.appendChild(etapeObjectif(jour.quiz > 0, 'Faire un quiz'));
-        carteObjectif.appendChild(etapes);
-        grille.appendChild(carteObjectif);
+        // -- Le programme du jour (1 h)
+        var lecon = leconAReprendre();
+        grille.appendChild(carteProgramme(jour, lecon));
 
         // -- La leçon à reprendre
-        var lecon = leconAReprendre();
         if (lecon) {
             var reprendre = creer('a', 'galop-carte galop-reprendre');
             reprendre.href = '5e/' + lecon.id + '.html';

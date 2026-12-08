@@ -1,0 +1,540 @@
+{
+  "matiere": "francais",
+  "nom": "Français",
+  "sujets": [
+    {
+      "id": "1",
+      "titre": "Composition blanche n° 1",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Compréhension du texte",
+          "genre": "texte",
+          "points": 5,
+          "contexte": "Lis le texte deux fois. Ensuite, réponds aux questions.",
+          "document": {
+            "titre": "Grand-père Yao",
+            "texte": "Mon grand-père s'appelle Yao. Il a soixante-dix ans et il habite un village près de Bouaké. Pendant les vacances, je vais toujours chez lui.\n\nGrand-père Yao a une tête ronde, couverte de cheveux blancs et courts. Son visage ridé est éclairé par deux petits yeux vifs et rieurs. Quand il sourit, il montre des dents blanches comme du lait. C'est un homme grand et mince. Il a de longues mains sèches et des genoux un peu raides. Il porte toujours un boubou bleu et des sandales en cuir.\n\nGrand-père Yao est patient et généreux. Il partage toujours ses arachides avec les voisins. Le soir, il parle doucement aux enfants qui s'assoient autour de lui : c'est un grand conteur. Il semble sévère, mais il ne se met jamais en colère. Il est aussi courageux : chaque année, il refait seul le toit de sa case. Au jeu d'awalé, il est imbattable.\n\nJ'aime beaucoup mon grand-père. Près de lui, je me sens en sécurité. Pour moi, c'est un vrai trésor."
+          },
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Ce texte est surtout :",
+              "options": [
+                "le récit d'une aventure",
+                "le portrait d'une personne",
+                "une lettre",
+                "un poème"
+              ],
+              "bonne": 1,
+              "points": 0.5,
+              "corrige": "Le portrait d'une personne : le texte décrit grand-père Yao, son physique et son caractère.",
+              "lecon": "francais-portrait-lecture"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Le § 3 décrit le caractère de grand-père Yao : c'est le portrait moral.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : le § 3 donne ses qualités (patient, généreux, courageux). C'est le portrait moral.",
+              "lecon": "francais-portrait-lecture"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Grand-père Yao se met souvent en colère.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : le texte dit qu'il ne se met jamais en colère. Il est patient.",
+              "lecon": "francais-portrait-lecture"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Dans le § 2, le portrait physique commence par la tête, le visage et les yeux.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : il commence par la tête, le visage et les yeux. Ensuite, il décrit la taille, les mains et les vêtements.",
+              "lecon": "francais-portrait-simple"
+            },
+            {
+              "type": "saisie",
+              "q": "« Il partage toujours ses arachides avec les voisins. » Quelle qualité montre cette phrase ? Écris l'adjectif du texte.",
+              "reponse": "généreux",
+              "accepte": [
+                "il est généreux",
+                "la générosité",
+                "générosité"
+              ],
+              "points": 0.5,
+              "corrige": "Généreux : il partage ce qu'il a avec les autres.",
+              "lecon": "francais-portrait-lecture"
+            },
+            {
+              "type": "choix",
+              "q": "« Il montre des dents blanches comme du lait. » Quel procédé l'auteur emploie-t-il ?",
+              "options": [
+                "une comparaison",
+                "une métaphore",
+                "une personnification"
+              ],
+              "bonne": 0,
+              "points": 0.5,
+              "corrige": "Une comparaison : le mot « comme » rapproche les dents et le lait.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "redaction",
+              "q": "Dans la conclusion (§ 4), quel sentiment le narrateur a-t-il pour son grand-père ? Justifie avec un passage du texte.",
+              "points": 0.75,
+              "idees": [
+                {
+                  "texte": "Il l'aime beaucoup (affection, admiration).",
+                  "mots": [
+                    "aime",
+                    "amour",
+                    "affection",
+                    "admir",
+                    "tendresse",
+                    "attach"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Il cite le texte : « je me sens en sécurité » ou « c'est un vrai trésor ».",
+                  "mots": [
+                    "securite",
+                    "tresor",
+                    "j'aime beaucoup"
+                  ],
+                  "points": 0.25
+                }
+              ],
+              "corrige": "Le narrateur aime beaucoup son grand-père. Il le dit : « Près de lui, je me sens en sécurité. Pour moi, c'est un vrai trésor. »",
+              "lecon": "francais-portrait-simple"
+            },
+            {
+              "type": "ordre",
+              "q": "Awa prépare un exposé oral sur le thème « le respect des personnes âgées ». Remets les étapes de son travail dans l'ordre.",
+              "elements": [
+                "Elle fait des recherches pour recueillir les informations.",
+                "Elle organise son travail : introduction, développement, conclusion.",
+                "Devant la classe, elle présente le thème et annonce son point de vue.",
+                "Elle donne ses arguments et rappelle les points de vue opposés au sien.",
+                "Elle résume et redit son point de vue."
+              ],
+              "points": 1.25,
+              "corrige": "Les étapes 1 et 2 forment la phase de préparation. Les étapes 3, 4 et 5 forment la phase de présentation : introduction, développement, conclusion.",
+              "lecon": "francais-expose-oral"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Vocabulaire et grammaire",
+          "genre": "application",
+          "points": 5,
+          "contexte": "Les mots et les groupes de mots viennent du texte « Grand-père Yao ».",
+          "questions": [
+            {
+              "type": "relier",
+              "q": "Relie chaque mot du texte à sa formation.",
+              "paires": [
+                [
+                  "conteur",
+                  "radical + suffixe"
+                ],
+                [
+                  "refait",
+                  "préfixe + radical"
+                ],
+                [
+                  "doucement",
+                  "radical + suffixe"
+                ],
+                [
+                  "imbattable",
+                  "préfixe + radical + suffixe"
+                ]
+              ],
+              "points": 1,
+              "corrige": "conteur = cont + eur ; refait = re + fait ; doucement = douce + ment ; imbattable = im + batt + able.",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "trous",
+              "q": "Complète.",
+              "texte": "Dans « conteur », le radical est [[cont|conte|conter]] et le suffixe est [[eur|-eur]].",
+              "points": 0.5,
+              "corrige": "cont + eur. Le suffixe « -eur » veut dire « celui qui fait » : le conteur raconte des contes.",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "saisie",
+              "q": "« patient » est dans le texte. Forme son contraire avec un préfixe.",
+              "reponse": "impatient",
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Impatient : devant p, le préfixe « in » s'écrit « im ».",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "trous",
+              "q": "Écris le noyau de chaque groupe nominal.",
+              "texte": "« un boubou bleu » : le noyau est [[boubou]]. « deux petits yeux vifs et rieurs » : le noyau est [[yeux|oeil|œil]].",
+              "points": 0.5,
+              "corrige": "Le noyau est le nom, autour duquel le GN est organisé : boubou, yeux.",
+              "lecon": "francais-groupe-nominal"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque expansion du nom à sa nature.",
+              "paires": [
+                [
+                  "« en cuir » (des sandales en cuir)",
+                  "complément du nom"
+                ],
+                [
+                  "« qui s'assoient autour de lui » (aux enfants qui s'assoient autour de lui)",
+                  "subordonnée relative"
+                ],
+                [
+                  "« ridé » (son visage ridé)",
+                  "adjectif qualificatif"
+                ],
+                [
+                  "« d'awalé » (au jeu d'awalé)",
+                  "complément du nom"
+                ]
+              ],
+              "points": 1,
+              "corrige": "« en cuir » et « d'awalé » commencent par une préposition : compléments du nom. « qui s'assoient… » commence par un pronom relatif : subordonnée relative. « ridé » est un seul mot accordé avec le nom : adjectif qualificatif.",
+              "lecon": "francais-groupe-nominal"
+            },
+            {
+              "type": "trous",
+              "q": "Accorde l'adjectif avec le nouveau nom.",
+              "texte": "un visage rond → une tête [[ronde]] · un homme doux → une femme [[douce]] · un œil vif → des yeux [[vifs]] · un boubou bleu → des boubous [[bleus]]",
+              "exact": true,
+              "points": 1,
+              "corrige": "une tête ronde (féminin : on ajoute un e) ; une femme douce ; des yeux vifs (masculin pluriel : on ajoute un s) ; des boubous bleus.",
+              "lecon": "francais-gn-genre-nombre"
+            },
+            {
+              "type": "saisie",
+              "q": "Mets ce nom composé au pluriel : un grand-père → des …",
+              "reponse": "grands-pères",
+              "accepte": [
+                "des grands-pères"
+              ],
+              "exact": true,
+              "points": 0.5,
+              "corrige": "des grands-pères : l'adjectif « grand » et le nom « père » prennent la marque du pluriel.",
+              "lecon": "francais-groupe-nominal"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Dictée",
+          "genre": "dictee",
+          "points": 3,
+          "questions": [
+            {
+              "type": "dictee",
+              "q": "Écoute la dictée, puis écris-la. Le prénom s'écrit « Adjoua ».",
+              "texte": "Ma tante Adjoua est une femme petite et ronde. Elle a de grands yeux noirs et de longues tresses fines. Le dimanche, elle porte une belle robe en pagne et des bijoux dorés. Ses mains douces préparent de délicieux plats. Tous les enfants du quartier aiment ses histoires et ses chansons joyeuses.",
+              "points": 3,
+              "corrige": "Attention aux accords dans le groupe nominal : de grands yeux noirs, de longues tresses fines, des bijoux dorés, ses mains douces, de délicieux plats, ses chansons joyeuses.",
+              "lecon": "francais-gn-genre-nombre"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 4 — Expression écrite",
+          "genre": "production",
+          "points": 7,
+          "questions": [
+            {
+              "type": "production",
+              "q": "Pendant les vacances, tu rends visite à une personne âgée de ta famille (ta grand-mère, ton grand-père, une vieille tante…). Fais son portrait simple : une introduction, le portrait physique, le portrait moral et une conclusion.",
+              "mots": 100,
+              "criteres": [
+                "Mon introduction présente la personne : son nom, son âge, notre lien.",
+                "Mon portrait physique commence par la tête, le visage et les yeux, puis décrit le reste (taille, mains, vêtements).",
+                "Mon portrait moral donne au moins deux qualités, chacune avec un exemple.",
+                "Ma conclusion dit ce que je ressens pour cette personne.",
+                "J'ai employé des adjectifs bien accordés, un verbe d'état (est, semble, a l'air) et une comparaison avec « comme »."
+              ],
+              "exemple": "Ma grand-mère s'appelle Akissi. Elle a soixante-cinq ans et elle vit à Yamoussoukro, dans une petite maison entourée de manguiers. Je lui rends visite à chaque vacances.\n\nGrand-mère Akissi a une tête ronde, toujours couverte d'un foulard jaune. Son visage est doux et souriant. Ses yeux noirs brillent comme des étoiles quand elle rit. C'est une femme petite et un peu ronde. Elle a des mains fines, toujours occupées. Elle porte un pagne coloré et des sandales en plastique.\n\nGrand-mère Akissi est travailleuse : chaque matin, elle balaie la cour avant le lever du soleil. Elle semble sévère, mais elle est très tendre : le soir, elle me prépare du foutou et elle me raconte des contes.\n\nJ'aime beaucoup ma grand-mère. Quand je la quitte, je suis toujours triste. Elle est pour moi un modèle.",
+              "points": 7,
+              "corrige": "Plan : introduction (nom, âge, lien), portrait physique (de la tête aux pieds), portrait moral (qualités avec des exemples), conclusion (tes sentiments).",
+              "lecon": "francais-portrait-simple"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "titre": "Composition blanche n° 2",
+      "duree": 60,
+      "exercices": [
+        {
+          "titre": "Exercice 1 — Compréhension du texte",
+          "genre": "texte",
+          "points": 5,
+          "contexte": "Lis le texte deux fois. Ensuite, réponds aux questions.",
+          "document": {
+            "titre": "Le port de pêche au lever du jour",
+            "texte": "Chaque samedi, je vais avec mon oncle Konan au petit port de pêche de Grand-Bassam. Nous arrivons très tôt, quand le ciel est encore gris.\n\nÀ l'entrée du port, des dizaines de pirogues colorées dorment sur le sable. Elles sont rouges, jaunes et vertes, comme de longs poissons peints. Au bord de l'eau, les pêcheurs tirent leurs filets lourds en chantant. Ils semblent infatigables. Au milieu de la plage, des femmes attendent avec de grandes bassines sur la tête. Elles achètent les poissons frais et les crevettes grises qui sautent encore. Une fillette vend des beignets chauds.\n\nPlus loin, sous les cocotiers, de vieilles marmites fument sur des feux de bois. Une délicieuse odeur de poisson braisé flotte dans l'air. Partout, on entend des cris, des rires et le bruit des vagues. Le vent salé caresse doucement les visages. Vers huit heures, les pirogues vides repartent en mer.\n\nJ'aime ce port plein de vie. Pour moi, c'est un vrai tableau vivant."
+          },
+          "questions": [
+            {
+              "type": "choix",
+              "q": "Ce texte est surtout :",
+              "options": [
+                "la description d'un lieu",
+                "le portrait d'une personne",
+                "le récit d'une dispute",
+                "une lettre"
+              ],
+              "bonne": 0,
+              "points": 0.5,
+              "corrige": "La description d'un lieu : c'est un texte descriptif. Il nous fait voir le port de pêche.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "saisie",
+              "q": "Quel lieu le narrateur décrit-il ? Réponds en trois mots au plus.",
+              "reponse": "le port de pêche",
+              "accepte": [
+                "port de pêche",
+                "un port de pêche",
+                "le petit port de pêche",
+                "le port",
+                "un port",
+                "le port de Grand-Bassam",
+                "port de Grand-Bassam",
+                "le port de pêche de Grand-Bassam",
+                "port de pêche de Grand-Bassam",
+                "le petit port de pêche de Grand-Bassam",
+                "Grand-Bassam"
+              ],
+              "points": 0.5,
+              "corrige": "Le port de pêche de Grand-Bassam.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "« À l'entrée du port », « Au bord de l'eau » et « Plus loin » sont des indicateurs de lieu.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : ces indicateurs de lieu donnent un ordre. On avance dans le port avec le narrateur.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "vrai-faux",
+              "q": "Dans le § 3, le narrateur décrit seulement ce qu'il voit.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : il décrit aussi ce qu'il sent (une délicieuse odeur), ce qu'il entend (des cris, des rires, les vagues) et ce qu'il touche (le vent salé).",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "relier",
+              "q": "Relie chaque passage du texte au procédé employé.",
+              "paires": [
+                [
+                  "« comme de longs poissons peints »",
+                  "une comparaison"
+                ],
+                [
+                  "« des pirogues colorées dorment sur le sable »",
+                  "une personnification"
+                ],
+                [
+                  "« c'est un vrai tableau vivant »",
+                  "une métaphore"
+                ],
+                [
+                  "« des cris, des rires et le bruit des vagues »",
+                  "le champ lexical du bruit"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Comparaison : avec « comme ». Personnification : les pirogues dorment, comme des personnes. Métaphore : le port est un tableau, sans outil de comparaison. Champ lexical du bruit : cris, rires, bruit.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "saisie",
+              "q": "« Une délicieuse odeur de poisson braisé flotte dans l'air. » Quel sens le narrateur utilise-t-il ?",
+              "reponse": "l'odorat",
+              "accepte": [
+                "odorat",
+                "le nez",
+                "l'odeur",
+                "sentir",
+                "il sent"
+              ],
+              "points": 0.5,
+              "corrige": "L'odorat : il sent une odeur.",
+              "lecon": "francais-description"
+            },
+            {
+              "type": "redaction",
+              "q": "Formule l'hypothèse générale de ce texte en une phrase.",
+              "points": 1.5,
+              "idees": [
+                {
+                  "texte": "Le texte décrit le port de pêche.",
+                  "mots": [
+                    "port de peche",
+                    "un port",
+                    "le port",
+                    "ce port",
+                    "du port",
+                    "port de grand"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Ce port est animé, vivant et coloré.",
+                  "mots": [
+                    "anime",
+                    "vivant",
+                    "plein de vie",
+                    "colore",
+                    "couleur",
+                    "bruyant"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Le narrateur aime ce lieu.",
+                  "mots": [
+                    "aime",
+                    "adore",
+                    "plait",
+                    "admir",
+                    "attach"
+                  ],
+                  "points": 0.5
+                }
+              ],
+              "corrige": "Ce texte est la description d'un port de pêche animé et coloré que le narrateur aime beaucoup.",
+              "lecon": "francais-description"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 2 — Vocabulaire et grammaire",
+          "genre": "application",
+          "points": 5,
+          "contexte": "Les mots et les groupes de mots viennent du texte « Le port de pêche au lever du jour ».",
+          "questions": [
+            {
+              "type": "trous",
+              "q": "Complète.",
+              "texte": "Dans « fillette », le suffixe est [[ette|-ette]] : il veut dire [[petite|petit]]. Dans « repartent », le préfixe est [[re|re-]] : il veut dire [[de nouveau|à nouveau|encore]].",
+              "points": 1,
+              "corrige": "fill + ette : une fillette est une petite fille. re + partent : ils partent de nouveau.",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "choix",
+              "q": "Quel mot du texte est formé avec un préfixe, un radical et un suffixe ?",
+              "options": [
+                "pêcheurs",
+                "infatigables",
+                "repartent",
+                "doucement"
+              ],
+              "bonne": 1,
+              "points": 0.5,
+              "corrige": "Infatigables : in + fatig + able. Pêcheurs et doucement n'ont qu'un suffixe, repartent n'a qu'un préfixe.",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "saisie",
+              "q": "Forme le contraire de « lisible » avec un préfixe.",
+              "reponse": "illisible",
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Illisible : devant l, le préfixe « in » s'écrit « il ».",
+              "lecon": "francais-formation-mots-derivation"
+            },
+            {
+              "type": "trous",
+              "q": "Analyse le groupe nominal « une délicieuse odeur de poisson braisé ».",
+              "texte": "Le noyau est [[odeur]]. « délicieuse » est un [[adjectif qualificatif|adjectif]]. « de poisson braisé » est un [[complément du nom|complément de nom|CDN]].",
+              "points": 0.75,
+              "corrige": "Noyau : odeur. « délicieuse » : adjectif qualificatif. « de poisson braisé » : complément du nom, introduit par la préposition « de ».",
+              "lecon": "francais-groupe-nominal"
+            },
+            {
+              "type": "trous",
+              "q": "Regarde le groupe nominal « les crevettes grises qui sautent encore ».",
+              "texte": "« qui sautent encore » est une [[subordonnée relative|relative|proposition subordonnée relative]]. Son antécédent est [[crevettes|crevette|les crevettes grises|crevettes grises]].",
+              "points": 0.5,
+              "corrige": "« qui sautent encore » est une subordonnée relative, introduite par le pronom relatif « qui ». Elle complète le nom « crevettes » : c'est son antécédent.",
+              "lecon": "francais-groupe-nominal"
+            },
+            {
+              "type": "trous",
+              "q": "Accorde l'adjectif avec le nouveau nom.",
+              "texte": "le vent salé → l'eau [[salée]] · un poisson frais → des poissons [[frais]] · un beau bateau → de [[beaux]] bateaux · un pêcheur heureux → une vendeuse [[heureuse]]",
+              "exact": true,
+              "points": 1,
+              "corrige": "l'eau salée (féminin : on ajoute un e) ; des poissons frais (l'adjectif en -s ne change pas) ; de beaux bateaux (-eau prend un x) ; une vendeuse heureuse (-eux devient -euse).",
+              "lecon": "francais-gn-genre-nombre"
+            },
+            {
+              "type": "trous",
+              "q": "Le texte écrit « des feux de bois ». Mets ces noms au pluriel.",
+              "texte": "un feu → des [[feux]] · un pneu → des [[pneus]] · un travail → des [[travaux]]",
+              "exact": true,
+              "points": 0.75,
+              "corrige": "des feux : les noms en -eu prennent un x. des pneus : c'est une exception, il prend un s. des travaux : c'est une exception, -ail devient -aux.",
+              "lecon": "francais-groupe-nominal"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 3 — Dictée",
+          "genre": "dictee",
+          "points": 3,
+          "questions": [
+            {
+              "type": "dictee",
+              "q": "Écoute la dictée, puis écris-la.",
+              "texte": "À la récréation, la cour de l'école devient joyeuse. Les petites filles sautent à la corde sous les grands manguiers. Les garçons jouent au football avec de vieux ballons usés. D'autres élèves font des jeux de billes sur les cailloux. Près du portail, des vendeuses aux pagnes colorés offrent des beignets chauds et des jus frais.",
+              "points": 3,
+              "corrige": "Attention aux pluriels : des jeux, des cailloux, des jus frais. Et aux accords : de vieux ballons usés, des pagnes colorés (colorés va avec pagnes, pas avec vendeuses).",
+              "lecon": "francais-groupe-nominal"
+            }
+          ]
+        },
+        {
+          "titre": "Exercice 4 — Expression écrite",
+          "genre": "production",
+          "points": 7,
+          "questions": [
+            {
+              "type": "production",
+              "q": "Fais le portrait simple d'une personne de ton quartier que tu admires (une vendeuse, un tailleur, une coiffeuse, un gardien…). Écris une introduction, le portrait physique, le portrait moral et une conclusion.",
+              "mots": 100,
+              "criteres": [
+                "Mon introduction dit qui est la personne : son nom, son âge, où je la vois.",
+                "Je décris d'abord le physique (la tête, le visage, les yeux, puis le reste), ensuite le moral.",
+                "Je montre au moins deux qualités par des exemples, avec des mots précis (pas « bien » ni « gentil »).",
+                "J'ai employé des expansions du nom : des adjectifs bien accordés, un complément du nom, une relative avec « qui ».",
+                "Ma conclusion donne mes sentiments ou mes impressions sur cette personne."
+              ],
+              "exemple": "Dans mon quartier, à Yopougon, il y a une vendeuse que j'admire beaucoup. Elle s'appelle Tantie Fatou et elle a environ quarante ans. Chaque soir, elle vend du poisson braisé au coin de la rue.\n\nTantie Fatou a une tête ronde, toujours couverte d'un foulard rouge. Son visage large est éclairé par un sourire qui rassure tout le monde. Ses yeux vifs surveillent les braises. C'est une femme grande et forte. Elle porte un pagne en wax et un tablier blanc.\n\nTantie Fatou est travailleuse : elle allume son feu avant six heures. Elle est aussi généreuse : elle donne parfois un petit poisson aux enfants pauvres du quartier. Elle semble sérieuse, mais elle rit volontiers avec ses clients.\n\nJ'admire beaucoup Tantie Fatou. Pour moi, elle est comme une deuxième maman.",
+              "points": 7,
+              "corrige": "Plan : introduction (qui, âge, où), portrait physique (de la tête aux pieds), portrait moral (qualités montrées par des exemples), conclusion (tes sentiments).",
+              "lecon": "francais-portrait-simple"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

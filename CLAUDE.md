@@ -123,6 +123,17 @@ est dans la section « Écrire simple » ci-dessous.
   redonnés (question, bonne réponse, explication, notion à revoir), et elle
   refait tout de suite ces questions. La leçon reste fermée jusque-là. Ensuite,
   « À revoir » devient un lien vers le sous-chapitre (demandé le 29/11).
+- **Des questions de composition** (demandé le 08/12, après 3/20 en
+  physique ; toutes les matières en ont) : chaque nouvelle leçon ajoute ses
+  questions dans `data/compositions/<matière>.json`, réparties dans les
+  sujets, selon les exercices de la matière (restitution, schéma ou
+  construction, texte d'étude, documents, dictée, expression écrite,
+  situation d'évaluation). Chaque question a `lecon`, `points` et un
+  corrigé ; les mots clés d'une réponse rédigée sont précis (jamais un mot
+  court qui se trouve dans d'autres mots). Chaque sujet reste sur 20. Format
+  et structure par matière : `docs/prompt-compositions.md` ; puis
+  `npm run verifier:compositions`. Les erreurs des quiz, des interros et des
+  compositions vont toutes seules au carnet d'erreurs.
 - Puis `npm run build:all` et incrémenter `CACHE_NAME` dans `sw.js`.
 - Quand Karniella envoie son **cahier** pour une leçon déjà faite d'après le
   manuel : ajouter un premier onglet « Mon cahier » (`data-onglet="cahier"`)

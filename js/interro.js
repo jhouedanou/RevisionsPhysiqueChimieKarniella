@@ -389,6 +389,7 @@
                 titre: 'Interro · ' + m.nom,
                 reprise: false,
                 accueil: false,
+                carnet: 'interro',
                 finir: function (bilan) {
                     if (!bilan.revision) { marquerFaite(id, bilan.correct, bilan.total); }
                     rendreApres(apres, quiz);
@@ -454,7 +455,8 @@
     window.KarniellaInterro = {
         aFaire: aFaire,
         matieresAFaire: matieresAFaire,
-        marquerFaite: marquerFaite
+        marquerFaite: marquerFaite,
+        versQuiz: versQuiz          // js/carnet.js : relire une question d'interro
     };
 
     if (document.readyState === 'loading') {
