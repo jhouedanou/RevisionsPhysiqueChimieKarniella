@@ -8,15 +8,15 @@
   "micro_learning_blocks": [
     {
       "titre": "⌨️ La machine à écrire magique",
-      "contenu": "Le logiciel de traitement de texte, comme Word, est une machine à écrire magique. Tu saisis ton texte au clavier, tu le mets en forme, tu l'enregistres, tu l'imprimes. Et une faute s'efface sans rature !"
+      "contenu": "Le logiciel de traitement de texte, comme Word, est une machine à écrire magique. Tu saisis ton texte, tu le mets en forme, tu l'enregistres. Et une faute s'efface sans rature !"
     },
     {
-      "titre": "📄 Le fichier, ta feuille",
-      "contenu": "Ton texte enregistré devient un fichier : une feuille qui porte un nom, comme « lettre.docx ». La fin du nom, après le point, dit son type."
+      "titre": "📄 Le fichier et 📁 le dossier",
+      "contenu": "Ton texte enregistré devient un fichier, comme « Travaux de maths.docx ». « .docx », c'est l'extension : elle dit son type. Le dossier, c'est la chemise qui classe tes fichiers."
     },
     {
-      "titre": "📁 Le dossier, ta chemise",
-      "contenu": "Le dossier est la chemise où tu ranges tes feuilles. Il contient des fichiers, et même d'autres dossiers. Bien rangé, rien ne se perd."
+      "titre": "🪟 La fenêtre de Word",
+      "contenu": "Tout en haut, la barre de titre et les onglets : Accueil, Mise en page, Révision. Au milieu, la feuille où tu tapes. Sur les bords, les barres de défilement font bouger la page. Tout en bas, la barre d'état compte tes mots."
     }
   ],
   "quiz": [
@@ -43,15 +43,15 @@
       "explanation": "Des informations enregistrées sous un nom : un fichier."
     },
     {
-      "question": "Où ranges-tu plusieurs fichiers ensemble ?",
+      "question": "Tout en bas de Word, quelle barre compte tes mots ?",
       "options": [
-        "Dans un fichier",
-        "Dans la souris",
-        "Dans un dossier",
-        "Dans le clavier"
+        "La barre de titre",
+        "La barre de défilement",
+        "Le ruban",
+        "La barre d'état"
       ],
-      "correct_answer_index": 2,
-      "explanation": "Le dossier sert à ranger les fichiers."
+      "correct_answer_index": 3,
+      "explanation": "La barre d'état, tout en bas, donne le nombre de mots saisis et le nombre de pages."
     }
   ]
 }

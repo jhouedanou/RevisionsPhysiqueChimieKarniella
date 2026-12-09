@@ -1,0 +1,77 @@
+{
+  "lecon": "francais-portrait-complexe",
+  "matiere": "francais",
+  "date": "2026-12-09",
+  "restitution": [
+    {
+      "question": "Donne la définition du portrait complexe.",
+      "reponse": "Le portrait complexe est un portrait dans lequel le personnage est décrit en action."
+    },
+    {
+      "question": "Cite les trois figures de style de ton cahier.",
+      "reponse": "La comparaison, la métaphore et l'hyperbole."
+    },
+    {
+      "question": "Quelle figure de style exagère, comme « il soulève une tonne de ferraille » ?",
+      "reponse": "hyperbole",
+      "accepte": [
+        "l'hyperbole",
+        "une hyperbole"
+      ]
+    },
+    {
+      "question": "Que décrit-on dans l'introduction d'un portrait complexe ?",
+      "reponse": "Le lieu, la circonstance de la rencontre, l'âge, la taille et le nom du personnage."
+    },
+    {
+      "question": "Dans un portrait complexe, par quoi découvre-t-on le portrait moral ?",
+      "reponse": "par l'action",
+      "accepte": [
+        "l'action",
+        "les actions",
+        "par les actions",
+        "par ses actions"
+      ]
+    },
+    {
+      "question": "Comment s'appellent les verbes qui montrent ce que fait le personnage ?",
+      "reponse": "verbes d'action",
+      "accepte": [
+        "les verbes d'action",
+        "des verbes d'action"
+      ]
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "Dans un portrait complexe, le personnage ne bouge pas.",
+      "vrai": false,
+      "correction": "Faux : c'est le portrait simple qui est statique. Dans le portrait complexe, le personnage est en action."
+    },
+    {
+      "affirmation": "« Il est fort comme un buffle » contient une comparaison.",
+      "vrai": true,
+      "correction": "Vrai : le mot « comme » rapproche le personnage et le buffle."
+    },
+    {
+      "affirmation": "« Ce coureur est une flèche » est une comparaison.",
+      "vrai": false,
+      "correction": "Faux : il n'y a pas de « comme ». C'est une métaphore."
+    },
+    {
+      "affirmation": "Dans l'introduction, on décrit le lieu et la circonstance de la rencontre.",
+      "vrai": true,
+      "correction": "Vrai : on donne aussi le nom, l'âge et la taille du personnage."
+    },
+    {
+      "affirmation": "Le vocabulaire des sentiments fait partie du lexique du portrait complexe.",
+      "vrai": true,
+      "correction": "Vrai : ton cahier cite aussi le vocabulaire évaluatif et les figures de style."
+    },
+    {
+      "affirmation": "Dans un portrait complexe, on dit seulement « il est généreux », sans le montrer.",
+      "vrai": false,
+      "correction": "Faux : on montre la qualité par une action, par exemple « il partage son pain »."
+    }
+  ]
+}

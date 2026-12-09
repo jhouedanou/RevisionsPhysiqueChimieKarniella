@@ -1,0 +1,57 @@
+{
+  "id": "francais-portrait-complexe",
+  "lecon": "francais-portrait-complexe",
+  "matiere": "francais",
+  "titre": "Silence, on tourne !",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, le réalisateur du film de l'école a besoin de toi ! Il veut le portrait d'un mécanicien… mais pas une photo immobile : un personnage qui bouge, comme dans un film. Prends ta caméra de mots !",
+  "micro_learning_blocks": [
+    {
+      "titre": "🎬 Photo ou film ?",
+      "contenu": "Le portrait simple est une photo : le personnage ne bouge pas. Le portrait complexe est un film : le personnage est en action. Il soulève, il serre, il rit."
+    },
+    {
+      "titre": "🎭 Montre, ne dis pas",
+      "contenu": "Ne dis pas « il est généreux ». Filme-le : « il partage son pain avec le mendiant ». L'action montre le caractère, le lecteur devine tout seul."
+    },
+    {
+      "titre": "✨ Les effets spéciaux",
+      "contenu": "La comparaison avec « comme » : fort comme un buffle. La métaphore sans « comme » : ce coureur est une flèche. L'hyperbole exagère : il soulève une tonne de ferraille."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "« Le mécanicien soulève le capot et serre la vis. » C'est un portrait…",
+      "options": [
+        "simple",
+        "complexe",
+        "de lieu",
+        "d'objet"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Il agit : c'est un portrait complexe."
+    },
+    {
+      "question": "« Ce coureur est une flèche. » C'est…",
+      "options": [
+        "une comparaison",
+        "une hyperbole",
+        "une métaphore",
+        "une question"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Pas de « comme » : c'est une métaphore."
+    },
+    {
+      "question": "Dans l'introduction, que décris-tu ?",
+      "options": [
+        "Tes sentiments",
+        "Le lieu et la circonstance de la rencontre",
+        "La fin de l'histoire",
+        "Seulement les vêtements"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "L'introduction pose le décor : le lieu, la rencontre, le nom, l'âge, la taille."
+    }
+  ]
+}
