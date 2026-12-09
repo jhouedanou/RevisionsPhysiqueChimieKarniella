@@ -10,7 +10,10 @@
  *   - une carte par exemple et par exercice.
  *
  * Avant « Carte suivante », Karniella agit :
- *   - notion ou schéma fixe : elle lit (un petit minuteur, selon la longueur) ;
+ *   - notion : elle lit (un petit minuteur, selon la longueur), puis
+ *     « Sans regarder ! » : 1 à 3 mots en gras deviennent des trous, elle
+ *     touche les bons mots parmi des étiquettes (voir preparerRappel) ;
+ *   - schéma fixe : elle le regarde (le minuteur) ;
  *   - schéma à manipuler : elle le touche au moins une fois ;
  *   - exemple : elle répond ; exercice : elle vérifie ou ouvre la correction.
  * À la fin d'une partie, une « question de passage » tirée du quiz (les
@@ -114,6 +117,235 @@
     var ICONES = { texte: '📘', schema: '🔌', exemple: '💡', exercice: '✏️', passage: '🎯' };
 
     /* ============================================================
+       « Sans regarder ! » : juste après la lecture d'une notion
+       ============================================================
+       Le texte de la carte se cache. Il revient avec 1 à 3 mots en gras
+       remplacés par des trous (d'abord ceux de l'encadré de définition).
+       Karniella touche les bons mots parmi des étiquettes : les bons, et 2 ou
+       3 mots en gras d'autres cartes de la partie. Juste : la carte est
+       acquise. Faux : le texte revient 3 secondes, puis un 2e essai ; ensuite
+       la réponse s'affiche. Pas de rappel pour une carte sans mot en gras
+       utilisable, ni dans un bloc data-rappel="non". */
+
+    var EXCLUS_RAPPEL = '[data-hors-chat], .deduit, .deduit-bloc, figure, .schema-interactif, [data-rappel="non"], ' +
+        '.exemple-exo, .exercice, details, button, a';
+
+    function normal(t) { return String(t).replace(/\s+/g, ' ').trim(); }
+    function cleMot(t) {
+        return normal(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[«»"'’.,;:!?()]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function melanger(liste) {
+        var l = liste.slice();
+        for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; }
+        return l;
+    }
+    function estTitre(e) { return /^H[2-5]$/.test(e.tagName); }
+
+    /** Les mots en gras d'une carte qu'on peut cacher : [{ el, texte, cle, def }]. */
+    function motsGras(carte) {
+        var titres = cleMot(carte.elements.filter(estTitre).map(function (h) { return h.textContent; }).join(' '));
+        var vus = {}, liste = [];
+        carte.elements.forEach(function (e) {
+            if (estTitre(e) || e.closest(EXCLUS_RAPPEL)) { return; }
+            Array.prototype.forEach.call(e.querySelectorAll('strong, b'), function (s) {
+                if (s.closest(EXCLUS_RAPPEL) || s.querySelector('strong, b')) { return; }
+                var t = normal(s.textContent).replace(/^[,;.]\s*|\s*[,;.]$/g, '');
+                if (t.length < 2 || t.length > 40 || /[:?]$/.test(t) || t.split(' ').length > 4) { return; }
+                var k = cleMot(t);
+                if (!k || vus[k] || (' ' + titres + ' ').indexOf(' ' + k + ' ') !== -1) { return; }
+                vus[k] = true;
+                liste.push({ el: s, texte: t, cle: k, def: !!s.closest('.definition-box') });
+            });
+        });
+        return liste;
+    }
+
+    /** { choisis, leurres } pour une carte de notion, ou null (pas de rappel). */
+    function preparerRappel(carte) {
+        if (carte.type !== 'texte' || !carte.partie) { return null; }
+        var tous = motsGras(carte);
+        if (!tous.length) { return null; }
+        var ordre = tous.slice().sort(function (a, b) { return (b.def ? 1 : 0) - (a.def ? 1 : 0); }).slice(0, 3);
+        var choisis = tous.filter(function (m) { return ordre.indexOf(m) !== -1; });
+        var pris = {};
+        choisis.forEach(function (m) { pris[m.cle] = true; });
+        var leurres = [];
+        function ajouter(texte) { var k = cleMot(texte); if (!pris[k]) { pris[k] = true; leurres.push(texte); } }
+        melanger(carte.partie.cartes.filter(function (c) { return c !== carte && c.type === 'texte'; }))
+            .forEach(function (c) { melanger(motsGras(c)).slice(0, 2).forEach(function (m) { ajouter(m.texte); }); });
+        tous.forEach(function (m) { if (choisis.indexOf(m) === -1) { ajouter(m.texte); } });
+        var voulus = choisis.length === 1 ? 3 : 2;
+        leurres = melanger(leurres).slice(0, voulus);
+        if (choisis.length + leurres.length < 3) { return null; }
+        return { choisis: choisis, leurres: leurres };
+    }
+
+    function rappel(carte, prep, fait, afficher) {
+        var el = carte.el, choisis = prep.choisis;
+        var bloc = creer('div', 'rappel');
+        var aya = null;
+        if (window.KarniellaJeu && window.KarniellaJeu.guide) {
+            aya = window.KarniellaJeu.guide({ taille: 64 });
+            aya.el.classList.add('si-aya', 'rappel-aya');
+            bloc.appendChild(aya.el);
+        }
+        function dire(texte, pose) { if (aya) { aya.dire(texte, pose); } }
+
+        // La copie du texte : seulement les blocs qui ont un mot caché.
+        var texte = creer('div', 'rappel-texte');
+        var trous = [];
+        carte.elements.forEach(function (e) {
+            if (estTitre(e)) { return; }
+            var dedans = choisis.filter(function (c) { return e.contains(c.el); });
+            if (!dedans.length) { return; }
+            dedans.forEach(function (c) { c.el.setAttribute('data-rappel-trou', choisis.indexOf(c)); });
+            var copie = e.cloneNode(true);
+            dedans.forEach(function (c) { c.el.removeAttribute('data-rappel-trou'); });
+            copie.removeAttribute('id');
+            Array.prototype.forEach.call(copie.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+            Array.prototype.forEach.call(copie.querySelectorAll('[data-rappel-trou]'), function (s) {
+                var n = +s.getAttribute('data-rappel-trou');
+                var b = creer('button', 'rappel-trou', '…');
+                b.type = 'button';
+                b.dataset.n = n;
+                s.parentNode.replaceChild(b, s);
+                trous[n] = b;
+            });
+            texte.appendChild(copie);
+        });
+        bloc.appendChild(texte);
+
+        var etiquettes = creer('div', 'rappel-etiquettes');
+        var mots = melanger(choisis.map(function (c) { return c.texte; }).concat(prep.leurres));
+        var puces = mots.map(function (m) {
+            var b = creer('button', 'rappel-etiquette', m);
+            b.type = 'button';
+            etiquettes.appendChild(b);
+            return b;
+        });
+        bloc.appendChild(etiquettes);
+        var verifier = creer('button', 'ac-verifier rappel-verifier', 'Vérifier');
+        verifier.type = 'button';
+        verifier.disabled = true;
+        bloc.appendChild(verifier);
+        el.appendChild(bloc);
+
+        var actif = 0, essai = 1, fini = false;
+        function nomTrou(b) { return 'Trou ' + (+b.dataset.n + 1) + (b.dataset.mot ? ' : ' + b.dataset.mot : ', vide'); }
+        function maj() {
+            trous.forEach(function (b, n) {
+                b.classList.toggle('actif', n === actif && !fini);
+                b.setAttribute('aria-label', nomTrou(b));
+            });
+            verifier.disabled = fini || trous.some(function (b) { return !b.dataset.mot; });
+        }
+        function prochainVide(depuis) {
+            for (var k = 0; k < trous.length; k++) {
+                var n = (depuis + k) % trous.length;
+                if (!trous[n].dataset.mot) { return n; }
+            }
+            return depuis;
+        }
+        function vider(b) {
+            if (!b.dataset.mot) { return; }
+            puces[+b.dataset.puce].disabled = false;
+            delete b.dataset.mot;
+            delete b.dataset.puce;
+            b.textContent = '…';
+            b.classList.remove('faux', 'juste');
+        }
+        trous.forEach(function (b, n) {
+            b.addEventListener('click', function () {
+                if (fini || b.classList.contains('juste')) { return; }
+                vider(b);
+                actif = n;
+                maj();
+            });
+        });
+        puces.forEach(function (p, i) {
+            p.addEventListener('click', function () {
+                if (fini || p.disabled) { return; }
+                var b = trous[actif];
+                if (b.dataset.mot) { vider(b); }
+                b.dataset.mot = p.textContent;
+                b.dataset.puce = i;
+                b.textContent = p.textContent;
+                b.classList.remove('faux');
+                p.disabled = true;
+                actif = prochainVide(actif);
+                maj();
+                if (!verifier.disabled) { verifier.focus({ preventScroll: true }); }
+            });
+        });
+
+        function terminer(delai) {
+            fini = true;
+            bloc.classList.add('rappel-fini');
+            maj();
+            fait();
+            window.setTimeout(function () {
+                el.classList.remove('en-rappel');
+                if (bloc.parentNode) { bloc.parentNode.removeChild(bloc); }
+            }, delai);
+        }
+
+        verifier.addEventListener('click', function () {
+            var fautes = trous.filter(function (b) { return cleMot(b.dataset.mot) !== choisis[+b.dataset.n].cle; });
+            trous.forEach(function (b) {
+                var ok = fautes.indexOf(b) === -1;
+                b.classList.toggle('juste', ok);
+                b.classList.toggle('faux', !ok);
+            });
+            el.dispatchEvent(new CustomEvent('karniella:rappel', { bubbles: true, detail: { juste: !fautes.length, essai: essai } }));
+            if (!fautes.length) {
+                dire('Bravo, tu t\'en souviens ! Ces mots restent dans ta tête.', 'cheer');
+                afficher('✓ Bravo !');
+                terminer(1800);
+                return;
+            }
+            if (essai >= 2) {
+                trous.forEach(function (b) {
+                    b.textContent = choisis[+b.dataset.n].texte;
+                    b.classList.remove('faux');
+                    b.classList.add('montre');
+                });
+                dire('Voici les bons mots. Redis-les dans ta tête, puis continue.', 'point');
+                afficher('Retiens les mots en vert.');
+                terminer(5000);
+                return;
+            }
+            essai = 2;
+            fini = true;
+            maj();
+            dire('Pas encore. Relis bien : le texte revient 3 secondes.', 'think');
+            var reste = 3;
+            window.setTimeout(function () {
+                el.classList.remove('en-rappel');
+                afficher('👀 Relis… ' + reste + ' s');
+                var tic = window.setInterval(function () {
+                    if (document.hidden || !el.offsetParent) { return; }
+                    reste--;
+                    if (reste > 0) { afficher('👀 Relis… ' + reste + ' s'); return; }
+                    window.clearInterval(tic);
+                    el.classList.add('en-rappel');
+                    fautes.forEach(vider);
+                    fini = false;
+                    actif = prochainVide(0);
+                    maj();
+                    dire('À toi, sans regarder : remets les mots qui manquent.', 'point');
+                    afficher('🙈 Sans regarder ! 2e essai.');
+                }, 1000);
+            }, 1200);
+        });
+
+        el.classList.add('en-rappel');
+        maj();
+        dire('Sans regarder ! Touche les mots qui manquent dans le texte.', 'think');
+        afficher('🙈 Sans regarder ! Remets les mots qui manquent.');
+    }
+
+    /* ============================================================
        Ce qu'il faut faire sur une carte avant de continuer
        ============================================================ */
 
@@ -154,12 +386,15 @@
                 }
             };
         }
-        // Une notion ou un schéma fixe : le temps de lire.
+        // Une notion ou un schéma fixe : le temps de lire. Puis, pour une notion,
+        // « Sans regarder ! » (les mots en gras à retrouver).
         var mots = el.textContent.trim().split(/\s+/).length;
         var secondes = Math.max(3, Math.min(12, Math.ceil(mots * 0.22)));
+        var prep = preparerRappel(carte);
         return {
             consigne: null,
             secondes: secondes,
+            rappel: !!prep,
             attendre: function (fait, afficher) {
                 var reste = secondes;
                 afficher('📖 Lis la carte… ' + reste + ' s');
@@ -169,7 +404,7 @@
                     reste--;
                     if (reste > 0) { afficher('📖 Lis la carte… ' + reste + ' s'); return; }
                     window.clearInterval(carte.minuteur);
-                    fait();
+                    if (prep) { rappel(carte, prep, fait, afficher); } else { fait(); }
                 }, 1000);
             }
         };
@@ -274,6 +509,7 @@
             el.appendChild(etiquette);
             m.elements.forEach(function (e) { el.appendChild(e); });
             m.el = el;
+            m.partie = partie;
             pile.appendChild(el);
         });
 
@@ -571,7 +807,7 @@
 
     /** Les mots qui comptent, sans accents ni pluriel. */
     function motsCles(texte) {
-        var t = String(texte || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe');
+        var t = String(texte || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe');
         var vus = {};
         return t.split(/[^a-z0-9]+/).filter(function (m) {
             // Les nombres (« 40° et 50° ») reviennent partout : ils égarent.

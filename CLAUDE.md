@@ -123,6 +123,28 @@ est dans la section « Écrire simple » ci-dessous.
   redonnés (question, bonne réponse, explication, notion à revoir), et elle
   refait tout de suite ces questions. La leçon reste fermée jusque-là. Ensuite,
   « À revoir » devient un lien vers le sous-chapitre (demandé le 29/11).
+- **Illustrer chaque notion, et la faire agir** (demandé le 09/12 : « elle
+  oublie le texte aussitôt qu'elle l'a lu ») :
+  - chaque notion a une **image qui porte l'idée** (schéma légendé, carte,
+    frise, tableau), jamais une image pour décorer ;
+  - chaque partie a au moins une **activité** de `js/activites.js` (à
+    charger juste avant `js/cartes-lecon.js`), sous un `<h3>` court
+    (« 🕹️ Range les causes ») : `legende` (un dessin, des numéros : elle
+    touche le numéro de chaque nom), `etapes` (un processus ou un cycle à
+    remettre dans l'ordre), `tri` (des étiquettes à ranger dans 2 à 4
+    boîtes). Le balisage est en tête de `js/activites.js`. Chaque nom,
+    étape ou étiquette peut avoir un `data-pourquoi` d'une phrase ;
+  - un schéma du cours qui porte des noms devient une activité `legende`
+    (les noms écrits dans le dessin prennent `data-n`) ;
+  - **« Sans regarder ! »** est automatique (`js/cartes-lecon.js`) : après
+    la lecture d'une notion, le texte se cache et revient avec 1 à 3 **mots
+    en gras** à retrouver parmi des étiquettes. Donc : mettre les mots clés
+    en gras (ceux de la définition d'abord), jamais un mot vague.
+    `data-rappel="non"` sur un bloc l'en retire ;
+  - pas d'animation pour décorer : seulement ce qui bouge vraiment ou ce
+    qu'elle manipule ;
+  - lisible sur téléphone (390 px) et sur sa **tablette 11 pouces en
+    paysage** (environ 1194 × 834) : vérifier les deux.
 - **Des questions de composition** (demandé le 08/12, après 3/20 en
   physique ; toutes les matières en ont) : chaque nouvelle leçon ajoute ses
   questions dans `data/compositions/<matière>.json`, réparties dans les
