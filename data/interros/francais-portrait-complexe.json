@@ -64,6 +64,11 @@
       "correction": "Vrai : on donne aussi le nom, l'âge et la taille du personnage."
     },
     {
+      "affirmation": "« Courageux » est un mot dépréciatif.",
+      "vrai": false,
+      "correction": "Faux : « courageux » est positif, c'est un mot mélioratif. « Paresseux » est dépréciatif."
+    },
+    {
       "affirmation": "Le vocabulaire des sentiments fait partie du lexique du portrait complexe.",
       "vrai": true,
       "correction": "Vrai : ton cahier cite aussi le vocabulaire évaluatif et les figures de style."

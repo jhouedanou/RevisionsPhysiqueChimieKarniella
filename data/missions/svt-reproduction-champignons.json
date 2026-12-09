@@ -12,11 +12,11 @@
     },
     {
       "titre": "🕸️ Par le mycélium",
-      "contenu": "On pose un morceau de mycélium sur du fumier humide. Il grandit, envahit le fumier, puis il porte de nouveaux champignons."
+      "contenu": "Dans un bac de fumier, on met des fragments de mycélium. Quelques semaines plus tard, des champignons poussent. Le bac témoin, avec du fumier seul, n'en a pas."
     },
     {
       "titre": "✨ Par les spores",
-      "contenu": "Un chapeau posé sur un papier laisse une poussière : les spores. Sur un sol humide, une spore germe et donne un filament de mycélium."
+      "contenu": "Le chapeau libère des spores, cachées entre les lamelles, comme une poussière magique. Dans un milieu favorable, une spore germe et donne un mycélium."
     }
   ],
   "quiz": [
@@ -32,15 +32,15 @@
       "explanation": "Le mycélium : des filaments blancs, dans le sol."
     },
     {
-      "question": "D'où tombent les spores ?",
+      "question": "Où se trouvent les spores ?",
       "options": [
-        "Du pied",
-        "Du sol",
-        "Des lamelles",
-        "Du mycélium"
+        "Dans le pied",
+        "Dans le sol",
+        "Entre les lamelles",
+        "Dans le mycélium"
       ],
       "correct_answer_index": 2,
-      "explanation": "Les spores tombent des lamelles, sous le chapeau."
+      "explanation": "Les spores se trouvent entre les lamelles, sous le chapeau."
     },
     {
       "question": "Le champignon à chapeau a-t-il des graines ?",

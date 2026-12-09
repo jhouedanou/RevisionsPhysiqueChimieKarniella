@@ -341,19 +341,16 @@
               "lecon": "tice-performance-ordinateur"
             },
             {
-              "type": "relier",
-              "q": "Classe chaque périphérique : d'entrée, de sortie ou de stockage.",
-              "paires": [
-                ["le clavier", "périphérique d'entrée"],
-                ["l'écran", "périphérique de sortie"],
-                ["la clé USB", "périphérique de stockage"],
-                ["la souris", "périphérique d'entrée"],
-                ["l'imprimante", "périphérique de sortie"],
-                ["les haut-parleurs", "périphérique de sortie"]
-              ],
+              "type": "trous",
+              "q": "Voici la fenêtre de Word. Écris le nom de chaque partie numérotée.",
+              "figure": {
+                "svg": "<svg viewBox='0 0 320 262' role='img' aria-label='La fenêtre de Word. Cinq parties portent un numéro, de 1 à 5.'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><rect x='34' y='8' width='262' height='246' rx='5'/></g><path d='M34 30 H296 M34 48 H296 M34 76 H296 M34 222 H280 M34 236 H296 M280 76 V236' fill='none' stroke='currentColor' stroke-width='1.2'/><text x='150' y='23' font-size='11' text-anchor='middle'>expose-cacao.docx - Word</text><path d='M252 19 H260 M268 15 H276 V23 H268 Z M284 15 L292 23 M292 15 L284 23' fill='none' stroke='currentColor' stroke-width='1.3'/><g font-size='10.5'><text x='40' y='43' font-weight='700'>Accueil</text><text x='86' y='43'>Insertion</text><text x='138' y='43'>Mise en page</text><text x='210' y='43'>Révision</text><text x='258' y='43'>…</text></g><path d='M40 46 H80' fill='none' stroke-width='2.5' style='stroke:var(--rose)'/><g fill='none' stroke='currentColor' stroke-width='1.2'><rect x='42' y='53' width='17' height='17' rx='2'/><rect x='63' y='53' width='17' height='17' rx='2'/><rect x='84' y='53' width='17' height='17' rx='2'/><rect x='105' y='53' width='17' height='17' rx='2'/><path d='M136 56 H158 M136 61 H152 M136 66 H158 M168 56 H190 M174 61 H190 M168 66 H190 M202 56 H224 M205 61 H221 M202 66 H224'/></g><g font-size='11' text-anchor='middle'><text x='50.5' y='66' font-weight='700'>G</text><text x='71.5' y='66' font-style='italic'>I</text><text x='92.5' y='66' text-decoration='underline'>S</text><text x='113.5' y='65'>A</text></g><path d='M107 68 H120' fill='none' stroke-width='2.5' style='stroke:var(--rose)'/><rect x='58' y='84' width='204' height='138' fill='none' stroke='currentColor' stroke-width='1'/><path d='M120 102 H200' fill='none' stroke='currentColor' stroke-width='3'/><path d='M72 120 H248 M72 132 H244 M72 144 H248 M72 156 H170' fill='none' stroke='currentColor' stroke-width='1.5' opacity='.75'/><path d='M175 150 V162' fill='none' stroke-width='2' style='stroke:var(--rose)'/><rect x='283' y='88' width='10' height='40' rx='3' fill='none' stroke='currentColor' stroke-width='1.3'/><path d='M284 84 L288 79 L292 84 Z M284 214 L288 219 L292 214 Z' fill='currentColor'/><rect x='60' y='225' width='90' height='8' rx='3' fill='none' stroke='currentColor' stroke-width='1.3'/><path d='M44 229 L49 225 L49 233 Z M270 229 L265 225 L265 233 Z' fill='currentColor'/><g font-size='10.5'><text x='42' y='249'>Page 1 sur 2</text><text x='124' y='249'>125 mots</text></g><path d='M26 39 H40 M26 245 H42 M299 108 H293 M26 19 H34 M26 150 H72' fill='none' stroke='currentColor' stroke-width='1' stroke-dasharray='2 2'/><g stroke-width='2' style='stroke:var(--rose);fill:var(--surface)'><circle cx='17' cy='39' r='9'/><circle cx='17' cy='245' r='9'/><circle cx='308' cy='108' r='9'/><circle cx='17' cy='19' r='9'/><circle cx='17' cy='150' r='9'/></g><text x='17' y='43.5' font-size='12' font-weight='700' text-anchor='middle'>1</text><text x='17' y='249.5' font-size='12' font-weight='700' text-anchor='middle'>2</text><text x='308' y='112.5' font-size='12' font-weight='700' text-anchor='middle'>3</text><text x='17' y='23.5' font-size='12' font-weight='700' text-anchor='middle'>4</text><text x='17' y='154.5' font-size='12' font-weight='700' text-anchor='middle'>5</text></svg>",
+                "legende": "Document 2 : la fenêtre de Word."
+              },
+              "texte": "1 : les [[onglets|onglet]] · 2 : la barre d'[[état|etat]] · 3 : la barre de [[défilement|defilement]] · 4 : la barre de [[titre]] · 5 : la zone de [[saisie]]",
               "points": 1.5,
-              "corrige": "Entrée : le clavier, la souris. Sortie : l'écran, l'imprimante, les haut-parleurs. Stockage : la clé USB.",
-              "lecon": "tice-initiation-ordinateur"
+              "corrige": "1 : les onglets · 2 : la barre d'état · 3 : la barre de défilement (verticale) · 4 : la barre de titre · 5 : la zone de saisie",
+              "lecon": "tice-traitement-texte"
             },
             {
               "type": "calcul",
@@ -426,19 +423,33 @@
               "lecon": "tice-traitement-texte"
             },
             {
+              "type": "choix",
+              "q": "Adjoua veut savoir combien de mots elle a tapés. Où regarde-t-elle dans la fenêtre de Word ?",
+              "options": [
+                "dans la barre de titre",
+                "dans la barre d'état, tout en bas",
+                "dans l'onglet Insertion",
+                "dans la barre de défilement"
+              ],
+              "bonne": 1,
+              "points": 1,
+              "corrige": "Dans la barre d'état, tout en bas : elle donne le nombre de mots saisis et le nombre de pages.",
+              "lecon": "tice-traitement-texte"
+            },
+            {
               "type": "redaction",
               "q": "Le fichier de son exposé s'appelle « cacao.docx ». Qu'est-ce qu'un fichier ? Que dit « .docx » ?",
-              "points": 2.5,
+              "points": 2,
               "idees": [
                 {
                   "texte": "Un fichier est un ensemble d'informations.",
                   "mots": ["information", "donnee"],
-                  "points": 0.75
+                  "points": 0.5
                 },
                 {
                   "texte": "Ces informations sont enregistrées sous un nom.",
                   "mots": ["sous un nom", "sous le nom", "un nom", "son nom", "nomme", "porte un nom"],
-                  "points": 0.75
+                  "points": 0.5
                 },
                 {
                   "texte": "« .docx » dit le type du fichier : un texte de Word.",
@@ -452,17 +463,17 @@
             {
               "type": "redaction",
               "q": "Adjoua a déjà quatre exposés sur sa clé USB. Elle veut les garder ensemble, au même endroit. Que doit-elle créer ? À quoi cela sert-il ?",
-              "points": 2.5,
+              "points": 2,
               "idees": [
                 {
                   "texte": "Elle doit créer un dossier.",
                   "mots": ["dossier", "repertoire"],
-                  "points": 1.25
+                  "points": 1
                 },
                 {
                   "texte": "Un dossier sert à ranger des fichiers et d'autres dossiers.",
                   "mots": ["ranger", "range", "contient", "contenir", "regroup", "rassembl", "classer"],
-                  "points": 1.25
+                  "points": 1
                 }
               ],
               "corrige": "Elle doit créer un dossier. Un dossier sert à ranger des fichiers et d'autres dossiers : ses exposés seront tous au même endroit.",

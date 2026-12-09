@@ -79,11 +79,11 @@
             },
             {
               "type": "vrai-faux",
-              "q": "On ne connaît les Pygmées de Côte d'Ivoire que par les légendes des traditions orales.",
-              "vrai": true,
+              "q": "Les Bété, les Guéré et les Dida font partie du groupe des Akan.",
+              "vrai": false,
               "points": 0.5,
-              "corrige": "Vrai : personne n'a trouvé leurs traces. Les légendes en parlent dans presque tout le pays.",
-              "lecon": "histoire-geo-premiers-habitants"
+              "corrige": "Faux : les Bété, les Guéré et les Dida sont des Krou, installés au sud-ouest.",
+              "lecon": "histoire-geo-mouvements-migratoires"
             },
             {
               "type": "vrai-faux",
@@ -481,20 +481,29 @@
               "lecon": "histoire-geo-premiers-habitants"
             },
             {
-              "type": "vrai-faux",
-              "q": "Le Cavally est le plus long fleuve de la Côte d'Ivoire.",
-              "vrai": false,
-              "points": 0.5,
-              "corrige": "Faux : le plus long est la Comoé (1 160 km). Le Cavally mesure 700 km.",
-              "lecon": "histoire-geo-milieu-physique"
-            },
-            {
-              "type": "vrai-faux",
-              "q": "Les sols hydromorphes se trouvent au bord des cours d'eau, dans les bas-fonds et les marais.",
-              "vrai": true,
-              "points": 0.5,
-              "corrige": "Vrai : ce sont des sols gorgés d'eau (hydro = eau).",
-              "lecon": "histoire-geo-milieu-physique"
+              "type": "relier",
+              "q": "Relie chaque grand groupe de peuples à la zone où il s'est installé.",
+              "paires": [
+                [
+                  "Les Mandé",
+                  "À l'ouest et au nord-ouest"
+                ],
+                [
+                  "Les Voltaïques",
+                  "Au nord et au nord-est"
+                ],
+                [
+                  "Les Krou",
+                  "Au sud-ouest"
+                ],
+                [
+                  "Les Akan",
+                  "Au centre, à l'est et au sud-est"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Mandé : à l'ouest et au nord-ouest · Voltaïques (Gour) : au nord et au nord-est · Krou : au sud-ouest · Akan : au centre, à l'est et au sud-est.",
+              "lecon": "histoire-geo-mouvements-migratoires"
             },
             {
               "type": "saisie",

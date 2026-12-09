@@ -1,7 +1,7 @@
 {
   "lecon": "svt-reproduction-champignons",
   "matiere": "svt",
-  "date": "2026-12-04",
+  "date": "2026-12-09",
   "restitution": [
     {
       "question": "Comment s'appelle la partie souterraine du champignon à chapeau ?",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "question": "Comment s'appellent les grains minuscules qui tombent des lamelles ?",
+      "question": "Comment s'appellent les éléments que le chapeau libère ?",
       "reponse": "spores",
       "accepte": [
         "les spores",
@@ -22,24 +22,34 @@
       ]
     },
     {
-      "question": "Où se trouvent les lamelles du champignon ?",
-      "reponse": "sous le chapeau",
+      "question": "Où se trouvent les spores du champignon à chapeau ?",
+      "reponse": "entre les lamelles",
       "accepte": [
-        "sous son chapeau",
-        "en dessous du chapeau"
+        "entre les lamelles du chapeau",
+        "les lamelles",
+        "dans les lamelles",
+        "sous le chapeau entre les lamelles"
       ]
     },
     {
-      "question": "Cite, dans l'ordre, les 5 étapes de la partie I de ton cours.",
-      "reponse": "1. La présentation d'une expérience ; 2. les résultats ; 3. l'analyse ; 4. l'interprétation ; la conclusion."
+      "question": "Dans la première expérience, qu'observe-t-on dans le bac B ?",
+      "reponse": "absence de champignons",
+      "accepte": [
+        "pas de champignons",
+        "pas de champignon",
+        "aucun champignon",
+        "absence de champignon",
+        "il n'y a pas de champignons",
+        "rien"
+      ]
     },
     {
-      "question": "Cite les deux parties par lesquelles le champignon à chapeau se reproduit.",
-      "reponse": "Par la partie souterraine, le mycélium. Par la partie aérienne, les spores des lamelles."
+      "question": "Cite les deux hypothèses de ton cours.",
+      "reponse": "On suppose que les champignons à chapeau se reproduisent par la partie souterraine. On suppose qu'ils se reproduisent par la partie aérienne."
     },
     {
-      "question": "Que devient un morceau de mycélium posé sur du fumier humide ?",
-      "reponse": "Il grandit et envahit le fumier. Puis il porte de nouveaux champignons."
+      "question": "Dans la première expérience, que contiennent le bac A et le bac B ?",
+      "reponse": "Bac A : du fumier et des fragments de mycélium. Bac B : du fumier seul."
     }
   ],
   "vrai_faux": [
@@ -59,9 +69,19 @@
       "correction": "Vrai : ils sont au-dessus du sol."
     },
     {
-      "affirmation": "Les spores tombent du pied du champignon.",
+      "affirmation": "Les spores se trouvent dans le pied du champignon.",
       "vrai": false,
-      "correction": "Faux : les spores tombent des lamelles, sous le chapeau."
+      "correction": "Faux : les spores se trouvent entre les lamelles, sous le chapeau."
+    },
+    {
+      "affirmation": "Dans la première expérience, le bac B contient du fumier et du mycélium.",
+      "vrai": false,
+      "correction": "Faux : le bac B contient du fumier seul. Il n'a pas de champignons."
+    },
+    {
+      "affirmation": "Dans la deuxième expérience, les deux bacs sont placés dans un même lieu.",
+      "vrai": true,
+      "correction": "Vrai : ils sont dans les mêmes conditions. Seul le chapeau change."
     },
     {
       "affirmation": "Une spore qui germe donne un filament de mycélium.",
