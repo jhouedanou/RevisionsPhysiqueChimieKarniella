@@ -5,8 +5,9 @@
  * celles des leçons vivent dans lecon-5e.css : une seule couleur à changer, un
  * seul endroit.
  *
- * La page est volontairement courte : un en-tête, une recherche, le sommaire
- * des leçons groupé par matière, un pied de page. Rien d'autre.
+ * Trois vues (js/accueil.js) : « Aujourd'hui » (une mission, le programme,
+ * demain, les matières en tuiles), toutes les leçons (#sommaire), les
+ * badges (#mes-badges). Une seule action principale par écran.
  */
 
 /* Les couleurs viennent de css/theme.css (clair et sombre). */
@@ -411,181 +412,164 @@ html[data-theme="dark"] .mission-lecon { color: #1B1418; }
     color: var(--or-texte, #9A6A12);
 }
 
-/* Aya et la jauge de l'année (js/jeu.js), au-dessus des cartes. */
-.galop-heros {
+/* ============================================================
+   Aujourd'hui : UNE mission (demandé le 09/12 : « trop chargée »)
+   ============================================================
+   Aya dit la prochaine étape et pourquoi ; un seul gros bouton y mène.
+   Le programme du jour est à côté (tablette) ou dessous (téléphone),
+   puis une petite ligne de progrès : série, jauge, récompenses. */
+.mission {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 14px 22px;
-    margin-bottom: 14px;
-    padding: 16px 18px;
-    border: 2px solid var(--bord);
-    border-radius: 22px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    border: 3px solid var(--contour, var(--bord));
+    border-radius: 24px;
     background: var(--surface);
+    box-shadow: var(--ombre);
 }
-
-.galop-jauge { display: grid; gap: 10px; justify-items: start; }
-.galop-jauge .jauge-bloc { width: 100%; }
-.galop-recompenses { text-decoration: none; color: var(--encre); }
-.galop-recompenses:hover { border-color: var(--contour, var(--bord)); }
-.galop-recompenses:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.galop-recompenses .ico-svg { color: var(--orange-encre, currentColor); }
-
-@media (max-width: 640px) {
-    .galop-heros { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+.mission-principale { display: grid; gap: 14px; align-content: start; }
+.mission-aya .guide-titre { font-size: 1.15rem; line-height: 1.25; }
+.mission-aya .guide-bulle { max-width: none; }
+/* Sur téléphone, Aya reste à gauche de sa bulle, plus petite : la mission tient dans l'écran. */
+@container (max-width: 380px) {
+    .mission-aya .guide-interieur { flex-direction: row; align-items: flex-start; gap: 12px; }
+    .mission-aya .guide-perso svg { width: 58px; height: auto; }
+    .mission-aya .guide-bulle { margin-top: 6px; padding: 10px 12px; font-size: 15px; }
+    .mission-aya .guide-bulle::before { top: 18px; left: -10.5px; transform: rotate(45deg); }
 }
-
-.galop-grille {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-areas: "objectif objectif" "reprendre serie";
-    gap: 12px;
-}
-
-@media (max-width: 640px) {
-    .galop-grille {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "objectif" "reprendre" "serie";
-    }
-}
-
-/* Sans leçon à reprendre, le programme du jour et la série se partagent la ligne. */
-.galop-grille.sans-reprendre {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-areas: "objectif serie";
-}
-
-@media (max-width: 640px) {
-    .galop-grille.sans-reprendre {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "objectif" "serie";
-    }
-}
-
-.galop-carte {
+.mission-bouton {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--ac-bord);
-    border-radius: var(--rayon-carte, 18px);
-    box-shadow: var(--ombre-clay, var(--ac-ombre));
-    color: inherit;
+    min-height: 64px;
+    padding: 12px 22px;
+    border: 3px solid var(--contour, var(--encre));
+    border-radius: 18px;
+    background: var(--orange, var(--rose-pale));
+    color: #1F2832;
+    font-family: var(--police-titre, inherit);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
     text-decoration: none;
+    box-shadow: 0 4px 0 var(--contour, rgba(0, 0, 0, .25));
+    transition: transform .12s ease, box-shadow .12s ease;
 }
+.mission-bouton .fleche { font-size: 1.5rem; line-height: 1; }
+.mission-bouton:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--contour, rgba(0, 0, 0, .25)); }
+.mission-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.mission-duree { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; }
 
-.galop-carte .detail {
-    display: block;
-    font-size: 13px;
-    color: var(--ac-doux);
-}
-
-.galop-carte .titre-carte { display: block; font-size: 15px; line-height: 1.3; }
-
-/* La série : la carte chaude, qui donne envie de ne pas la casser. */
-.galop-serie {
-    grid-area: serie;
-    background: linear-gradient(135deg, var(--chaud-debut) 0%, var(--chaud-fin) 100%);
-    border-color: rgba(230, 120, 40, 0.3);
-}
-
-.galop-serie .flamme { font-size: 34px; line-height: 1; }
-.galop-serie .chiffre { display: block; font-size: 18px; line-height: 1.25; }
-.galop-serie.eteinte { background: var(--surface); border-color: var(--ac-bord); }
-
-.galop-objectif { grid-area: objectif; flex-direction: column; align-items: flex-start; gap: 8px; }
-
-.galop-objectif .etapes { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-
-.galop-objectif li {
+/* Le programme du jour : chaque étape est un lien, la prochaine est marquée. */
+.programme { display: grid; gap: 8px; align-content: start; }
+.programme-tete {
     display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 14.5px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    font-size: 16px;
 }
-
-.galop-objectif .coche {
-    width: 22px;
-    height: 22px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+.programme-tete strong { font-family: var(--police-titre, inherit); }
+.programme-compte { font-size: 14px; font-weight: 700; color: var(--ac-doux); }
+.programme .etapes { list-style: none; display: grid; gap: 4px; }
+.programme li { display: flex; align-items: center; gap: 8px; }
+.programme .coche {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
     border: 2px solid var(--ac-bord);
     border-radius: 7px;
     font-size: 13px;
     font-weight: 800;
     color: #fff;
 }
-
-.galop-objectif li.fait { color: var(--ac-doux); text-decoration: line-through; }
-.galop-objectif li.fait .coche { background: var(--succes-bord); border-color: var(--succes-bord); }
-
-/* Le programme du jour (1 h) : quatre étapes, chacune un lien. */
-.galop-programme { border: 3px solid var(--contour, var(--ac-bord)); }
-.galop-programme .titre-carte { font-family: var(--police-titre, inherit); font-size: 18px; }
-.galop-programme .etapes { margin: 0; padding: 0; width: 100%; gap: 10px; }
-.galop-programme li { align-items: flex-start; font-size: 16px; }
-.galop-programme .coche { flex: 0 0 auto; margin-top: 2px; }
-.galop-programme .programme-texte { min-width: 0; }
-.galop-programme a { color: var(--encre); font-weight: 800; }
-.galop-programme a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.galop-programme .programme-duree { color: var(--ac-doux); font-size: 14px; font-weight: 700; }
-.galop-programme li.fait a { color: var(--ac-doux); }
-
-/* Le héros : reprendre là où on s'est arrêtée. */
-.galop-reprendre {
-    grid-area: reprendre;
-    position: relative;
-    overflow: hidden;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    min-height: 180px;
-    padding: 20px 22px;
-    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-clair) 100%);
-    border: 0;
-    color: #fff;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-html[data-theme="dark"] .galop-reprendre { color: #1B1418; }
-
-.galop-reprendre .icone {
-    position: absolute;
-    right: -6px;
-    bottom: -16px;
-    font-size: 110px;
-    line-height: 1;
-    opacity: 0.2;
-    pointer-events: none;
-}
-
-.galop-reprendre > span:nth-child(2) { flex: 1 1 auto; min-width: 0; position: relative; }
-.galop-reprendre .detail { color: inherit; opacity: 0.85; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-.galop-reprendre .titre-carte { font-family: var(--police-titre, inherit); font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; line-height: 1.15; margin-top: 4px; }
-.galop-reprendre .sous-carte { display: block; margin-top: 4px; font-size: 14px; opacity: 0.9; }
-
-.galop-reprendre .fleche {
-    position: relative;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
-    transition: transform var(--duree-rapide, 150ms) ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    padding: 0 16px;
+.programme li.fait .coche { background: var(--succes-bord); border-color: var(--succes-bord); }
+.programme li.prochaine .coche { border-color: var(--contour, var(--encre)); }
+.programme-lien {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    min-height: 48px;
+    padding: 5px 10px;
     border-radius: 12px;
+    color: var(--encre);
+    text-decoration: none;
+}
+.programme-lien:hover { background: var(--surface-grise); }
+.programme-lien:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.programme li.prochaine .programme-lien { background: var(--orange-pale, var(--rose-pale)); }
+.programme-titre { font-weight: 800; line-height: 1.25; }
+.programme-detail { font-size: 13.5px; line-height: 1.35; color: var(--ac-doux); }
+.programme li.fait .programme-titre { color: var(--ac-doux); text-decoration: line-through; }
+
+/* Série, jauge de l'année (js/jeu.js), récompenses : une seule ligne. */
+.progres {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 2px solid var(--bord);
+    border-radius: 18px;
     background: var(--surface);
-    color: var(--rose);
-    font-size: 15px;
-    font-weight: 800;
+}
+.progres-serie { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 700; }
+.progres-serie .flamme { font-size: 24px; line-height: 1; }
+.progres .jauge-pct { font-size: 1.2rem; }
+.progres .jauge-aide { font-size: 13px; }
+.galop-recompenses { justify-self: start; text-decoration: none; color: var(--encre); }
+.galop-recompenses:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.galop-recompenses .ico-svg { color: var(--orange-encre, currentColor); }
+
+/* Mes matières : 8 tuiles. Toutes les leçons sont dans la vue #sommaire. */
+.mes-matieres { margin: 26px 0 8px; }
+.tuiles-matieres { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tuile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icone nom" "icone detail" "barre barre";
+    align-items: center;
+    gap: 0 10px;
+    height: 100%;
+    min-height: 84px;
+    padding: 12px 14px;
+    border: 2px solid var(--bord);
+    border-radius: 18px;
+    background: var(--matiere-pale, var(--surface));
+    color: var(--encre);
+    text-decoration: none;
+}
+.tuile-icone { grid-area: icone; font-size: 28px; line-height: 1; }
+.tuile-nom { grid-area: nom; font-family: var(--police-titre, inherit); font-size: 16px; line-height: 1.2; color: var(--matiere-texte, var(--encre)); }
+.tuile-detail { grid-area: detail; font-size: 13px; line-height: 1.3; color: var(--ac-doux); }
+.tuile-barre { grid-area: barre; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.tuile-barre i { display: block; height: 100%; background: var(--matiere-texte, var(--rose)); }
+.tuile:hover { border-color: var(--matiere-texte, var(--rose)); }
+.tuile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+    .tuile { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icone" "nom" "detail" "barre"; gap: 2px; }
+    .tuile-icone { margin-bottom: 4px; }
 }
 
-.galop-reprendre:hover { transform: translateY(-3px); box-shadow: var(--ombre-clay-forte, var(--ombre-forte)); }
-.galop-reprendre:active .fleche { transform: translateY(2px); box-shadow: none; }
-.galop-reprendre:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Les trois vues (js/accueil.js) : Aujourd'hui, toutes les leçons, les badges. */
+main[data-vue="jour"] .vue-lecons, main[data-vue="jour"] .vue-badges,
+main[data-vue="lecons"] .vue-jour, main[data-vue="lecons"] .vue-badges,
+main[data-vue="badges"] .vue-jour, main[data-vue="badges"] .vue-lecons { display: none !important; }
+.section-retour { margin-top: 22px; }
+
+/* Tablette en paysage (11 pouces) : la mission à gauche, le programme à droite. */
+@media (min-width: 900px) {
+    .mission { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; padding: 22px 24px; }
+    .progres { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+    .tuiles-matieres { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* Titres de section du tableau de bord. */
 .section-titre {
@@ -705,7 +689,7 @@ html[data-theme="dark"] .galop-reprendre { color: #1B1418; }
 
 @media (prefers-reduced-motion: reduce) {
     a.carte:hover,
-    .galop-reprendre:hover { transform: none; }
+    .mission-bouton:active { transform: none; }
 }
 
 /* « Installe l'app Karniella » (js/pwa-install.js), tant qu'elle n'est pas

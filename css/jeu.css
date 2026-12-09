@@ -538,14 +538,8 @@ html[data-theme="dark"] .medaille.verrouillee path { stroke: #6E8295; }
 
     /* --- Accueil : cartes et blocs --- */
     .carte,
-    .galop-carte,
     .bloc-matiere,
     .mes-badges { border-color: var(--bord); box-shadow: var(--ombre); }
-
-    .galop-reprendre { background: var(--orange); border: 3px solid var(--contour); color: #1F2832; }
-    html[data-theme="dark"] .galop-reprendre { color: #1F2832; }
-    .galop-reprendre .fleche { border: 3px solid var(--contour); background: var(--surface); color: var(--encre); }
-    .galop-serie { background: var(--orange-pale); border-color: var(--bord); }
 
     .champ-recherche { border: 3px solid var(--contour); border-radius: 999px; }
     .champ-recherche:focus-within { box-shadow: 0 0 0 4px rgba(38, 69, 111, .25); }

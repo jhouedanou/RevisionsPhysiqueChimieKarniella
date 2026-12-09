@@ -28,47 +28,54 @@
 </head>
 <body>
 
-<a class="saut-contenu" href="#sommaire">Aller au sommaire</a>
+<a class="saut-contenu" href="#mon-galop">Aller au contenu</a>
 
 <main class="enveloppe">
 
-  <!-- Série de jours, objectif du jour, « Reprendre » : rempli par js/accueil.js
-       quand la progression est disponible. Caché sinon. -->
-  <!-- L'interro surprise d'une matière qui a du nouveau : remplie par js/interro.js.
-       En premier, pour qu'on la voie sans faire défiler. -->
-  <section id="interro-surprise" class="interro-surprise" aria-label="Interro surprise" hidden></section>
+  <!-- Trois vues (js/accueil.js, selon l'ancre) : « Aujourd'hui » sans ancre,
+       toutes les leçons (#sommaire), les récompenses (#mes-badges). -->
 
-  <section id="mon-galop" class="mon-galop" aria-label="Ma série de révisions" hidden></section>
+  <!-- Aujourd'hui : UNE mission (Aya + un bouton), le programme du jour, la
+       jauge. Rempli par js/accueil.js ; l'interro surprise est une étape du
+       programme (js/interro.js). -->
+  <section id="mon-galop" class="mon-galop vue-jour" aria-label="Aujourd'hui" hidden></section>
 
   <!-- Les cours du prochain jour de classe : rempli par js/emploi-du-temps.js -->
-  <section id="emploi-prochain" class="emploi-prochain" data-base="5e/" aria-label="Mes prochains cours" hidden></section>
+  <section id="emploi-prochain" class="emploi-prochain vue-jour" data-base="5e/" aria-label="Mes prochains cours" hidden></section>
 
-  <div class="section-titre"><h2 id="titre-matieres">Mes matières</h2><a href="#mes-badges">🏅 Mes badges</a></div>
+  <section class="mes-matieres vue-jour" aria-labelledby="titre-matieres">
+    <div class="section-titre"><h2 id="titre-matieres">Mes matières</h2><a href="#sommaire">Toutes mes leçons →</a></div>
+    <ul id="tuiles-matieres" class="tuiles-matieres"></ul>
+  </section>
 
-  <div class="recherche">
-    <label for="recherche">Rechercher une matière ou une leçon</label>
-    <div class="champ-recherche">
-      <span aria-hidden="true">⌕</span>
-      <input id="recherche" type="search" autocomplete="off"
-             placeholder="Ex. mélange, canteen, circuit…">
-      <button id="effacer-recherche" class="effacer-recherche" type="button" hidden>Effacer</button>
+  <div class="vue-lecons">
+    <div class="section-titre section-retour"><h2 id="titre-lecons">Toutes mes leçons</h2><a href="#aujourdhui">← Aujourd'hui</a></div>
+
+    <div class="recherche">
+      <label for="recherche">Rechercher une matière ou une leçon</label>
+      <div class="champ-recherche">
+        <span aria-hidden="true">⌕</span>
+        <input id="recherche" type="search" autocomplete="off"
+               placeholder="Ex. mélange, canteen, circuit…">
+        <button id="effacer-recherche" class="effacer-recherche" type="button" hidden>Effacer</button>
+      </div>
     </div>
+
+    <p id="recherche-compte" class="recherche-compte" aria-live="polite" hidden></p>
+
+    <p id="recherche-vide" class="recherche-vide" hidden>
+      Aucune leçon ne porte ce nom. 🐴 Le mot est peut-être dans le texte d'une leçon :
+    </p>
+
+    <!-- Ouvre la recherche complète (js/recherche.js) sur le même mot -->
+    <button id="recherche-partout" class="recherche-partout" type="button" hidden></button>
+
+    <!-- Rempli par js/accueil.js depuis js/programme-5e.js -->
+    <div id="sommaire"></div>
   </div>
 
-  <p id="recherche-compte" class="recherche-compte" aria-live="polite" hidden></p>
-
-  <p id="recherche-vide" class="recherche-vide" hidden>
-    Aucune leçon ne porte ce nom. 🐴 Le mot est peut-être dans le texte d'une leçon :
-  </p>
-
-  <!-- Ouvre la recherche complète (js/recherche.js) sur le même mot -->
-  <button id="recherche-partout" class="recherche-partout" type="button" hidden></button>
-
-  <!-- Rempli par js/accueil.js depuis js/programme-5e.js -->
-  <div id="sommaire"></div>
-
-  <section id="mes-badges" class="mes-badges" aria-labelledby="titre-badges" hidden>
-    <h2 id="titre-badges">🏅 Mes badges</h2>
+  <section id="mes-badges" class="mes-badges vue-badges" aria-labelledby="titre-badges" hidden>
+    <div class="section-titre section-retour"><h2 id="titre-badges">🏅 Mes badges</h2><a href="#aujourdhui">← Aujourd'hui</a></div>
     <p id="badges-compte" class="badges-compte"></p>
     <ul id="liste-badges" class="liste-badges"></ul>
   </section>

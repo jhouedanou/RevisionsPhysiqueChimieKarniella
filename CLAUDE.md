@@ -175,6 +175,17 @@ prévisible : pas de rouge, pas de clignotement, un petit son coupable. Chaque
 relance part dans le suivi (type `relance`, `supabase/suivi.sql`). Pour
 essayer : `KarniellaRelance.essayer(0)` (ou 1, 2) dans la console.
 
+## Page d'accueil : une seule mission
+
+Demandé le 09/12 (« trop chargée ») : l'accueil montre **une seule action
+principale**. Aya dit la prochaine étape du programme du jour et pourquoi, un
+gros bouton « C'est parti ! » y mène (`js/accueil.js`, `rendreGalop`). À côté :
+le programme, puis une ligne (série, jauge, récompenses), demain, et les
+matières en 8 tuiles. Toutes les leçons sont dans la vue `#sommaire` (onglet
+« Leçons »), les badges dans `#mes-badges`. L'interro surprise est une étape
+du programme. Un nouveau bloc sur l'accueil devient une étape du programme ou
+va dans une de ces vues : jamais un bloc de plus en haut.
+
 ## Clair, plein écran, app installée
 
 Demandé le 29/11.

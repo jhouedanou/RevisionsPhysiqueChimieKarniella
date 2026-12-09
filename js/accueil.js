@@ -484,21 +484,19 @@
         return P && P.carnet ? P.carnet('jour').length : 0;
     }
 
-    function etapeProgramme(fait, lien, texte, duree, detail) {
-        var li = creer('li', fait ? 'fait' : '');
-        li.appendChild(creer('span', 'coche', fait ? '✓' : '')).setAttribute('aria-hidden', 'true');
-        var corps = creer('span', 'programme-texte');
-        var a = creer('a', '', texte);
-        a.href = lien;
-        corps.appendChild(a);
-        corps.appendChild(creer('span', 'programme-duree', ' · ' + duree));
-        if (detail) { corps.appendChild(creer('span', 'detail', detail)); }
-        li.appendChild(corps);
-        if (fait) { li.appendChild(creer('span', 'lecteur-seul', ' (fait)')); }
-        return li;
+    /* ------------------------------------------------------------
+       Les étapes du programme : { fait, lien, titre, duree, detail, aya }
+       ------------------------------------------------------------
+       `aya` : ce qu'Aya dit quand c'est la prochaine étape (le pourquoi). */
+
+    /** L'interro surprise d'une matière qui a du nouveau (js/interro.js), ou null. */
+    function interroDuJour() {
+        var I = window.KarniellaInterro;
+        var liste = I && I.matieresAFaire ? I.matieresAFaire() : [];
+        return liste.length ? liste[0] : null;
     }
 
-    function carteProgramme(jour, lecon) {
+    function etapesProgramme(jour, lecon) {
         var aujourdhui = new Date();
         var debutJour = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()).getTime();
         var numeroJour = Math.floor(Date.UTC(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate()) / 86400000);
@@ -512,50 +510,86 @@
             return '5e/composition.html?matiere=' + encodeURIComponent(m.id) + '&lancer=1' + (suite || '');
         }
         var nbErreurs = erreursDuJour();
-        var etapes = [], minutes = 10 + 20;
+        var etapes = [];
 
-        etapes.push(etapeProgramme(nbErreurs === 0, '5e/erreurs.html', 'Mes erreurs du jour', '10 min',
-            nbErreurs ? (nbErreurs > 1 ? nbErreurs + ' questions reviennent' : '1 question revient') : 'Rien à revoir aujourd\'hui'));
+        etapes.push({
+            fait: nbErreurs === 0, lien: '5e/erreurs.html', titre: 'Mes erreurs du jour', minutes: 10,
+            detail: nbErreurs ? (nbErreurs > 1 ? nbErreurs + ' questions reviennent' : '1 question revient') : 'Rien à revoir aujourd\'hui',
+            aya: 'Les questions ratées reviennent aujourd\'hui. Les retrouver, c\'est comme ça qu\'on retient.'
+        });
+        var interro = interroDuJour();
+        if (interro) {
+            etapes.push({
+                fait: false, lien: '5e/interro.html?matiere=' + encodeURIComponent(interro.id), titre: 'Interro surprise', minutes: 5,
+                detail: interro.icone + ' ' + interro.nom + ' · vrai ou faux, questions de cours',
+                aya: 'Sans regarder tes leçons ! Chercher dans ta tête, c\'est ce qui fait retenir.'
+            });
+        }
         if (weekend) {
             var mc = matiereDuJour('complete', resultats, debutJour, numeroJour);
             if (mc) {
-                minutes += mc.composition.duree;
-                etapes.push(etapeProgramme(faitAujourdhui('complete'), lien(mc), 'Composition blanche complète',
-                    mc.composition.duree + ' min', mc.icone + ' ' + mc.nom + ' · sans aide, comme en classe'));
+                etapes.push({
+                    fait: faitAujourdhui('complete'), lien: lien(mc), titre: 'Composition blanche complète', minutes: mc.composition.duree,
+                    detail: mc.icone + ' ' + mc.nom + ' · sans aide, comme en classe',
+                    aya: 'Comme le jour de la composition : sans aide, puis tu regardes le corrigé.'
+                });
             }
         } else {
             var mr = matiereDuJour('restitution', resultats, debutJour, numeroJour);
             if (mr) {
-                minutes += 15;
-                etapes.push(etapeProgramme(faitAujourdhui('restitution'), lien(mr, '&genre=restitution'),
-                    'Réciter le cours', '15 min', mr.icone + ' ' + mr.nom + ' · de mémoire, comme en composition'));
+                etapes.push({
+                    fait: faitAujourdhui('restitution'), lien: lien(mr, '&genre=restitution'), titre: 'Réciter le cours', minutes: 15,
+                    detail: mr.icone + ' ' + mr.nom + ' · de mémoire, comme en composition',
+                    aya: 'Écris le cours de mémoire, puis compare. Ce qui manque, tu le retiens mieux après.'
+                });
             }
             var ma = matiereDuJour('autre', resultats, debutJour, numeroJour, mr && mr.id);
             if (ma) {
-                minutes += 20;
                 var genres = (ma.composition.genres || []).filter(function (g) { return g !== 'restitution'; })
                     .map(function (g) { return NOMS_GENRES[g] || g; });
-                etapes.push(etapeProgramme(faitAujourdhui('autre'), lien(ma, '&genre=autre'),
-                    'Un exercice de composition', '20 min', ma.icone + ' ' + ma.nom + ' · ' + genres.join(', ')));
+                etapes.push({
+                    fait: faitAujourdhui('autre'), lien: lien(ma, '&genre=autre'), titre: 'Un exercice de composition', minutes: 20,
+                    detail: ma.icone + ' ' + ma.nom + ' · ' + genres.join(', '),
+                    aya: 'Un vrai exercice de composition, pour t\'entraîner comme en classe.'
+                });
             }
         }
-        etapes.push(etapeProgramme(jour.lecons > 0 && jour.quiz > 0, lecon ? '5e/' + lecon.id + '.html' : '#titre-matieres',
-            'La leçon du jour', '20 min', lecon ? 'Lis « ' + lecon.titre + ' », puis fais son quiz' : 'Lis une leçon, puis fais son quiz'));
+        etapes.push({
+            fait: jour.lecons > 0 && jour.quiz > 0, lien: lecon ? '5e/' + lecon.id + '.html' : '#sommaire', titre: 'La leçon du jour', minutes: 20,
+            detail: lecon ? '« ' + lecon.titre + ' », puis son quiz' : 'Une leçon, puis son quiz',
+            aya: lecon ? 'Lis « ' + lecon.titre + ' » carte par carte, puis fais son quiz.' : 'Choisis une leçon, lis-la carte par carte, puis fais son quiz.'
+        });
+        return etapes;
+    }
 
-        var finies = etapes.filter(function (li) { return li.classList.contains('fait'); }).length;
-        var carte = creer('div', 'galop-carte galop-objectif galop-programme');
-        carte.appendChild(creer('strong', 'titre-carte', finies === etapes.length
-            ? 'Programme du jour fini ! 🎉'
-            : '📅 Mon programme du jour · ' + dureeTexte(Math.round(minutes / 5) * 5)));
-        carte.appendChild(creer('span', 'detail', finies + ' sur ' + etapes.length + ' · dans l\'ordre, c\'est mieux'));
+    /** La liste du programme : chaque étape est un lien, la prochaine est marquée. */
+    function listeProgramme(etapes, prochaine) {
+        var minutes = etapes.reduce(function (n, e) { return n + e.minutes; }, 0);
+        var finies = etapes.filter(function (e) { return e.fait; }).length;
+        var bloc = creer('div', 'programme');
+        var tete = creer('p', 'programme-tete');
+        tete.appendChild(creer('strong', '', '📅 Mon programme du jour'));
+        tete.appendChild(creer('span', 'programme-compte', finies + ' sur ' + etapes.length + ' · ' + dureeTexte(Math.round(minutes / 5) * 5)));
+        bloc.appendChild(tete);
         var liste = creer('ol', 'etapes');
-        etapes.forEach(function (li) { liste.appendChild(li); });
-        carte.appendChild(liste);
-        return carte;
+        etapes.forEach(function (e) {
+            var li = creer('li', e.fait ? 'fait' : (e === prochaine ? 'prochaine' : ''));
+            li.appendChild(creer('span', 'coche', e.fait ? '✓' : '')).setAttribute('aria-hidden', 'true');
+            var a = creer('a', 'programme-lien');
+            a.href = e.lien;
+            a.appendChild(creer('span', 'programme-titre', e.titre));
+            a.appendChild(creer('span', 'programme-detail', e.detail + ' · ' + e.minutes + ' min'));
+            if (e.fait) { a.appendChild(creer('span', 'lecteur-seul', ' (fait)')); }
+            if (e === prochaine) { a.setAttribute('aria-current', 'step'); }
+            li.appendChild(a);
+            liste.appendChild(li);
+        });
+        bloc.appendChild(liste);
+        return bloc;
     }
 
     /* ------------------------------------------------------------
-       Aya, la jauge de l'année et les récompenses (js/jeu.js)
+       La jauge de l'année, la série, les récompenses : une petite ligne
        ------------------------------------------------------------ */
 
     /** Toutes les leçons prêtes, avec leur meilleur score au quiz (ou null). */
@@ -578,55 +612,40 @@
         return bilan;
     }
 
-    /** Ce que dit Aya : le plus utile d'abord. L'objectif du jour a déjà sa carte. */
-    function conseilAya(jour, bilan, lecon) {
-        var duJour = erreursDuJour();
-        if (duJour) {
-            return { pose: 'point', titre: 'Tes erreurs du jour', texte: (duJour > 1 ? duJour + ' questions ratées reviennent' : '1 question ratée revient') +
-                ' aujourd\'hui. Commence par elles : c\'est comme ça qu\'on retient.' };
-        }
-        if (bilan.aReviser) {
-            var n = bilan.aReviser.erreurs;
-            return { pose: 'point', titre: 'Petit défi', texte: 'Révise ' + (n > 1 ? 'tes ' + n + ' erreurs' : 'ton erreur') +
-                ' dans « ' + bilan.aReviser.lecon.titre + ' ». C\'est dans son quiz.' };
-        }
-        if (jour.lecons > 0 && jour.quiz > 0) {
-            return { pose: 'cheer', titre: 'Bravo pour aujourd\'hui !', texte: 'Refais un quiz pour gagner une étoile de plus.' };
-        }
-        if (lecon) {
-            return { pose: 'wave', titre: 'On continue ?', texte: 'Reprends « ' + lecon.titre + ' », puis fais son quiz.' };
-        }
-        return { pose: 'wave', titre: 'Bienvenue !', texte: 'Choisis une matière. Lis une leçon, puis fais son quiz.' };
-    }
-
-    function heros(jour) {
+    function ligneProgres(serie, actifAujourdhui, bilan) {
         var J = window.KarniellaJeu;
-        if (!J || !window.KarniellaProgramme) { return null; }
-        var bilan = bilanAnnee();
-        var bloc = creer('div', 'galop-heros');
-
-        var conseil = conseilAya(jour, bilan, leconAReprendre());
-        bloc.appendChild(J.guide({ pose: conseil.pose, taille: 100, titre: conseil.titre, texte: conseil.texte }).el);
-
-        var cote = creer('div', 'galop-jauge');
-        cote.appendChild(J.jauge({
-            titre: 'Ma jauge de l\'année',
-            pct: bilan.total ? bilan.somme / bilan.total : 0,
-            aide: bilan.acquises + ' leçon' + (bilan.acquises > 1 ? 's' : '') + ' acquise' + (bilan.acquises > 1 ? 's' : '') +
-                ' au quiz, sur ' + bilan.total + '.'
-        }));
+        var bloc = creer('div', 'progres');
+        var flamme = creer('p', 'progres-serie' + (serie.actuelle ? '' : ' eteinte'));
+        flamme.appendChild(creer('span', 'flamme', serie.actuelle ? '🔥' : '🐴')).setAttribute('aria-hidden', 'true');
+        flamme.appendChild(creer('span', '', serie.actuelle
+            ? serie.actuelle + (serie.actuelle > 1 ? ' jours de suite' : ' jour de suite') + (actifAujourdhui ? '' : ' : révise aujourd\'hui !')
+            : 'Une leçon par jour, et ta série s\'allume.'));
+        bloc.appendChild(flamme);
+        if (J && J.jauge) {
+            bloc.appendChild(J.jauge({
+                titre: 'Ma jauge de l\'année',
+                pct: bilan.total ? bilan.somme / bilan.total : 0,
+                aide: bilan.acquises + ' leçon' + (bilan.acquises > 1 ? 's' : '') + ' acquise' + (bilan.acquises > 1 ? 's' : '') +
+                    ' au quiz, sur ' + bilan.total + '.'
+            }));
+        }
         if (window.KarniellaBadges) {
             var badges = window.KarniellaBadges.liste();
             var gagnes = badges.filter(function (b) { return b.obtenu; }).length;
             var lien = creer('a', 'chip galop-recompenses');
             lien.href = '#mes-badges';
             lien.innerHTML = window.KarniellaIcones ? window.KarniellaIcones.svg('trophee', 18) : '';
-            lien.appendChild(document.createTextNode('Récompenses ' + gagnes + '/' + badges.length));
-            cote.appendChild(lien);
+            lien.appendChild(document.createTextNode('Mes récompenses ' + gagnes + '/' + badges.length));
+            bloc.appendChild(lien);
         }
-        bloc.appendChild(cote);
         return bloc;
     }
+
+    /* ------------------------------------------------------------
+       La mission : UNE chose à faire maintenant (demandé le 09/12 :
+       « la page d'accueil est trop chargée »). Aya dit la prochaine étape
+       du programme et pourquoi ; un seul gros bouton y mène.
+       ------------------------------------------------------------ */
 
     function rendreGalop() {
         var zone = $('mon-galop');
@@ -635,54 +654,61 @@
 
         var serie = window.KarniellaProgression.serie();
         var jour = serie.aujourdhui;
-        var actifAujourdhui = jour.lecons + jour.quiz > 0;
+        var lecon = leconAReprendre();
+        var bilan = bilanAnnee();
+        var etapes = etapesProgramme(jour, lecon);
+        var rang = -1;
+        etapes.some(function (e, i) { if (!e.fait) { rang = i; return true; } return false; });
+        var prochaine = rang === -1 ? null : etapes[rang];
         zone.textContent = '';
 
         zone.appendChild(creer('h1', 'salut', salutation()));
         var titreAchete = window.KarniellaXP && window.KarniellaXP.titre();
         if (titreAchete) { zone.appendChild(creer('p', 'titre-achete', '👑 ' + titreAchete)); }
-        var bandeau = heros(jour);
-        if (bandeau) { zone.appendChild(bandeau); }
 
-        var grille = creer('div', 'galop-grille');
-
-        // -- La série
-        var carteSerie = creer('div', 'galop-carte galop-serie' + (serie.actuelle ? '' : ' eteinte'));
-        carteSerie.appendChild(creer('span', 'flamme', serie.actuelle ? '🔥' : '🐴')).setAttribute('aria-hidden', 'true');
-        var bloc = creer('div');
-        if (serie.actuelle) {
-            bloc.appendChild(creer('strong', 'chiffre', serie.actuelle + (serie.actuelle > 1 ? ' jours de suite' : ' jour de suite')));
-            bloc.appendChild(creer('span', 'detail', actifAujourdhui
-                ? (serie.actuelle >= serie.record ? 'C\'est ton record !' : 'Ton record : ' + serie.record + ' jours')
-                : 'Révise aujourd\'hui pour la continuer !'));
+        var mission = creer('div', 'mission');
+        var gauche = creer('div', 'mission-principale');
+        var cible, titre, texte, pose, bouton;
+        if (prochaine) {
+            cible = prochaine.lien;
+            titre = 'Étape ' + (rang + 1) + ' sur ' + etapes.length + ' : ' + prochaine.titre;
+            texte = prochaine.aya;
+            pose = rang === 0 ? 'wave' : 'point';
+            bouton = 'C\'est parti !';
+        } else if (bilan.aReviser) {
+            cible = '5e/' + bilan.aReviser.lecon.id + '.html';
+            titre = 'Programme fini ! 🎉';
+            texte = 'Un petit défi : refais le quiz de « ' + bilan.aReviser.lecon.titre + ' » sans erreur.';
+            pose = 'cheer';
+            bouton = 'Le petit défi';
         } else {
-            bloc.appendChild(creer('strong', 'chiffre', 'Lance ta série !'));
-            bloc.appendChild(creer('span', 'detail', 'Une leçon par jour, et la flamme s\'allume.'));
+            cible = '#sommaire';
+            titre = 'Programme fini ! 🎉';
+            texte = 'Bravo ! Si tu veux, choisis une leçon et refais son quiz.';
+            pose = 'cheer';
+            bouton = 'Choisir une leçon';
         }
-        carteSerie.appendChild(bloc);
-        grille.appendChild(carteSerie);
-
-        // -- Le programme du jour (1 h)
-        var lecon = leconAReprendre();
-        grille.appendChild(carteProgramme(jour, lecon));
-
-        // -- La leçon à reprendre
-        if (lecon) {
-            var reprendre = creer('a', 'galop-carte galop-reprendre');
-            reprendre.href = '5e/' + lecon.id + '.html';
-            reprendre.appendChild(creer('span', 'icone', lecon.icone || ICONE_DEFAUT)).setAttribute('aria-hidden', 'true');
-            var texte = creer('span');
-            texte.appendChild(creer('span', 'detail', 'Reprendre où tu t\'es arrêtée'));
-            texte.appendChild(creer('strong', 'titre-carte', lecon.titre));
-            if (lecon.sousTitre) { texte.appendChild(creer('span', 'sous-carte', lecon.sousTitre)); }
-            reprendre.appendChild(texte);
-            reprendre.appendChild(creer('span', 'fleche', 'Continuer →')).setAttribute('aria-hidden', 'true');
-            grille.appendChild(reprendre);
+        if (window.KarniellaJeu) {
+            var aya = window.KarniellaJeu.guide({ pose: pose, taille: 96, titre: titre, texte: texte });
+            aya.el.classList.add('mission-aya');
+            gauche.appendChild(aya.el);
         } else {
-            grille.classList.add('sans-reprendre');
+            gauche.appendChild(creer('p', 'mission-titre', titre));
         }
-
-        zone.appendChild(grille);
+        // Le titre d'Aya dit déjà l'étape : le bouton dit seulement « vas-y ».
+        var go = creer('a', 'mission-bouton');
+        go.href = cible;
+        go.appendChild(creer('span', '', bouton));
+        var duree = creer('span', 'mission-duree');
+        if (prochaine) { duree.appendChild(creer('span', '', prochaine.minutes + ' min')); }
+        duree.appendChild(creer('span', 'fleche', '→')).setAttribute('aria-hidden', 'true');
+        go.appendChild(duree);
+        if (prochaine) { go.setAttribute('aria-label', 'C\'est parti : ' + prochaine.titre + ', ' + prochaine.minutes + ' minutes'); }
+        gauche.appendChild(go);
+        mission.appendChild(gauche);
+        mission.appendChild(listeProgramme(etapes, prochaine));
+        zone.appendChild(mission);
+        zone.appendChild(ligneProgres(serie, jour.lecons + jour.quiz > 0, bilan));
         zone.hidden = false;
     }
 
@@ -730,7 +756,51 @@
 
     function rendreSuivi() {
         rendreGalop();
+        rendreTuiles();
         rendreBadges();
+    }
+
+    /* ============================================================
+       Les tuiles des matières et les trois vues de l'accueil
+       ============================================================
+       Aujourd'hui (sans ancre) : la mission, demain, les matières en tuiles.
+       #sommaire : toutes les leçons, avec la recherche (onglet « Leçons »).
+       #mes-badges : les récompenses (onglet « Badges »). */
+
+    function rendreTuiles() {
+        var liste = $('tuiles-matieres');
+        var programme = window.KarniellaProgramme;
+        if (!liste || !programme) { return; }
+        liste.textContent = '';
+        programme.matieres.forEach(function (m) {
+            var pretes = (m.lecons || []).filter(function (l) { return l.statut === 'prete'; });
+            if (!pretes.length) { return; }
+            var li = creer('li');
+            var a = creer('a', 'tuile');
+            a.href = '5e/' + m.id + '.html';
+            a.dataset.matiere = m.id;   // ses couleurs, css/matieres.css
+            a.appendChild(creer('span', 'tuile-icone', m.icone)).setAttribute('aria-hidden', 'true');
+            a.appendChild(creer('strong', 'tuile-nom', m.nom));
+            var av = avancementMatiere(m);
+            a.appendChild(creer('span', 'tuile-detail', av
+                ? av.vues + '/' + av.total + ' vues' + (av.score !== null ? ' · 🎯 ' + av.score + ' %' : '')
+                : pretes.length + (pretes.length > 1 ? ' leçons' : ' leçon')));
+            var barre = creer('span', 'tuile-barre');
+            barre.setAttribute('aria-hidden', 'true');
+            barre.appendChild(creer('i')).style.width = (av ? Math.round(100 * av.vues / av.total) : 0) + '%';
+            a.appendChild(barre);
+            li.appendChild(a);
+            liste.appendChild(li);
+        });
+    }
+
+    function vue() {
+        var main = document.querySelector('main.enveloppe');
+        if (!main) { return; }
+        var ancre = window.location.hash;
+        var avant = main.dataset.vue;
+        main.dataset.vue = ancre === '#mes-badges' ? 'badges' : ancre === '#sommaire' ? 'lecons' : 'jour';
+        if (avant && avant !== main.dataset.vue) { window.scrollTo(0, 0); }
     }
 
     /* ============================================================
@@ -738,7 +808,10 @@
        ============================================================ */
 
     function initialiser() {
+        vue();
+        window.addEventListener('hashchange', vue);
         rendre();
+        rendreTuiles();
         brancherRecherche();
 
         // js/progression.js et l'index du chat sont chargés par le chat, donc
