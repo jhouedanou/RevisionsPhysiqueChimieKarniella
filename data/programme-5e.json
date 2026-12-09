@@ -465,7 +465,7 @@
           "titre": "Traitement d'un document de texte",
           "sousTitre": "Thème 2 : Bureautique — Leçon 1",
           "icone": "📝",
-          "description": "Le logiciel de traitement de texte (saisir, mettre en forme, enregistrer, imprimer), le fichier et le dossier.",
+          "description": "Ton cahier : le logiciel de traitement de texte, le fichier et son extension, le dossier, et la fenêtre de Word (onglets, barres, barre d'état).",
           "statut": "prete",
           "mission": true
         }

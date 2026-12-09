@@ -8055,7 +8055,7 @@
           "Un écran"
         ],
         "correctAnswer": 2,
-        "explanation": "Un fichier est un ensemble d'informations enregistrées sous un nom.",
+        "explanation": "Un fichier est un ensemble d'informations enregistrées sous un nom. Il est stocké sur un support de stockage.",
         "notion": "2. Le fichier et le dossier"
       },
       {
@@ -8091,7 +8091,7 @@
           "Le nom de l'élève"
         ],
         "correctAnswer": 1,
-        "explanation": "La fin du nom, après le point, dit le type du fichier. « .docx » : un texte de Word.",
+        "explanation": "La fin du nom, après le point, est l'extension. « .docx » dit le type du fichier : un texte de Word.",
         "notion": "2. Le fichier et le dossier"
       },
       {
@@ -8117,6 +8117,90 @@
         ],
         "correctAnswer": 3,
         "explanation": "Pour ranger plusieurs fichiers ensemble, on crée un dossier.",
+        "notion": "2. Le fichier et le dossier"
+      },
+      {
+        "question": "Où se trouve la barre de titre dans la fenêtre de Word ?",
+        "options": [
+          "Tout en bas",
+          "Tout en haut",
+          "À droite",
+          "Au milieu de la feuille"
+        ],
+        "correctAnswer": 1,
+        "explanation": "La barre de titre est tout en haut. Elle affiche le nom du fichier.",
+        "notion": "II. La fenêtre de Word"
+      },
+      {
+        "question": "La barre d'état permet d'obtenir…",
+        "options": [
+          "la couleur du texte",
+          "le nom de l'ordinateur",
+          "le nombre de mots saisis",
+          "la liste des dossiers"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Tout en bas, la barre d'état donne le nombre de mots saisis et le nombre de pages.",
+        "notion": "II. La fenêtre de Word"
+      },
+      {
+        "question": "À quoi servent les barres de défilement ?",
+        "options": [
+          "À mettre le texte en gras",
+          "À déplacer le document dans différents sens",
+          "À fermer Word",
+          "À imprimer le texte"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les barres de défilement horizontale et verticale déplacent le document : vers le haut, le bas, la gauche ou la droite.",
+        "notion": "II. La fenêtre de Word"
+      },
+      {
+        "question": "Dans Word, où tapes-tu ton texte ?",
+        "options": [
+          "Dans la zone de saisie",
+          "Dans la barre de titre",
+          "Dans la barre d'état",
+          "Dans la barre de défilement"
+        ],
+        "correctAnswer": 0,
+        "explanation": "La zone de saisie est la grande partie blanche, comme une feuille. Le curseur montre où la lettre va s'écrire.",
+        "notion": "II. La fenêtre de Word"
+      },
+      {
+        "question": "Lequel est un onglet de Word ?",
+        "options": [
+          "Le clavier",
+          "La souris",
+          "Mise en page",
+          "La clé USB"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Accueil, Insertion, Mise en page, Révision sont des onglets. Ils proposent l'ensemble des options de travail.",
+        "notion": "II. La fenêtre de Word"
+      },
+      {
+        "question": "Dans « Travaux de maths.docx », comment s'appelle « .docx » ?",
+        "options": [
+          "Le dossier",
+          "L'extension",
+          "Le logiciel",
+          "La barre d'état"
+        ],
+        "correctAnswer": 1,
+        "explanation": "« .docx » est l'extension. Elle dit le type du fichier : un texte de Word.",
+        "notion": "2. Le fichier et le dossier"
+      },
+      {
+        "question": "Un fichier est stocké…",
+        "options": [
+          "sur un support de stockage",
+          "dans la barre de titre",
+          "dans le clavier",
+          "dans les onglets"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Un fichier est stocké sur un support de stockage : le disque dur, une clé USB.",
         "notion": "2. Le fichier et le dossier"
       },
       {
@@ -9262,7 +9346,7 @@
         ],
         "correctAnswer": 0,
         "explanation": "Le mycélium apparaît, puis des champignons.",
-        "notion": "1. Partie souterraine"
+        "notion": "2. Partie aérienne"
       },
       {
         "question": "Dans la première expérience, que contient le bac B ?",
@@ -9346,7 +9430,7 @@
         ],
         "correctAnswer": 1,
         "explanation": "Les bourgeons grossissent et deviennent de nouveaux champignons à chapeau.",
-        "notion": "2. Partie aérienne"
+        "notion": "Retiens l'essentiel"
       },
       {
         "question": "Un champignon à chapeau se reproduit-il avec des graines ?",
@@ -9382,7 +9466,7 @@
         ],
         "correctAnswer": 1,
         "explanation": "On suppose qu'il se reproduit par la partie souterraine. On suppose aussi qu'il se reproduit par la partie aérienne.",
-        "notion": "Mon cahier"
+        "notion": "Retiens l'essentiel"
       },
       {
         "question": "Dans ton cahier, quelle étape vient juste après l'analyse ?",
@@ -9470,7 +9554,7 @@
         ],
         "correctAnswer": 0,
         "explanation": "Le portrait moral se découvre par l'action : ce que fait le personnage montre qui il est.",
-        "notion": "1. Simple ou complexe ?"
+        "notion": "3. Organiser le portrait"
       },
       {
         "question": "« Ses yeux brillent comme des étoiles. » Quelle figure de style ?",
