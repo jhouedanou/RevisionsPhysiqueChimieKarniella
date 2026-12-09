@@ -1,0 +1,150 @@
+/* Le cahier à feuilleter (js/cahier.js), demandé le 09/12 :
+   une page à la fois sur téléphone, le cahier ouvert sur tablette. */
+
+.cahier { margin: 6px 0 24px; }
+
+/* Les onglets, comme les intercalaires d'un classeur. */
+.cahier-onglets {
+    display: flex;
+    gap: 4px;
+    padding: 0 10px;
+}
+.cahier-onglet {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px 10px;
+    border: 2px solid var(--bord);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--matiere-pale, var(--surface-douce, var(--surface)));
+    color: var(--matiere-texte, var(--encre));
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transform: translateY(8px);
+    transition: transform 0.15s ease;
+}
+.cahier-onglet[aria-current="page"] {
+    transform: none;
+    border-color: var(--matiere, var(--rose));
+    background: var(--surface);
+}
+.cahier-onglet:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cahier-onglet-icone { font-size: 20px; line-height: 1; }
+.cahier-onglet-nom { display: none; max-width: 100%; white-space: nowrap; overflow: hidden; }
+@media (min-width: 700px) {
+    .cahier-onglet-nom { display: block; }
+}
+
+/* Les pages. Les deux pages du cahier ouvert sont dans la même rangée. */
+.cahier-feuilles {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    perspective: 2200px;
+    touch-action: pan-y;
+}
+.cahier-double .cahier-feuilles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.cahier-page {
+    grid-row: 1;
+    grid-column: 1;
+    position: relative;
+    margin: 0 !important;
+    padding-bottom: 40px !important;
+    border-left: 4px solid var(--matiere, var(--rose));
+    border-radius: 6px 18px 18px 6px;
+    background: var(--surface);
+    box-shadow: var(--ombre-forte);
+}
+.cahier-double .cahier-page.cahier-gauche { grid-column: 1; border-radius: 18px 4px 4px 18px; }
+.cahier-double .cahier-page.cahier-droite { grid-column: 2; border-radius: 4px 18px 18px 4px; border-left-width: 1px; }
+/* Le pli du milieu : une ombre douce de chaque côté. */
+.cahier-double .cahier-gauche { box-shadow: var(--ombre-forte), inset -16px 0 18px -16px rgba(31, 40, 50, 0.28); }
+.cahier-double .cahier-droite { box-shadow: var(--ombre-forte), inset 16px 0 18px -16px rgba(31, 40, 50, 0.28); }
+
+.cahier-cache { display: none !important; }
+
+.cahier-numero {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ac-doux, var(--doux, currentColor));
+}
+
+/* La feuille qui tourne : une copie de la page, recto et verso. */
+.cahier-feuille {
+    position: absolute;
+    z-index: 5;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+.cahier-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 6px 18px 18px 6px;
+    background: var(--surface);
+    box-shadow: var(--ombre-forte);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+/* Le recto a besoin d'un transform pour cacher son dos (Chromium, Safari). */
+.cahier-recto { transform: rotateY(0deg); }
+.cahier-verso { transform: rotateY(180deg); }
+.cahier-face > .cahier-page { height: 100%; box-shadow: none; }
+
+/* Tourner la page : deux grosses flèches, et où on en est. */
+.cahier-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+.cahier-tourne {
+    min-width: 72px;
+    min-height: 52px;
+    border: 2px solid var(--bord);
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--encre);
+    font: inherit;
+    font-size: 24px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.cahier-tourne:not(:disabled):hover { border-color: var(--rose); }
+.cahier-tourne:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cahier-tourne:disabled { opacity: 0.35; cursor: default; }
+.cahier-etat { margin: 0; font-weight: 800; text-align: center; }
+
+/* Pendant une recherche : toutes les pages l'une sous l'autre. */
+.cahier-a-plat .cahier-onglets,
+.cahier-a-plat .cahier-nav,
+.cahier-a-plat .cahier-numero { display: none; }
+.cahier-a-plat .cahier-feuilles { display: block; }
+.cahier-a-plat .cahier-page { margin: 0 0 14px !important; padding-bottom: 18px !important; }
+.cahier-a-plat .cahier-page[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cahier-onglet { transition: none; }
+}
+
+@media print {
+    .cahier-onglets, .cahier-nav, .cahier-numero { display: none; }
+    .cahier-feuilles { display: block; }
+    .cahier-cache { display: block !important; }
+    .cahier-page { box-shadow: none; margin-bottom: 14px !important; }
+}

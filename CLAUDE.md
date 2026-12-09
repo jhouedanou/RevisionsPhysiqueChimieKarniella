@@ -34,8 +34,9 @@ est dans la section « Écrire simple » ci-dessous.
 - Fidèle au cahier ou au manuel envoyé (photo, PDF, vocal). Ce qui est
   complété ou deviné va dans un encadré `important-box data-hors-chat`
   « ✏️ À vérifier dans ton cahier ».
-- Entrée dans `data/programme-5e.json` (`statut: "prete"`, `mission: true`),
-  questions dans `data/section-questions.json`, mission de 3 minutes dans
+- Entrée dans `data/programme-5e.json` (`statut: "prete"`, `mission: true`,
+  et `resume` : une phrase simple de 8 mots au plus, qui dit de quoi parle la
+  leçon, comme « Comment naissent les champignons. »), questions dans `data/section-questions.json`, mission de 3 minutes dans
   `data/missions/<slug>.json` (format de `docs/prompt-missions.md`).
 - Interro surprise dans `data/interros/<slug>.json` : questions de cours et
   vrai ou faux (format de `docs/prompt-interros.md`), `date` = jour de
@@ -188,6 +189,20 @@ dans la vue `#sommaire` (onglet « Leçons »), les badges dans `#mes-badges`. L
 du programme. Un nouveau bloc sur l'accueil devient une étape du programme ou
 va dans une de ces vues : jamais un bloc de plus en haut.
 
+## Les listes se feuillettent comme un cahier
+
+Demandé le 09/12 (« la liste des leçons est trop longue… flip book ») :
+`js/cahier.js` (avec `css/cahier.css`) range une longue liste en pages. Sur
+téléphone, une page à la fois ; sur tablette, le cahier ouvert (2 pages).
+Karniella tourne la page du doigt, avec les flèches ou avec les onglets.
+- La liste des leçons (`#sommaire`, `js/accueil.js`) : une matière par page,
+  6 leçons au plus (au-delà, la matière prend deux pages). Pendant une
+  recherche, les pages s'affichent l'une sous l'autre.
+- Les pages des matières (`5e/<matiere>.html`, `js/chemin.js`) : 4 leçons par
+  page ; le cahier s'ouvre sur la prochaine leçon à faire.
+- Une nouvelle liste longue devient un cahier (`KarniellaCahier.monter`),
+  jamais une page de plus de 2 écrans sur téléphone.
+
 ## Clair, plein écran, app installée
 
 Demandé le 29/11.
@@ -230,6 +245,8 @@ Demandé le 14/10 : des leçons courtes, que Karniella comprend du premier coup.
   « rédigé d'après le programme », « aide en plus », « j'entends »…). La
   provenance va dans `docs/sources/` et dans le message de commit.
 - Phrases d'environ 15 mots, une idée par phrase, tutoiement, mots simples.
+  Les phrases de l'interface (Aya, boutons, sous les titres) : 10 mots au
+  plus (demandé le 09/12 : « il faut des phrases simples »).
 - Au plus un encadré 🐴 par partie (1 à 3 phrases) ; ⚠️ seulement pour un vrai
   piège ou un danger ; pas d'idée dite deux fois.
 - « ✏️ À vérifier dans ton cahier » : un seul par onglet au plus, à la fin,

@@ -97,10 +97,59 @@
         return true;
     }
 
+    /* ------------------------------------------------------------
+       Le cahier à feuilleter (js/cahier.js, demandé le 09/12) : au lieu
+       d'une longue liste, 4 leçons par page (une seule page s'il y en a 4
+       ou moins). Le cahier s'ouvre sur la page de la prochaine leçon à faire.
+       ------------------------------------------------------------ */
+    var PAR_PAGE = 4;
+    var cahier = null;
+    var ouvert = false;
+
+    function nomPage(premier, dernier) {
+        if (premier === dernier) { return 'Leçon ' + premier; }
+        return 'Leçons ' + premier + (dernier === premier + 1 ? ' et ' : ' à ') + dernier;
+    }
+
+    function enCahier() {
+        var liste = document.querySelector('ol.chemin');
+        if (!liste || !window.KarniellaCahier) { return; }
+        var etapes = Array.prototype.slice.call(liste.children);
+        if (!etapes.length) { return; }
+        var parties = Math.ceil(etapes.length / PAR_PAGE);
+        var taille = Math.ceil(etapes.length / parties);
+        var hote = creer('div', 'chemin-cahier');
+        liste.parentNode.insertBefore(hote, liste);
+        var pages = [];
+        for (var k = 0; k * taille < etapes.length; k++) {
+            var morceau = etapes.slice(k * taille, (k + 1) * taille);
+            var premier = k * taille + 1;
+            var nom = nomPage(premier, premier + morceau.length - 1);
+            var page = creer('section', 'chemin-page');
+            page.appendChild(creer('p', 'chemin-page-titre', nom));
+            var ol = creer('ol', 'chemin');
+            ol.start = premier;
+            morceau.forEach(function (li) { ol.appendChild(li); });
+            page.appendChild(ol);
+            pages.push({ el: page, nom: nom });
+        }
+        liste.parentNode.removeChild(liste);
+        cahier = window.KarniellaCahier.monter(hote, pages, { onglets: false, titre: 'Mes leçons' });
+    }
+
+    function ouvrirSurSuivante() {
+        if (!cahier || ouvert) { return; }
+        ouvert = true;
+        var suivante = document.querySelector('.chemin-etape.suivante');
+        var i = suivante ? cahier.indexDe(suivante) : -1;
+        if (i > 0) { cahier.aller(i, false); }
+    }
+
     function demarrer() {
+        enCahier();
         var essais = 25;
         (function attendre() {
-            if (rendre()) { return; }
+            if (rendre()) { ouvrirSurSuivante(); return; }
             if (essais-- > 0) { window.setTimeout(attendre, 300); }
         })();
         window.addEventListener('karniella:progression', function () { window.setTimeout(rendre, 0); });

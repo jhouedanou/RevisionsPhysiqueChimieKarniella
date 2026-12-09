@@ -470,6 +470,12 @@ récompenses et les cours de demain. La page est
 passée d'environ 12 écrans de haut à 2,5 sur téléphone, et tient presque dans
 un écran de tablette en paysage.
 
+**Les listes se feuillettent comme un cahier** (09/12, `js/cahier.js`) : la
+liste des leçons montre une matière par page, les pages des matières 4 leçons
+par page. On tourne la page du doigt, avec les flèches ou les onglets ; sur
+tablette, le cahier est ouvert sur deux pages. Sous chaque titre de leçon, une
+phrase courte (`resume` dans `data/programme-5e.json`).
+
 Trois vues sur la même page (`js/accueil.js`, selon l'ancre) :
 - sans ancre : « Aujourd'hui » ;
 - `#sommaire` : toutes les leçons et la recherche (onglet « Leçons ») ;

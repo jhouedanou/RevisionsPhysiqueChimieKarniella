@@ -337,6 +337,27 @@ html[data-theme="dark"] .mission-lecon { color: #1B1418; }
 /* La carte se soulève au survol : la mission suit. */
 .liste-lecons > li:hover > .mission-lecon { transform: translateY(-3px); }
 
+/* Dans le cahier à feuilleter (js/cahier.js) : une leçon par ligne, l'icône
+   à gauche, le titre et une phrase courte. Une page tient dans l'écran. */
+.cahier .liste-lecons { display: grid; gap: 8px; }
+.cahier .liste-lecons > li { max-width: none; }
+.cahier .carte {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icone titre" "icone sous" "icone score";
+    align-items: center;
+    gap: 2px 12px;
+    padding: 10px 12px;
+}
+.cahier .carte .icone { grid-area: icone; font-size: 24px; }
+.cahier .carte .titre { grid-area: titre; font-size: 16px; line-height: 1.25; }
+.cahier .carte .sous { grid-area: sous; font-size: 13.5px; line-height: 1.35; }
+.cahier .score-lecon { grid-area: score; margin-top: 4px; }
+.cahier .carte.avec-mission { padding-bottom: 62px; }
+.cahier .mission-lecon { left: 48px; bottom: 10px; }
+.cahier .titre-matiere { margin-bottom: 10px; }
+.partie-matiere { font-size: 14px; font-weight: 800; color: var(--ac-doux); }
+
 /* Leçon annoncée au programme mais pas encore écrite. */
 .carte.a-venir {
     background: var(--surface-voilee);

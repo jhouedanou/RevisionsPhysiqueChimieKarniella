@@ -76,6 +76,13 @@
        ============================================================ */
 
     /** Une carte de leçon. Un <a> quand la page existe, un <div> sinon. */
+    // Le cahier des leçons : 6 leçons au plus par page, et un nom court par onglet.
+    var LECONS_PAR_PAGE = 6;
+    var NOM_COURT = {
+        'physique-chimie': 'Physique', 'mathematiques': 'Maths', 'histoire-geo': 'Histoire-Géo'
+    };
+    var cahierSommaire = null;
+
     function carteLecon(lecon) {
         var li = document.createElement('li');
         var prete = lecon.statut === 'prete';
@@ -97,7 +104,7 @@
 
         var sous = document.createElement('span');
         sous.className = 'sous';
-        sous.textContent = prete ? (lecon.sousTitre || '') : 'à venir';
+        sous.textContent = prete ? (lecon.resume || lecon.sousTitre || '') : 'à venir';
         if (sous.textContent) { carte.appendChild(sous); }
 
         var score = prete ? scoreLecon(lecon.id) : null;
@@ -147,7 +154,10 @@
         return page.notions.map(function (n) { return n.titre; }).join(' ');
     }
 
-    function blocMatiere(matiere) {
+    function blocMatiere(matiere, lecons, partie, parties) {
+        lecons = lecons || matiere.lecons || [];
+        partie = partie || 1;
+        parties = parties || 1;
         var section = document.createElement('section');
         section.className = 'bloc-matiere';
         section.dataset.matiere = matiere.id;   // ses couleurs, css/matieres.css
@@ -172,8 +182,9 @@
 
         titre.appendChild(icone);
         titre.appendChild(lien);
+        if (parties > 1) { titre.appendChild(creer('span', 'partie-matiere', partie + '/' + parties)); }
 
-        var avancement = avancementMatiere(matiere);
+        var avancement = partie === 1 ? avancementMatiere(matiere) : null;
         if (avancement) {
             var badge = document.createElement('span');
             badge.className = 'avancement';
@@ -193,7 +204,7 @@
         }
 
         // Tous les quiz de la matière sur une feuille (5e/imprimer-quiz.html).
-        if ((matiere.lecons || []).some(function (l) { return l.statut === 'prete'; })) {
+        if (partie === parties && (matiere.lecons || []).some(function (l) { return l.statut === 'prete'; })) {
             var imprimer = document.createElement('a');
             imprimer.className = 'imprimer-quiz-lien';
             imprimer.href = '5e/imprimer-quiz.html?matiere=' + encodeURIComponent(matiere.id);
@@ -203,7 +214,7 @@
         }
 
         // Les compositions blanches (5e/composition.html), pour les matières qui en ont.
-        if (matiere.composition) {
+        if (partie === parties && matiere.composition) {
             var compo = document.createElement('a');
             compo.className = 'imprimer-quiz-lien';
             compo.href = '5e/composition.html?matiere=' + encodeURIComponent(matiere.id);
@@ -216,7 +227,7 @@
 
         var liste = document.createElement('ul');
         liste.className = 'liste-lecons';
-        (matiere.lecons || []).forEach(function (lecon) {
+        lecons.forEach(function (lecon) {
             liste.appendChild(carteLecon(lecon));
         });
         section.appendChild(liste);
@@ -263,7 +274,29 @@
             ((m.lecons && m.lecons.length) ? pourvues : vides).push(m);
         });
 
-        pourvues.forEach(function (m) { conteneur.appendChild(blocMatiere(m)); });
+        // Le cahier à feuilleter (js/cahier.js) : une matière par page. Une
+        // matière de plus de 6 leçons prend deux pages, pour tenir dans l'écran.
+        var pages = [];
+        pourvues.forEach(function (m) {
+            var lecons = m.lecons || [];
+            var parties = Math.ceil(lecons.length / LECONS_PAR_PAGE);
+            var taille = Math.ceil(lecons.length / parties);
+            for (var k = 0; k < parties; k++) {
+                pages.push({
+                    el: blocMatiere(m, lecons.slice(k * taille, (k + 1) * taille), k + 1, parties),
+                    nom: m.nom + (parties > 1 ? ' (' + (k + 1) + '/' + parties + ')' : ''),
+                    onglet: m.icone,
+                    court: NOM_COURT[m.id] || m.nom,
+                    matiere: m.id,
+                    groupe: m.id
+                });
+            }
+        });
+        if (window.KarniellaCahier && pages.length > 1) {
+            cahierSommaire = window.KarniellaCahier.monter(conteneur, pages, { cle: 'sommaire', titre: 'Mes leçons' });
+        } else {
+            pages.forEach(function (p) { conteneur.appendChild(p.el); });
+        }
         if (vides.length) { conteneur.appendChild(blocAVenir(vides)); }
     }
 
@@ -291,6 +324,8 @@
         var terme = normaliser(champ.value);
         var motsCherches = terme ? terme.split(/\s+/) : [];
         var lecons = 0;
+        // Pendant une recherche, toutes les pages du cahier l'une sous l'autre.
+        if (cahierSommaire) { cahierSommaire.aPlat(Boolean(terme)); }
 
         var blocs = document.querySelectorAll('.bloc-matiere');
         for (var i = 0; i < blocs.length; i++) {
@@ -515,14 +550,14 @@
         etapes.push({
             fait: nbErreurs === 0, lien: '5e/erreurs.html', titre: 'Mes erreurs du jour', minutes: 10,
             detail: nbErreurs ? (nbErreurs > 1 ? nbErreurs + ' questions reviennent' : '1 question revient') : 'Rien à revoir aujourd\'hui',
-            aya: 'Les questions ratées reviennent aujourd\'hui. Les retrouver, c\'est comme ça qu\'on retient.'
+            aya: 'Refais les questions ratées. C\'est comme ça qu\'on retient.'
         });
         var interro = interroDuJour();
         if (interro) {
             etapes.push({
                 fait: false, lien: '5e/interro.html?matiere=' + encodeURIComponent(interro.id), titre: 'Interro surprise', minutes: 5,
-                detail: interro.icone + ' ' + interro.nom + ' · vrai ou faux, questions de cours',
-                aya: 'Sans regarder tes leçons ! Chercher dans ta tête, c\'est ce qui fait retenir.'
+                detail: interro.icone + ' ' + interro.nom + ' · vrai ou faux',
+                aya: 'Réponds sans regarder ta leçon. Ça aide à retenir.'
             });
         }
         if (weekend) {
@@ -530,8 +565,8 @@
             if (mc) {
                 etapes.push({
                     fait: faitAujourdhui('complete'), lien: lien(mc), titre: 'Composition blanche complète', minutes: mc.composition.duree,
-                    detail: mc.icone + ' ' + mc.nom + ' · sans aide, comme en classe',
-                    aya: 'Comme le jour de la composition : sans aide, puis tu regardes le corrigé.'
+                    detail: mc.icone + ' ' + mc.nom + ' · comme en classe',
+                    aya: 'Fais-la sans aide. Puis lis le corrigé.'
                 });
             }
         } else {
@@ -539,8 +574,8 @@
             if (mr) {
                 etapes.push({
                     fait: faitAujourdhui('restitution'), lien: lien(mr, '&genre=restitution'), titre: 'Réciter le cours', minutes: 15,
-                    detail: mr.icone + ' ' + mr.nom + ' · de mémoire, comme en composition',
-                    aya: 'Écris le cours de mémoire, puis compare. Ce qui manque, tu le retiens mieux après.'
+                    detail: mr.icone + ' ' + mr.nom + ' · de mémoire',
+                    aya: 'Écris le cours de mémoire. Puis compare avec ta leçon.'
                 });
             }
             var ma = matiereDuJour('autre', resultats, debutJour, numeroJour, mr && mr.id);
@@ -550,14 +585,14 @@
                 etapes.push({
                     fait: faitAujourdhui('autre'), lien: lien(ma, '&genre=autre'), titre: 'Un exercice de composition', minutes: 20,
                     detail: ma.icone + ' ' + ma.nom + ' · ' + genres.join(', '),
-                    aya: 'Un vrai exercice de composition, pour t\'entraîner comme en classe.'
+                    aya: 'Un exercice comme en classe, pour t\'entraîner.'
                 });
             }
         }
         etapes.push({
             fait: jour.lecons > 0 && jour.quiz > 0, lien: lecon ? '5e/' + lecon.id + '.html' : '#sommaire', titre: 'La leçon du jour', minutes: 20,
             detail: lecon ? '« ' + lecon.titre + ' », puis son quiz' : 'Une leçon, puis son quiz',
-            aya: lecon ? 'Lis « ' + lecon.titre + ' » carte par carte, puis fais son quiz.' : 'Choisis une leçon, lis-la carte par carte, puis fais son quiz.'
+            aya: lecon ? 'Lis « ' + lecon.titre + ' ». Puis fais son quiz.' : 'Choisis une leçon. Lis-la, puis fais son quiz.'
         });
         return etapes;
     }
@@ -817,6 +852,13 @@
     function initialiser() {
         vue();
         window.addEventListener('hashchange', vue);
+        // Arrivée sur #sommaire ou #mes-badges : le navigateur descend jusqu'à
+        // l'ancre et cache le titre, la recherche et les onglets du cahier.
+        if (document.querySelector('main.enveloppe[data-vue="lecons"], main.enveloppe[data-vue="badges"]')) {
+            var enHaut = function () { if (window.scrollY > 0 && window.scrollY < 1500) { window.scrollTo(0, 0); } };
+            window.setTimeout(enHaut, 0);
+            window.addEventListener('load', function () { window.setTimeout(enHaut, 0); });
+        }
         rendre();
         rendreTuiles();
         brancherRecherche();

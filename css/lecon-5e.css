@@ -902,12 +902,38 @@ a.carte-lecon:focus-visible { outline: 3px solid var(--focus); outline-offset: 3
 .chemin-infos .chip { min-height: 32px; padding: 2px 11px; font-size: .92rem; }
 .chemin-jauge { margin: 4px 0 18px; padding: 16px 18px; border: 2px solid var(--bord); border-radius: 20px; background: var(--surface); }
 .chemin-jauge[hidden] { display: none; }
+/* Le chemin en cahier à feuilleter (js/chemin.js, js/cahier.js) : 4 leçons par page. */
+.chemin-page { padding: 16px 16px 40px; }
+.chemin-page .chemin { margin: 0; }
+.chemin-page-titre { margin: 0 0 12px; font-weight: 800; color: var(--matiere-texte, var(--encre)); }
+.chemin-page .chemin { gap: 12px; }
+.chemin .carte-lecon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icone titre" "icone phrase" "infos infos";
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 0;   /* pas la hauteur des cartes d'une leçon (js/cartes-lecon.js) */
+    margin: 0;
+    padding: 12px 14px;
+}
+.chemin .carte-lecon .icone { grid-area: icone; font-size: 26px; }
+.chemin .carte-lecon h3 { grid-area: titre; font-size: 16px; line-height: 1.25; }
+.chemin .carte-lecon p { grid-area: phrase; font-size: 13.5px; line-height: 1.35; }
+.chemin .etiquette.prete { display: none; }
+.chemin .etiquette.attente { grid-column: 2; justify-self: start; }
+.chemin .chemin-infos { grid-area: infos; margin-top: 8px; }
+.chemin .chemin-numero { margin-top: 4px; }
 
 @media (max-width: 480px) {
     .chemin-etape { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
     .chemin-numero { width: 40px; height: 40px; font-size: 1.1rem; }
     .chemin-etape:not(:last-child)::before { left: 18px; top: 48px; }
     .chemin-action { margin-left: 0; }
+    /* Dans le cahier, sur téléphone : le numéro suffit, le titre garde la place. */
+    .chemin-page { padding: 12px 10px 40px; }
+    .chemin .carte-lecon { grid-template-columns: minmax(0, 1fr); grid-template-areas: "titre" "phrase" "infos"; }
+    .chemin .carte-lecon .icone { display: none; }
 }
 
 /* Leçon pas encore saisie : visible, mais clairement inerte. */
