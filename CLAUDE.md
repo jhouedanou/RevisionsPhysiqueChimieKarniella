@@ -207,6 +207,14 @@ Demandé le 14/10 : des leçons courtes, que Karniella comprend du premier coup.
 - On ne simplifie jamais le texte du cahier ni les textes d'étude (seule
   l'orthographe est corrigée), ni les définitions, les schémas, les exercices
   et leurs corrections.
+- **Les skills d'écriture et de design** (`.claude/skills/`, ajoutés le 09/12 :
+  anti-slop, humanizer, stop-slop, impeccable…) relisent seulement nos
+  phrases et l'interface. Ils ne touchent jamais au texte du cahier, aux
+  définitions, aux textes d'étude ni aux citations. CLAUDE.md passe avant
+  eux : on garde les « », les tirets de dialogue, les phrases en « parce
+  que » et les questions-réponses, utiles à une élève de 5e. Ne pas lancer
+  les scripts d'`impeccable` (ils téléchargent un programme), ni ses hooks,
+  ni `npx impeccable login`.
 
 ## Leçons d'anglais : bouton de traduction sur chaque phrase
 
