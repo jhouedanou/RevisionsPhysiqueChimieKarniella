@@ -7875,6 +7875,18 @@
         "notion": "I. Les causes"
       },
       {
+        "question": "Des querelles de succession dans un royaume sont une cause…",
+        "options": [
+          "politique",
+          "économique",
+          "religieuse",
+          "démographique"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Une querelle de succession : on se dispute pour savoir qui sera le nouveau roi. C'est une cause politique.",
+        "notion": "I. Les causes"
+      },
+      {
         "question": "Le mot « démographique » parle…",
         "options": [
           "de la religion",
@@ -7897,6 +7909,90 @@
         "correctAnswer": 0,
         "explanation": "La cause dit pourquoi : c'est la raison du départ.",
         "notion": "I. Les causes"
+      },
+      {
+        "question": "Combien de grands groupes de peuples y a-t-il en Côte d'Ivoire ?",
+        "options": [
+          "Deux",
+          "Trois",
+          "Quatre",
+          "Cinq"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Quatre : les Mandé, les Voltaïques, les Krou et les Akan.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Où se sont installés les Mandé ?",
+        "options": [
+          "Au sud-ouest",
+          "À l'ouest et au nord-ouest",
+          "Au centre et à l'est",
+          "Au sud-est"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les Mandé se sont installés à l'ouest et au nord-ouest.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Les Voltaïques se sont installés…",
+        "options": [
+          "au nord et au nord-est",
+          "au sud-ouest",
+          "au sud-est",
+          "à l'ouest"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Les Voltaïques, ou Gour, vivent au nord et au nord-est.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Les Krou se sont installés…",
+        "options": [
+          "au nord",
+          "au centre",
+          "au sud-ouest",
+          "à l'est"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Les Krou vivent au sud-ouest : les Bété, les Guéré, les Dida.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Les Akan se sont installés…",
+        "options": [
+          "au nord-ouest",
+          "au centre, à l'est et au sud-est",
+          "au sud-ouest",
+          "au nord"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les Akan vivent au centre, à l'est et au sud-est.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Les Bété, les Guéré et les Dida font partie des…",
+        "options": [
+          "Akan",
+          "Mandé",
+          "Voltaïques",
+          "Krou"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Les Bété, les Guéré et les Dida sont des Krou, au sud-ouest.",
+        "notion": "II. Les grands groupes"
+      },
+      {
+        "question": "Les Gouro et les Gagou sont des…",
+        "options": [
+          "Mandé du Nord",
+          "Mandé du Sud",
+          "Akan",
+          "Krou"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les Gouro, les Gagou et les Yacouba sont des Mandé du Sud.",
+        "notion": "II. Les grands groupes"
       }
     ]
   },
@@ -9145,43 +9241,55 @@
         "notion": "Retiens l'essentiel"
       },
       {
-        "question": "Dans la première expérience, que pose-t-on sur le fumier humide ?",
+        "question": "Dans la première expérience, que met-on dans le bac A, avec le fumier ?",
         "options": [
           "Une graine",
           "Un chapeau",
           "Une fleur",
-          "Un morceau de mycélium"
+          "Des fragments de mycélium"
         ],
         "correctAnswer": 3,
-        "explanation": "On pose un morceau de mycélium, pas une graine.",
+        "explanation": "Dans le bac A, on met du fumier et des fragments de mycélium.",
         "notion": "1. Partie souterraine"
       },
       {
-        "question": "Qu'obtient-on quelques semaines après, dans la première expérience ?",
+        "question": "Dans la première expérience, que voit-on dans le bac A, quelques semaines plus tard ?",
         "options": [
-          "De nouveaux champignons",
+          "Du mycélium, puis des champignons",
           "Des fleurs",
           "Des graines",
           "Rien du tout"
         ],
         "correctAnswer": 0,
-        "explanation": "Le mycélium envahit le fumier, puis il porte de nouveaux champignons.",
+        "explanation": "Le mycélium apparaît, puis des champignons.",
         "notion": "1. Partie souterraine"
       },
       {
-        "question": "Que voit-on sur le papier, 24 heures après avoir posé le chapeau ?",
+        "question": "Dans la première expérience, que contient le bac B ?",
         "options": [
-          "Des gouttes d'eau",
-          "Une fine poussière qui dessine les lamelles",
-          "Des graines",
-          "Un nouveau champignon"
+          "Du fumier et du mycélium",
+          "Du fumier seul",
+          "Un chapeau mûr",
+          "Des graines"
         ],
         "correctAnswer": 1,
-        "explanation": "Cette poussière est faite de spores : c'est la sporée.",
-        "notion": "Retiens l'essentiel"
+        "explanation": "Le bac B n'a que du fumier. Résultat : absence de champignons.",
+        "notion": "1. Partie souterraine"
       },
       {
-        "question": "Comment s'appellent les grains minuscules qui tombent des lamelles ?",
+        "question": "À quoi sert le bac B, sans mycélium ?",
+        "options": [
+          "À avoir plus de champignons",
+          "À garder le fumier sec",
+          "À le comparer au bac A : c'est le témoin",
+          "À semer des graines"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Le bac B est pareil au bac A, sans mycélium. On compare les deux : c'est le témoin.",
+        "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Comment s'appellent les éléments que le chapeau libère ?",
         "options": [
           "Les graines",
           "Les pollens",
@@ -9189,19 +9297,55 @@
           "Les œufs"
         ],
         "correctAnswer": 2,
-        "explanation": "Les spores tombent des lamelles et forment une poussière sur le papier.",
+        "explanation": "Le chapeau libère des éléments qu'on appelle les spores.",
         "notion": "2. Partie aérienne"
       },
       {
-        "question": "Que donne une spore qui germe sur un sol humide ?",
+        "question": "Où se trouvent les spores ?",
+        "options": [
+          "Dans le pied",
+          "Entre les lamelles du chapeau",
+          "Dans le mycélium",
+          "Dans le fumier"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les spores se trouvent entre les lamelles, sous le chapeau.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Que donne une spore qui germe dans un milieu favorable ?",
         "options": [
           "Une fleur",
-          "Un filament de mycélium",
+          "Un mycélium primaire",
           "Une graine",
           "Une feuille"
         ],
         "correctAnswer": 1,
-        "explanation": "La spore germe : elle donne un filament, qui devient un mycélium.",
+        "explanation": "La spore germe : elle donne un mycélium primaire.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Que forment deux mycéliums primaires voisins qui s'unissent ?",
+        "options": [
+          "Une spore",
+          "Un chapeau",
+          "Un mycélium secondaire",
+          "Une graine"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Deux mycéliums primaires s'unissent : ils forment un mycélium secondaire.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Que forme le mycélium secondaire ?",
+        "options": [
+          "Des graines",
+          "Des bourgeons, qui deviennent des champignons",
+          "Des fleurs",
+          "Des racines"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Les bourgeons grossissent et deviennent de nouveaux champignons à chapeau.",
         "notion": "2. Partie aérienne"
       },
       {
@@ -9229,6 +9373,18 @@
         "notion": "Retiens l'essentiel"
       },
       {
+        "question": "Quelles sont les deux hypothèses de ton cours ?",
+        "options": [
+          "Le champignon se reproduit par les graines, puis par les fleurs",
+          "Le champignon se reproduit par la partie souterraine, puis par la partie aérienne",
+          "Le champignon se reproduit par les racines, puis par les feuilles",
+          "Le champignon se reproduit par le fumier, puis par l'eau"
+        ],
+        "correctAnswer": 1,
+        "explanation": "On suppose qu'il se reproduit par la partie souterraine. On suppose aussi qu'il se reproduit par la partie aérienne.",
+        "notion": "Mon cahier"
+      },
+      {
         "question": "Dans ton cahier, quelle étape vient juste après l'analyse ?",
         "options": [
           "Les résultats",
@@ -9239,6 +9395,190 @@
         "correctAnswer": 2,
         "explanation": "L'ordre : expérience, résultats, analyse, interprétation, conclusion.",
         "notion": "1. Partie souterraine"
+      }
+    ]
+  },
+  "francais-portrait-complexe": {
+    "tab5": [
+      {
+        "question": "Le portrait complexe est un portrait dans lequel le personnage est…",
+        "options": [
+          "immobile, comme sur une photo",
+          "décrit en action",
+          "absent du texte",
+          "seulement nommé"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Dans un portrait complexe, le personnage est décrit en action : il bouge, il travaille, il parle.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "« Awa pile le foutou en chantant. » C'est un portrait…",
+        "options": [
+          "simple",
+          "complexe",
+          "de lieu",
+          "d'objet"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Awa pile et chante : elle est en action. C'est un portrait complexe.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "« Awa est petite et ronde. » C'est un portrait…",
+        "options": [
+          "complexe",
+          "simple",
+          "en action",
+          "de lieu"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Awa ne fait rien : on la décrit sans mouvement. C'est un portrait simple.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "Le portrait simple ressemble à une photo. Le portrait complexe ressemble à…",
+        "options": [
+          "un dessin",
+          "un film",
+          "une carte",
+          "une affiche"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Dans un film, les personnages bougent. Dans un portrait complexe aussi.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "« Il aide la vieille dame à porter son seau. » Quelle qualité montre cette action ?",
+        "options": [
+          "Paresseux",
+          "Serviable",
+          "Bavard",
+          "Timide"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Il rend service sans qu'on le lui demande : l'action montre qu'il est serviable.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "Dans un portrait complexe, comment montre-t-on le caractère du personnage ?",
+        "options": [
+          "Par ses actions",
+          "Par sa taille",
+          "Par la couleur de ses habits",
+          "On ne le montre pas"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le portrait moral se découvre par l'action : ce que fait le personnage montre qui il est.",
+        "notion": "1. Simple ou complexe ?"
+      },
+      {
+        "question": "« Ses yeux brillent comme des étoiles. » Quelle figure de style ?",
+        "options": [
+          "comparaison",
+          "métaphore",
+          "hyperbole",
+          "répétition"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le mot « comme » rapproche les yeux et les étoiles : c'est une comparaison.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "« Ses yeux sont deux étoiles. » Quelle figure de style ?",
+        "options": [
+          "comparaison",
+          "métaphore",
+          "hyperbole",
+          "question"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Il n'y a pas de « comme » : c'est une métaphore.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "« J'ai attendu cent ans devant la porte ! » Quelle figure de style ?",
+        "options": [
+          "comparaison",
+          "métaphore",
+          "hyperbole",
+          "négation"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Personne n'attend cent ans : on exagère. C'est une hyperbole.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "Dans « Il essuie ses mains », quel mot montre l'action ?",
+        "options": [
+          "Il",
+          "essuie",
+          "ses",
+          "mains"
+        ],
+        "correctAnswer": 1,
+        "explanation": "« Essuie » est un verbe d'action : on voit le personnage bouger.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "« Maladroit » et « paresseux » sont des mots…",
+        "options": [
+          "mélioratifs",
+          "dépréciatifs",
+          "d'action",
+          "de lieu"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Ils disent un avis négatif : ce sont des mots dépréciatifs. Les mots positifs sont mélioratifs.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "Quelles figures de style ton cahier cite-t-il pour le portrait complexe ?",
+        "options": [
+          "La comparaison, la métaphore, l'hyperbole",
+          "Le sujet, le verbe, le complément",
+          "Le nom, l'âge, la taille",
+          "L'imparfait, le présent, le futur"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Ton cahier cite trois figures de style : la comparaison, la métaphore et l'hyperbole.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "« Samedi dernier, au marché d'Adjamé, j'ai vu Tantie Adjoua. » Dans quelle partie du portrait est cette phrase ?",
+        "options": [
+          "introduction",
+          "développement",
+          "conclusion",
+          "titre"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Elle donne le lieu, le moment de la rencontre et le nom : c'est l'introduction.",
+        "notion": "3. Organiser le portrait"
+      },
+      {
+        "question": "Dans l'introduction d'un portrait complexe, que décrit-on ?",
+        "options": [
+          "Le lieu, la circonstance de la rencontre, le nom, l'âge et la taille",
+          "Seulement les sentiments",
+          "Seulement les vêtements",
+          "La fin de l'histoire"
+        ],
+        "correctAnswer": 0,
+        "explanation": "L'introduction présente le personnage et le décor de la rencontre.",
+        "notion": "3. Organiser le portrait"
+      },
+      {
+        "question": "Que met-on dans la conclusion du portrait ?",
+        "options": [
+          "Ses impressions ou ses sentiments",
+          "La taille du personnage",
+          "Le lieu de la rencontre",
+          "Les verbes d'action"
+        ],
+        "correctAnswer": 0,
+        "explanation": "On termine par ce qu'on ressent pour le personnage : admiration, joie, fierté.",
+        "notion": "3. Organiser le portrait"
       }
     ]
   }

@@ -306,6 +306,15 @@
           "mission": true
         },
         {
+          "id": "francais-portrait-complexe",
+          "titre": "Le portrait complexe",
+          "sousTitre": "Expression écrite · Décrire un personnage en action",
+          "icone": "🎬",
+          "description": "Ton cahier : le portrait en action, les outils de la langue, les figures de style, l'introduction et l'exemple du garage de l'oncle.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
           "id": "francais-groupe-nominal",
           "titre": "Le groupe nominal",
           "sousTitre": "Grammaire · Séances 1 à 5 : adjectif, relative, complément du nom, pluriel des noms",
