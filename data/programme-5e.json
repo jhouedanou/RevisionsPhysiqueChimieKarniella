@@ -264,7 +264,7 @@
           "titre": "La reproduction des champignons à chapeau",
           "sousTitre": "Par la partie souterraine et par la partie aérienne",
           "icone": "🍄",
-          "description": "Les deux parties du champignon, l'expérience du mycélium, l'expérience de la sporée, et les spores qui germent.",
+          "description": "Ton cahier : les deux hypothèses, l'expérience des bacs A et B, les spores entre les lamelles, et le mycélium primaire et secondaire.",
           "statut": "prete",
           "mission": true
         }
@@ -302,6 +302,15 @@
           "sousTitre": "Lecture · Leçon 1 : vocabulaire et grammaire du portrait",
           "icone": "🔍",
           "description": "Portrait physique et portrait moral, les qualités et les défauts, les adjectifs, les verbes d'état et le présent de description.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
+          "id": "francais-portrait-complexe",
+          "titre": "Le portrait complexe",
+          "sousTitre": "Expression écrite · Décrire un personnage en action",
+          "icone": "🎬",
+          "description": "Ton cahier : le portrait en action, les outils de la langue, les figures de style, l'introduction et l'exemple du garage de l'oncle.",
           "statut": "prete",
           "mission": true
         },
@@ -373,7 +382,7 @@
           "titre": "Les premiers mouvements migratoires en Côte d'Ivoire",
           "sousTitre": "Histoire — Thème 1 : Le peuplement de la Côte d'Ivoire, leçon 2",
           "icone": "🧭",
-          "description": "Ton cahier : la définition de la migration, les vagues migratoires, et les quatre sortes de causes des migrations.",
+          "description": "Ton cahier : la définition de la migration, les quatre sortes de causes, et les quatre grands groupes de peuples (Mandé, Voltaïques, Krou, Akan).",
           "statut": "prete",
           "mission": true
         },
@@ -456,7 +465,7 @@
           "titre": "Traitement d'un document de texte",
           "sousTitre": "Thème 2 : Bureautique — Leçon 1",
           "icone": "📝",
-          "description": "Le logiciel de traitement de texte (saisir, mettre en forme, enregistrer, imprimer), le fichier et le dossier.",
+          "description": "Ton cahier : le logiciel de traitement de texte, le fichier et son extension, le dossier, et la fenêtre de Word (onglets, barres, barre d'état).",
           "statut": "prete",
           "mission": true
         }

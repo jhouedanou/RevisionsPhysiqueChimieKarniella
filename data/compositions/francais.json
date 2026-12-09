@@ -112,6 +112,14 @@
               "lecon": "francais-portrait-simple"
             },
             {
+              "type": "vrai-faux",
+              "q": "« Chaque année, il refait seul le toit de sa case. » (§ 3) Cette action montre le caractère de grand-père Yao : il est courageux.",
+              "vrai": true,
+              "points": 0.5,
+              "corrige": "Vrai : le texte ne dit pas seulement qu'il est courageux, il le montre par une action. Comme dans un portrait complexe, l'action montre le caractère.",
+              "lecon": "francais-portrait-complexe"
+            },
+            {
               "type": "ordre",
               "q": "Awa prépare un exposé oral sur le thème « le respect des personnes âgées ». Remets les étapes de son travail dans l'ordre.",
               "elements": [
@@ -121,7 +129,7 @@
                 "Elle donne ses arguments et rappelle les points de vue opposés au sien.",
                 "Elle résume et redit son point de vue."
               ],
-              "points": 1.25,
+              "points": 0.75,
               "corrige": "Les étapes 1 et 2 forment la phase de préparation. Les étapes 3, 4 et 5 forment la phase de présentation : introduction, développement, conclusion.",
               "lecon": "francais-expose-oral"
             }
@@ -518,19 +526,19 @@
           "questions": [
             {
               "type": "production",
-              "q": "Fais le portrait simple d'une personne de ton quartier que tu admires (une vendeuse, un tailleur, une coiffeuse, un gardien…). Écris une introduction, le portrait physique, le portrait moral et une conclusion.",
+              "q": "Pendant les vacances, tu accompagnes une personne de ta famille à son travail (un garage, un marché, un atelier de couture, un champ…). Fais son portrait complexe : montre-la en action. Écris une introduction, le développement et une conclusion.",
               "mots": 100,
               "criteres": [
-                "Mon introduction dit qui est la personne : son nom, son âge, où je la vois.",
-                "Je décris d'abord le physique (la tête, le visage, les yeux, puis le reste), ensuite le moral.",
-                "Je montre au moins deux qualités par des exemples, avec des mots précis (pas « bien » ni « gentil »).",
-                "J'ai employé des expansions du nom : des adjectifs bien accordés, un complément du nom, une relative avec « qui ».",
+                "Mon introduction décrit le lieu et la circonstance de la rencontre, et donne le nom, l'âge et la taille de la personne.",
+                "Je montre la personne en action, avec au moins quatre verbes d'action.",
+                "Son caractère se voit dans une action (je ne dis pas seulement « elle est gentille »).",
+                "J'ai employé au moins une figure de style : une comparaison, une métaphore ou une hyperbole.",
                 "Ma conclusion donne mes sentiments ou mes impressions sur cette personne."
               ],
-              "exemple": "Dans mon quartier, à Yopougon, il y a une vendeuse que j'admire beaucoup. Elle s'appelle Tantie Fatou et elle a environ quarante ans. Chaque soir, elle vend du poisson braisé au coin de la rue.\n\nTantie Fatou a une tête ronde, toujours couverte d'un foulard rouge. Son visage large est éclairé par un sourire qui rassure tout le monde. Ses yeux vifs surveillent les braises. C'est une femme grande et forte. Elle porte un pagne en wax et un tablier blanc.\n\nTantie Fatou est travailleuse : elle allume son feu avant six heures. Elle est aussi généreuse : elle donne parfois un petit poisson aux enfants pauvres du quartier. Elle semble sérieuse, mais elle rit volontiers avec ses clients.\n\nJ'admire beaucoup Tantie Fatou. Pour moi, elle est comme une deuxième maman.",
+              "exemple": "C'était au mois de juillet, pendant les grandes vacances. Comme chaque matin, j'accompagnais ma tante Awa à son atelier de couture, à Treichville. Ma tante a trente-cinq ans. Elle est petite et mince.\n\nCe jour-là, elle portait un pagne vert et un foulard assorti. Elle déroule le tissu sur la table, elle prend ses mesures, puis elle coupe d'un geste sûr. Ses ciseaux glissent comme un poisson dans l'eau. Ensuite, elle s'assoit à sa machine et pédale très vite. Quand une cliente arrive en colère, elle l'écoute calmement et lui offre un verre d'eau. Elle reprend la robe sans se plaindre.\n\nJ'admire beaucoup ma tante. Elle est patiente et travailleuse. Plus tard, je veux coudre aussi bien qu'elle.",
               "points": 7,
-              "corrige": "Plan : introduction (qui, âge, où), portrait physique (de la tête aux pieds), portrait moral (qualités montrées par des exemples), conclusion (tes sentiments).",
-              "lecon": "francais-portrait-simple"
+              "corrige": "Plan : introduction (le lieu, la circonstance de la rencontre, le nom, l'âge, la taille), développement (la personne en action : verbes d'action, le caractère montré par une action, une figure de style), conclusion (tes sentiments).",
+              "lecon": "francais-portrait-complexe"
             }
           ]
         }

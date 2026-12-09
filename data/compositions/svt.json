@@ -145,43 +145,54 @@
             },
             {
               "type": "redaction",
-              "q": "Un morceau de la partie 5 peut donner de nouveaux champignons. Explique comment, avec l'expérience de ton cours.",
+              "q": "Un fragment de la partie 5 peut donner de nouveaux champignons. Décris l'expérience des bacs A et B de ton cours, puis ses résultats.",
               "points": 2,
               "idees": [
                 {
-                  "texte": "On le pose sur du fumier humide, dans un endroit chaud.",
+                  "texte": "Bac A : du fumier et des fragments de mycélium.",
                   "mots": [
-                    "humide",
-                    "fumier",
-                    "chaud"
+                    "fragment",
+                    "morceau"
                   ],
                   "points": 0.5
                 },
                 {
-                  "texte": "Il grandit, se ramifie et envahit le fumier.",
+                  "texte": "Bac B : du fumier seul. C'est le témoin.",
                   "mots": [
-                    "grandi",
-                    "envahi",
-                    "allong",
-                    "ramifi",
-                    "developp"
+                    "fumier seul",
+                    "seulement du fumier",
+                    "que du fumier",
+                    "temoin",
+                    "sans mycelium",
+                    "pas de mycelium"
                   ],
-                  "points": 0.75
+                  "points": 0.5
                 },
                 {
-                  "texte": "Il porte de nouveaux champignons (de petites boules blanches).",
+                  "texte": "Bac A : le mycélium apparaît, puis des champignons.",
                   "mots": [
+                    "des champignons",
                     "nouveaux champignons",
-                    "nouveau champignon",
-                    "boules blanches",
-                    "porte des champignons",
-                    "donne des champignons",
-                    "autres champignons"
+                    "champignons apparaissent",
+                    "champignons poussent",
+                    "mycelium apparait",
+                    "envahi"
                   ],
-                  "points": 0.75
+                  "points": 0.5
+                },
+                {
+                  "texte": "Bac B : absence de champignons.",
+                  "mots": [
+                    "absence",
+                    "pas de champignon",
+                    "aucun champignon",
+                    "sans champignon",
+                    "pas de nouveaux champignons"
+                  ],
+                  "points": 0.5
                 }
               ],
-              "corrige": "On pose un morceau de mycélium sur du fumier humide, dans un endroit chaud et sombre. Le mycélium grandit, se ramifie et envahit le fumier. Puis de petites boules blanches apparaissent : elles deviennent de nouveaux champignons.",
+              "corrige": "Bac A : du fumier et des fragments de mycélium. Bac B : du fumier seul, c'est le témoin. Quelques semaines plus tard, dans le bac A, le mycélium apparaît, puis des champignons. Dans le bac B : absence de champignons.",
               "lecon": "svt-reproduction-champignons"
             }
           ]
@@ -429,10 +440,10 @@
             },
             {
               "type": "vrai-faux",
-              "q": "Pour obtenir une sporée, on pose le chapeau sur un papier blanc, les lamelles vers le bas.",
-              "vrai": true,
+              "q": "Dans l'expérience de ton cours, le bac B contient du fumier et du mycélium.",
+              "vrai": false,
               "points": 0.5,
-              "corrige": "Vrai : 24 heures après, une fine poussière de spores dessine les lamelles sur le papier.",
+              "corrige": "Faux : le bac B contient du fumier seul. C'est le témoin : il n'a pas de champignons.",
               "lecon": "svt-reproduction-champignons"
             },
             {
@@ -460,8 +471,23 @@
                 "Par ses racines"
               ],
               "bonne": 1,
-              "points": 1,
+              "points": 0.5,
               "corrige": "Par son mycélium (la partie souterraine) et par ses spores (la partie aérienne). Il n'a ni fleur ni graine.",
+              "lecon": "svt-reproduction-champignons"
+            },
+            {
+              "type": "saisie",
+              "q": "Où se trouvent les spores du champignon à chapeau ?",
+              "reponse": "entre les lamelles",
+              "accepte": [
+                "entre les lamelles du chapeau",
+                "les lamelles",
+                "dans les lamelles",
+                "sous le chapeau entre les lamelles",
+                "lamelles"
+              ],
+              "points": 0.5,
+              "corrige": "Entre les lamelles du chapeau. Le chapeau libère ces spores.",
               "lecon": "svt-reproduction-champignons"
             },
             {

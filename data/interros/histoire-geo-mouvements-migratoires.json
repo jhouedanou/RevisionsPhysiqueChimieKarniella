@@ -1,7 +1,7 @@
 {
   "lecon": "histoire-geo-mouvements-migratoires",
   "matiere": "histoire-geo",
-  "date": "2026-11-22",
+  "date": "2026-12-09",
   "restitution": [
     {
       "question": "Complète : la migration est un … collectif ou individuel d'un peuple.",
@@ -36,6 +36,44 @@
     {
       "question": "Cite les quatre sortes de causes des migrations vers la Côte d'Ivoire.",
       "reponse": "Les causes politiques, économiques, sociales et démographiques, et religieuses."
+    },
+    {
+      "question": "Complète : il y a des querelles de … au sein de certains royaumes et de certains empires.",
+      "reponse": "succession",
+      "accepte": [
+        "de succession",
+        "querelles de succession"
+      ]
+    },
+    {
+      "question": "Cite les quatre grands groupes de peuples de la Côte d'Ivoire.",
+      "reponse": "Les Mandé, les Voltaïques, les Krou et les Akan."
+    },
+    {
+      "question": "Complète : les quatre grands groupes sont les Mandé, les Voltaïques, les Krou et les …",
+      "reponse": "Akan",
+      "accepte": [
+        "les Akan"
+      ]
+    },
+    {
+      "question": "Où se sont installés les Krou ?",
+      "reponse": "Au sud-ouest",
+      "accepte": [
+        "sud-ouest",
+        "le sud-ouest",
+        "au sud ouest",
+        "sud ouest",
+        "dans le sud-ouest"
+      ]
+    },
+    {
+      "question": "Complète : les Gouro et les Gagou sont des Mandé du …",
+      "reponse": "Sud",
+      "accepte": [
+        "sud",
+        "du Sud"
+      ]
     }
   ],
   "vrai_faux": [
@@ -83,6 +121,31 @@
       "affirmation": "Les migrations vers la Côte d'Ivoire ont seulement des causes économiques.",
       "vrai": false,
       "correction": "Faux : il y a aussi des causes politiques, sociales et démographiques, et religieuses."
+    },
+    {
+      "affirmation": "Les querelles de succession sont une cause religieuse des migrations.",
+      "vrai": false,
+      "correction": "Faux : une querelle de succession touche au pouvoir. C'est une cause politique."
+    },
+    {
+      "affirmation": "Il y a quatre grands groupes de peuples en Côte d'Ivoire.",
+      "vrai": true,
+      "correction": "Vrai : les Mandé, les Voltaïques, les Krou et les Akan."
+    },
+    {
+      "affirmation": "Les Mandé se sont installés au sud-est.",
+      "vrai": false,
+      "correction": "Faux : les Mandé se sont installés à l'ouest et au nord-ouest."
+    },
+    {
+      "affirmation": "Les Bété, les Guéré et les Dida sont des Krou.",
+      "vrai": true,
+      "correction": "Vrai : ce sont des Krou, au sud-ouest."
+    },
+    {
+      "affirmation": "Les Voltaïques vivent au nord et au nord-est.",
+      "vrai": true,
+      "correction": "Vrai : les Voltaïques, ou Gour, vivent au nord et au nord-est."
     }
   ]
 }
