@@ -81,11 +81,12 @@ action.
 
 I. [Identification des outils de la langue appropriés]
 1. [Les outils grammaticaux] […] [les types de phrase : …] l'impératif [?] ;
-les expansions [du nom] ; [les verbes qui montrent] l'action du personnage
-[?] ; […] le temps [?].
-2. [Le lexique approprié] Le vocabulaire [évaluatif ?] ; le [vocabulaire du]
-sentiment ; les figures de style : la comparaison, la métaphore,
-l'hyperbole.
+[les formes de phrase : affirmative,] négative [?] ; les expansions [du nom] ;
+[les verbes qui montrent] l'action du personnage [?] ; […] le temps [?].
+2. [Le lexique approprié] Le vocabulaire évaluatif [?], mélioratif [?],
+dépréciatif [?] *(entendu « varatif », « l'oratif », « l'épiciatif »)* ; le
+[vocabulaire du] sentiment ; les figures de style : la comparaison, la
+métaphore, l'hyperbole.
 
 II. [Traitement de la situation]
 [Organisation des informations]
@@ -130,10 +131,11 @@ Voltaïques [?] *(entendu « Rétaliques », « Vétaliques »)*, les Krou, les 
 [Les Mandé] […] les Mandé [du Nord] [et] les Mandé [du Sud] [?] […] [venus du]
 Mali [?] […] du 11e au 16e [siècle] [?] […] Ils se sont installés à l'ouest
 [et au nord-ouest].
-Les plus [concernés ?] : […] les Yacouba [?], les Malinké [?], les Gouro, les
-Gagou […]
+Les plus [connus ?] : […] les Dioula [?], les Yacouba [?], les Malinké [?],
+les Gouro, les Gagou […]
 Les Mandé du Sud : les Gouro, les Gagou […]
-[Les Voltaïques] […] installés au nord [et au nord-est] [?] […]
+[Les Voltaïques] […] les Koulango [?], les Sénoufo [?] *(entendu « l'un
+code », « le sénifole »)* […] installés au nord [et au nord-est] [?] […]
 [Les Akan] […] au sud-est, [à l'est] et au centre [?] […]
 [Les Krou] […] au sud-ouest […] Les plus concernés sont les Bété, les Guéré,
 les Dida, [les Godié ?] […]
