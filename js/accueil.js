@@ -647,9 +647,20 @@
        du programme et pourquoi ; un seul gros bouton y mène.
        ------------------------------------------------------------ */
 
+    // Le salut, tout en haut : les matières viennent juste dessous, puis la mission.
+    function rendreSalut() {
+        var zone = $('salut');
+        if (!zone) { return; }
+        zone.textContent = '';
+        zone.appendChild(creer('h1', 'salut', salutation()));
+        var titreAchete = window.KarniellaXP && window.KarniellaXP.titre();
+        if (titreAchete) { zone.appendChild(creer('p', 'titre-achete', '👑 ' + titreAchete)); }
+    }
+
     function rendreGalop() {
         var zone = $('mon-galop');
         if (!zone) { return; }
+        rendreSalut();
         if (!suiviDisponible()) { zone.hidden = true; return; }
 
         var serie = window.KarniellaProgression.serie();
@@ -661,10 +672,6 @@
         etapes.some(function (e, i) { if (!e.fait) { rang = i; return true; } return false; });
         var prochaine = rang === -1 ? null : etapes[rang];
         zone.textContent = '';
-
-        zone.appendChild(creer('h1', 'salut', salutation()));
-        var titreAchete = window.KarniellaXP && window.KarniellaXP.titre();
-        if (titreAchete) { zone.appendChild(creer('p', 'titre-achete', '👑 ' + titreAchete)); }
 
         var mission = creer('div', 'mission');
         var gauche = creer('div', 'mission-principale');

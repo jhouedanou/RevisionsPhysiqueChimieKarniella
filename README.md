@@ -461,11 +461,12 @@ contexte donné au modèle est relu côté serveur depuis `data/chat/`.
 
 ## 🏠 La page d'accueil
 
-**Une seule mission** (09/12, « trop chargée ») : Aya dit la prochaine étape
-du programme du jour et pourquoi ; un gros bouton « C'est parti ! » y mène. À
+**Une seule mission** (09/12, « trop chargée ») : en haut, le salut et les
+8 matières en tuiles. Puis Aya dit la prochaine étape du programme du jour et
+pourquoi ; un gros bouton « C'est parti ! » y mène, visible sans défiler. À
 côté, le programme (erreurs du jour, interro surprise, réciter le cours,
 exercice de composition, leçon du jour), puis une ligne série · jauge ·
-récompenses, les cours de demain et les 8 matières en tuiles. La page est
+récompenses et les cours de demain. La page est
 passée d'environ 12 écrans de haut à 2,5 sur téléphone, et tient presque dans
 un écran de tablette en paysage.
 
