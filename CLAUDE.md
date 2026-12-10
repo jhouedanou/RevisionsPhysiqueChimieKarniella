@@ -200,6 +200,8 @@ Karniella tourne la page du doigt, avec les flèches ou avec les onglets.
   recherche, les pages s'affichent l'une sous l'autre.
 - Les pages des matières (`5e/<matiere>.html`, `js/chemin.js`) : 4 leçons par
   page ; le cahier s'ouvre sur la prochaine leçon à faire.
+- La boutique (`boutique.html`, `js/boutique.js`) : un rayon par page, un
+  onglet par rayon ; après un achat, elle reste sur la même page.
 - Une nouvelle liste longue devient un cahier (`KarniellaCahier.monter`),
   jamais une page de plus de 2 écrans sur téléphone.
 

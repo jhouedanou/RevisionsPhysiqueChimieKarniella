@@ -1,12 +1,13 @@
 /**
- * boutique.js — Affiche le catalogue de js/xp.js, par catégorie, et gère
- * les achats et l'activation.
+ * boutique.js — Affiche le catalogue de js/xp.js, et gère les achats et
+ * l'activation. Les rayons se feuillettent comme un cahier (js/cahier.js,
+ * demandé le 09/12) : un rayon par page, un onglet par rayon.
  */
 (function () {
     'use strict';
 
     var ORDRE = ['badge', 'theme', 'avatar', 'cadre', 'confettis', 'titre'];
-    var filtre = 'tous';
+    var ICONES = { badge: '🏅', theme: '🎨', avatar: '🦄', cadre: '🖼️', confettis: '🎉', titre: '👑' };
 
     function $(id) { return document.getElementById(id); }
 
@@ -60,20 +61,6 @@
         }
     }
 
-    function rendreFiltres() {
-        var X = window.KarniellaXP;
-        var zone = $('filtres');
-        zone.textContent = '';
-        var tous = [{ id: 'tous', nom: 'Tout' }].concat(ORDRE.map(function (t) { return { id: t, nom: X.TYPES[t].nom }; }));
-        tous.forEach(function (f) {
-            var b = el('button', 'filtre' + (filtre === f.id ? ' actif' : ''), f.nom);
-            b.type = 'button';
-            b.setAttribute('aria-pressed', filtre === f.id ? 'true' : 'false');
-            b.addEventListener('click', function () { filtre = f.id; rendre(); });
-            zone.appendChild(b);
-        });
-    }
-
     function carteArticle(a, solde) {
         var X = window.KarniellaXP;
         var carte = el('article', 'article' + (a.possede ? ' possede' : '') + (a.actif ? ' actif' : '') + (!a.possede && solde < a.prix ? ' verrouille' : ''));
@@ -123,9 +110,9 @@
         zone.textContent = '';
         var solde = X.solde();
         var articles = X.catalogue();
+        var pages = [];
 
         ORDRE.forEach(function (type) {
-            if (filtre !== 'tous' && filtre !== type) { return; }
             var section = el('section', 'rayon');
             var tete = el('div', 'rayon-tete');
             tete.appendChild(el('h2', '', X.TYPES[type].nom));
@@ -136,14 +123,20 @@
                 .sort(function (a, b) { return a.prix - b.prix; })
                 .forEach(function (a) { grille.appendChild(carteArticle(a, solde)); });
             section.appendChild(grille);
-            zone.appendChild(section);
+            pages.push({ el: section, nom: X.TYPES[type].nom, onglet: ICONES[type], court: X.TYPES[type].nom });
         });
+
+        // Un rayon par page. Après un achat, le cahier se rouvre à la même page.
+        if (window.KarniellaCahier) {
+            window.KarniellaCahier.monter(zone, pages, { cle: 'boutique', titre: 'Les rayons' });
+        } else {
+            pages.forEach(function (p) { zone.appendChild(p.el); });
+        }
     }
 
     function rendre() {
         if (!window.KarniellaXP) { return; }
         rendreSolde();
-        rendreFiltres();
         rendreArticles();
     }
 

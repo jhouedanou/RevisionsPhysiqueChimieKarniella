@@ -621,6 +621,9 @@ récompenses en 6 rayons**, de 100 à 1 500 XP, qui changent vraiment l'applicat
 | Confettis (3) | la pluie des réussites (`js/badges.js`) | étoiles, cœurs, feu d'artifice |
 | Titres (3) | sous « Salut Karniella » sur l'accueil | Capitaine Karniella, Reine de l'écurie |
 
+Les rayons se feuillettent comme un cahier (`js/cahier.js`, 09/12) : un rayon
+par page, un onglet par rayon, deux rayons côte à côte sur tablette.
+
 Un seul actif par rayon (sauf les badges). Les thèmes « de nuit » imposent le mode
 sombre, ceux « de jour » le clair ; le bouton « Retirer » de la boutique enlève le thème actif.
 
