@@ -428,16 +428,20 @@
             el.scrollIntoView({ block: 'start', behavior: 'smooth' });
         }
 
+        var filmEnCours = null;
+
         /** Le film : la scène tourne, et son texte passe en sous-titres. */
         function film(phrases) {
             var sous = ecran.querySelector('.av-sous-titre');
             var k = 0, minuteur = null;
+            // Un deuxième appui sur le bouton ne lance pas deux films à la fois.
+            if (filmEnCours) { window.clearInterval(filmEnCours); }
             etat('tourne');
             ouvrir(true);
             clap();
             tetePerso.innerHTML = '<span class="av-clap-titre" aria-hidden="true">' + ICONE + '</span>';
             nom.textContent = histoire.film.titre;
-            replique.textContent = histoire.film.signature || 'Raconté par Karniella.';
+            replique.textContent = histoire.film.signature || 'Le résumé de la leçon.';
             sous.hidden = false;
             function montrer() {
                 sous.textContent = phrases[k];
@@ -449,7 +453,7 @@
                 ouvrir(false);
             }
             montrer();
-            minuteur = window.setInterval(function () {
+            minuteur = filmEnCours = window.setInterval(function () {
                 k++;
                 if (k >= phrases.length) {
                     window.clearInterval(minuteur);
