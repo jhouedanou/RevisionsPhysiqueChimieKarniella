@@ -1,0 +1,225 @@
+{
+  "titre": "Les champignons de Papi Kouassi",
+  "icone": "🍄",
+  "decor": "jardin",
+  "enseigne": "JARDIN DE KOUASSI",
+  "personnages": {
+    "g": "Papi Kouassi, le jardinier",
+    "d": "Aminata, sa petite-fille",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Pas de graines !",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je cherche des graines de champignon. Introuvables !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Papi, un champignon n'a pas de graines !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella sait comment il naît. Lis ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Allons au jardin !"
+      }
+    },
+    "tab1": {
+      "titre": "Sous le chapeau",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Alors, comment est fait un champignon ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde : un chapeau, des lamelles, un pied."
+        },
+        {
+          "qui": "aya",
+          "texte": "Et dans le sol, que trouve-t-on ?",
+          "choix": [
+            "Des graines",
+            "Le mycélium"
+          ],
+          "bonne": 1,
+          "faux": "Non. Il n'a ni fleur ni graine.",
+          "juste": "Oui ! Des filaments blancs très fins.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Ma fleur a des graines. Le champignon, non."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Deux parties : aérienne et souterraine !"
+      }
+    },
+    "tab2": {
+      "titre": "Le bac de fumier",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux des champignons dans mon bac."
+        },
+        {
+          "qui": "d",
+          "texte": "Mettons du mycélium dans le fumier.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans quel bac poussent les champignons ?",
+          "choix": [
+            "Le bac avec du mycélium",
+            "Le bac avec du fumier seul"
+          ],
+          "bonne": 0,
+          "faux": "Non. Ce bac-là est le témoin.",
+          "juste": "Oui ! Le mycélium donne de nouveaux champignons.",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Comme une bouture de manioc !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Un bout de mycélium suffit !"
+      }
+    },
+    "tab3": {
+      "titre": "La poussière du chapeau",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et le chapeau, il sert à quelque chose ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Pose-le sur un papier blanc, sous un verre.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le lendemain, que voit-on sur le papier ?",
+          "choix": [
+            "Des graines",
+            "Rien du tout",
+            "Une poussière de spores"
+          ],
+          "bonne": 2,
+          "faux": "Non. Le chapeau libère des éléments minuscules.",
+          "juste": "Oui ! C'est la sporée.",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Une spore germe et donne un mycélium primaire."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Les spores aussi donnent des champignons !"
+      }
+    },
+    "tab4": {
+      "titre": "Deux façons de naître",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Donc, il y a deux façons ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le champignon se reproduit par…",
+          "choix": [
+            "ses fleurs et ses graines",
+            "son mycélium et ses spores"
+          ],
+          "bonne": 1,
+          "faux": "Non. Rappelle-toi : pas de fleur, pas de graine.",
+          "juste": "Oui ! Partie souterraine et partie aérienne.",
+          "etat": "salue"
+        },
+        {
+          "qui": "g",
+          "texte": "Plus besoin de chercher des graines !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mycélium et spores : j'ai retenu !"
+      }
+    },
+    "tab5": {
+      "titre": "Les bacs de Papi",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je prépare mes bacs pour le marché."
+        },
+        {
+          "qui": "d",
+          "texte": "Je les remplis de fumier.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice remplit un bac."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mes bacs sont prêts. Merci !"
+      }
+    },
+    "tab6": {
+      "titre": "Le panier du marché",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Les premiers champignons sortent du fumier !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et Papi ira au marché."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Quel beau panier de champignons ! Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Comment naissent les champignons",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un champignon à chapeau n'a ni fleur ni graine.",
+      "Sa partie aérienne : le chapeau, les lamelles et le pied.",
+      "Sa partie souterraine : le mycélium, des filaments blancs très fins.",
+      "Des fragments de mycélium donnent de nouveaux champignons.",
+      "Le chapeau libère des spores, cachées entre les lamelles.",
+      "Une spore germe et donne un mycélium primaire.",
+      "Deux mycéliums primaires forment un mycélium secondaire."
+    ]
+  }
+}

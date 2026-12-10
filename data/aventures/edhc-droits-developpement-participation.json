@@ -1,0 +1,228 @@
+{
+  "titre": "Le club du quartier",
+  "icone": "🧒",
+  "decor": "quartier",
+  "enseigne": "QUARTIER KOUMASSI",
+  "personnages": {
+    "g": "Moussa, un garçon du quartier",
+    "d": "Awa, la présidente du club",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Un terrain tout sale",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Notre terrain de jeu est plein de déchets !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Les enfants ont des droits. On peut agir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton cahier explique ces droits. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. On y va !"
+      }
+    },
+    "tab1": {
+      "titre": "Des droits pour grandir",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai 12 ans. Ai-je vraiment des droits ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Bien sûr ! La CIDE protège tous les enfants."
+        },
+        {
+          "qui": "aya",
+          "texte": "Jouer, aller à l'école : quel groupe de droits ?",
+          "choix": [
+            "La survie",
+            "Le développement",
+            "La protection"
+          ],
+          "bonne": 1,
+          "faux": "Non. Pense à ce qui fait grandir.",
+          "juste": "Oui ! Ces droits aident l'enfant à grandir.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Il y a quatre groupes de droits."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai des droits, comme tous les enfants !"
+      }
+    },
+    "tab2": {
+      "titre": "Jouer, c'est un droit",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Sans terrain, on ne peut plus jouer."
+        },
+        {
+          "qui": "d",
+          "texte": "Jouer fait grandir. C'est même un droit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel droit permet de jouer et de se reposer ?",
+          "choix": [
+            "Le droit aux loisirs",
+            "Le droit à l'information"
+          ],
+          "bonne": 0,
+          "faux": "Non. Ce droit parle des livres et de la radio.",
+          "juste": "Oui ! Les loisirs : jouer, se reposer, faire du sport.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Santé, éducation, loisirs : trois droits pour grandir."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais mes droits au développement."
+      }
+    },
+    "tab3": {
+      "titre": "On crée un club",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Créons un club pour nettoyer le quartier !"
+        },
+        {
+          "qui": "g",
+          "texte": "Des enfants ont le droit de faire ça ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle liberté permet de former un club ?",
+          "choix": [
+            "La liberté de religion",
+            "La liberté d'association",
+            "La liberté d'opinion"
+          ],
+          "bonne": 1,
+          "faux": "Non. Pense à un groupe qui se réunit.",
+          "juste": "Oui ! S'associer, c'est former un club.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Le club est né. Au travail, tous ensemble !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le quartier est propre. Et j'ai donné mon avis !"
+      }
+    },
+    "tab4": {
+      "titre": "Des droits, des devoirs",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le terrain est propre. On joue enfin !"
+        },
+        {
+          "qui": "d",
+          "texte": "Maintenant, gardons-le propre."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lequel est un devoir de l'enfant ?",
+          "choix": [
+            "Avoir une enfance heureuse",
+            "Respecter l'environnement"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ça, c'est un bienfait de tes droits.",
+          "juste": "Oui ! Avoir des droits, c'est aussi avoir des devoirs.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Des droits respectés : une enfance heureuse."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les bienfaits et mes devoirs."
+      }
+    },
+    "tab5": {
+      "titre": "Le club se prépare",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le maire vient voir notre club samedi."
+        },
+        {
+          "qui": "d",
+          "texte": "Préparons-nous ! Je range, je balaie, je répète.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi. Chaque exercice prépare la visite."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Nous sommes prêts pour samedi !"
+      }
+    },
+    "tab6": {
+      "titre": "La visite du maire",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le maire arrive. Tout le quartier est là."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et le club sera félicité."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le maire nous félicite. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le club des enfants",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un enfant est tout être humain âgé de moins de 18 ans.",
+      "La CIDE protège les droits de l'enfant depuis le 20 novembre 1989.",
+      "Les droits au développement : la santé, l'éducation et les loisirs.",
+      "Les droits à la participation permettent à l'enfant de donner son avis.",
+      "L'enfant peut s'exprimer, s'informer et former un club.",
+      "Le respect de ces droits donne une enfance heureuse.",
+      "Avoir des droits, c'est aussi avoir des devoirs."
+    ]
+  }
+}

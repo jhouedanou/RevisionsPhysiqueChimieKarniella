@@ -1,0 +1,231 @@
+{
+  "titre": "Le chemin du marché",
+  "icone": "🧺",
+  "decor": "village",
+  "enseigne": "MARCHÉ DE BOUAKÉ",
+  "personnages": {
+    "g": "Koffi, le jeune guide",
+    "d": "Tantie Adjoua",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le guide perdu",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Des visiteurs arrivent. Je dois décrire le marché !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Mais je ne sais pas par où commencer."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella connaît le chemin. Il est dans son cahier."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis d'abord ton cahier, juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu as le plan. Je te suis !"
+      }
+    },
+    "tab1": {
+      "titre": "Décrire, c'est montrer",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tantie Adjoua vend des mangues ici."
+        },
+        {
+          "qui": "d",
+          "texte": "Dis-leur ce qu'on voit et ce qu'on sent !",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase décrit le marché ?",
+          "choix": [
+            "Koffi court acheter du pain.",
+            "Les mangues dorées sentent bon."
+          ],
+          "bonne": 1,
+          "faux": "Ici, quelqu'un agit. On ne voit pas le lieu.",
+          "juste": "Oui ! On voit et on sent le marché.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Décrire, c'est aider le lecteur à imaginer."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je vois déjà le début du chemin !"
+      }
+    },
+    "tab2": {
+      "titre": "La première idée",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai lu un texte sur le marché."
+        },
+        {
+          "qui": "g",
+          "texte": "Les visiteurs demandent mon hypothèse générale. Au secours !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "L'hypothèse générale, c'est quoi ?",
+          "choix": [
+            "Une phrase : ce que le texte montre.",
+            "Un résumé de tout le texte."
+          ],
+          "bonne": 0,
+          "faux": "Trop long ! L'hypothèse ne raconte pas tout.",
+          "juste": "Oui ! Une seule phrase, à vérifier ensuite.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Un marché animé et coloré : c'est bien dit !",
+          "etat": "joie"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon chemin avance. Merci !"
+      }
+    },
+    "tab3": {
+      "titre": "Les preuves du texte",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon hypothèse est prête. Mais est-elle vraie ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Cherche des preuves dans le texte, mon petit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans « Repérage », que fais-tu ?",
+          "choix": [
+            "Je donne mon avis.",
+            "Je relève des mots du texte."
+          ],
+          "bonne": 1,
+          "faux": "Pas encore. D'abord, cherche dans le texte.",
+          "juste": "Oui ! Tu relèves des indices du texte.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Ensuite, tu nommes l'outil. Puis tu dis ce qu'il montre."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Avec des preuves, tout le monde me croit."
+      }
+    },
+    "tab4": {
+      "titre": "Le bout du chemin",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La visite se termine. Que dire à la fin ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que donne aussi le bilan ?",
+          "choix": [
+            "L'intérêt du texte.",
+            "Le nom de l'éditeur."
+          ],
+          "bonne": 0,
+          "faux": "Ça, c'était dans la présentation du texte.",
+          "juste": "Oui ! Le bilan dit ce que le texte apprend.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Belle visite, Koffi ! Les visiteurs sont contents.",
+          "etat": "joie"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon chemin est tracé jusqu'au bout !"
+      }
+    },
+    "tab5": {
+      "titre": "Une nouvelle visite",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je fais visiter un village, le soir."
+        },
+        {
+          "qui": "d",
+          "texte": "Entraîne-toi avec Karniella. Moi, je range mes mangues.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Suis les quatre étapes."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je suis prêt pour le village."
+      }
+    },
+    "tab6": {
+      "titre": "Le grand jour",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un car de visiteurs arrive. C'est le grand jour !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz. Koffi compte sur toi."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ils applaudissent ! Merci, Karniella."
+      }
+    }
+  },
+  "film": {
+    "titre": "Décrire et lire un texte descriptif",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La description présente un lieu, un objet, une personne ou un animal.",
+      "La description d'une personne s'appelle un portrait.",
+      "La lecture méthodique a quatre étapes.",
+      "D'abord, je présente le texte : titre, auteur, type, thème.",
+      "Puis je formule l'hypothèse générale en une phrase.",
+      "Je la vérifie : les axes, puis le tableau.",
+      "Dans le tableau : repérage, analyse, interprétation.",
+      "Enfin, le bilan dit si l'hypothèse est confirmée."
+    ]
+  }
+}

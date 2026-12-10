@@ -1,0 +1,179 @@
+{
+  "titre": "Le tableau trop petit",
+  "icone": "✖️",
+  "decor": "classe",
+  "enseigne": "CLASSE DE 5e",
+  "personnages": {
+    "g": "Adjoua, une élève",
+    "d": "M. Traoré, le maître",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Dix fois le 2",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je dois écrire 2 × 2 × 2… dix fois !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Le tableau est trop petit. Je n'y arrive pas."
+        },
+        {
+          "qui": "d",
+          "texte": "Il existe une écriture plus courte, Adjoua.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Elle est dans ton cahier. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bien lu ! On passe au tableau."
+      }
+    },
+    "tab1": {
+      "titre": "L'écriture courte",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "5 × 5 × 5 : c'est déjà long à écrire."
+        },
+        {
+          "qui": "d",
+          "texte": "Compte les facteurs. Ils sont tous égaux."
+        },
+        {
+          "qui": "aya",
+          "texte": "5 × 5 × 5, en plus court, c'est…",
+          "choix": [
+            "5 × 3",
+            "3⁵",
+            "5³"
+          ],
+          "bonne": 2,
+          "faux": "Compte combien de fois le 5 est écrit.",
+          "juste": "Trois facteurs égaux à 5 : exposant 3.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "5 est la base. 3 est l'exposant."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ça tient sur le tableau. Génial !"
+      }
+    },
+    "tab2": {
+      "titre": "Deux puissances ensemble",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Maintenant, je dois calculer 3² × 3⁴."
+        },
+        {
+          "qui": "d",
+          "texte": "C'est la même base. Il y a une règle."
+        },
+        {
+          "qui": "aya",
+          "texte": "3² × 3⁴, c'est égal à…",
+          "choix": [
+            "3⁶",
+            "3⁸"
+          ],
+          "bonne": 0,
+          "faux": "Même base : compte tous les facteurs 3.",
+          "juste": "On garde la base, on additionne les exposants.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "2 + 4 = 6 facteurs. Donc 3⁶."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tu connais les propriétés. Le tableau se remplit !"
+      }
+    },
+    "tab3": {
+      "titre": "Qui passe en premier ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Dernier calcul : 2 × 3². Je commence par où ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Attention à l'ordre des calculs !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans 2 × 3², que calcules-tu d'abord ?",
+          "choix": [
+            "2 × 3",
+            "3²"
+          ],
+          "bonne": 1,
+          "faux": "La multiplication n'est pas prioritaire ici.",
+          "juste": "La puissance passe avant la multiplication.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "3² = 9. Puis 2 × 9 = 18."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon tableau est fini. Et tout est juste !"
+      }
+    },
+    "tab4": {
+      "titre": "Le défi du maître",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Bravo, Adjoua. Maintenant, mon grand défi !"
+        },
+        {
+          "qui": "g",
+          "texte": "Karniella, viens avec moi au tableau."
+        },
+        {
+          "qui": "aya",
+          "texte": "Bases, exposants, priorités : tu es prête."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Défi réussi ! Je suis fier de vous.",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le tableau trop petit",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Une puissance est un produit de facteurs tous égaux.",
+      "Dans 2³, 2 est la base et 3 est l'exposant.",
+      "2³ = 2 × 2 × 2 = 8, et pas 2 × 3.",
+      "Même base : on garde la base, on additionne les exposants.",
+      "Pour une puissance de puissance, on multiplie les exposants.",
+      "On calcule la puissance avant la multiplication."
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "titre": "Opération quartier propre",
+  "icone": "🧹",
+  "decor": "quartier",
+  "enseigne": "QUARTIER KOKO",
+  "personnages": {
+    "g": "Mamie Akissi",
+    "d": "Yao, le chef des jeunes",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Les nuits de Mamie",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Les moustiques piquent mes petits-enfants chaque nuit !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Avec les jeunes du quartier, on va agir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella connaît les moyens. Lis d'abord ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Au travail !"
+      }
+    },
+    "tab1": {
+      "titre": "L'eau des vieux pneus",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Regarde ces vieux pneus pleins d'eau.",
+          "etat": "fige"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que fait Yao avec l'eau des pneus ?",
+          "choix": [
+            "Il la vide.",
+            "Il la laisse."
+          ],
+          "bonne": 0,
+          "faux": "Non. Les larves vivent dans cette eau.",
+          "juste": "Oui ! Sans eau stagnante, pas de nouveaux moustiques.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "On cure aussi les caniveaux. C'est la lutte physique."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Plus d'eau qui dort devant chez moi !"
+      }
+    },
+    "tab2": {
+      "titre": "Les moustiques adultes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste des moustiques adultes dans ma chambre."
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui utilise la bombe insecticide ?",
+          "choix": [
+            "Un enfant",
+            "Un adulte"
+          ],
+          "bonne": 1,
+          "faux": "Non. Un insecticide est un poison.",
+          "juste": "Oui ! Et après, on sort et on aère.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Je pulvérise. Tout le monde dehors, puis on aère !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma chambre est aérée. Merci, Yao !"
+      }
+    },
+    "tab3": {
+      "titre": "Se protéger la nuit",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et cette nuit, comment protéger les petits ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui pique : le mâle ou la femelle ?",
+          "choix": [
+            "Le mâle",
+            "Les deux",
+            "La femelle"
+          ],
+          "bonne": 2,
+          "faux": "Non. Pense à qui fait les œufs.",
+          "juste": "Oui ! Elle a besoin de sang pour ses œufs.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Cette nuit, tous sous la moustiquaire imprégnée !"
+        },
+        {
+          "qui": "aya",
+          "texte": "On la borde bien sous le matelas."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La moustiquaire est bien bordée."
+      }
+    },
+    "tab4": {
+      "titre": "Les trois luttes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je mélange tout : physique, chimique, biologique…"
+        },
+        {
+          "qui": "aya",
+          "texte": "La lutte biologique utilise…",
+          "choix": [
+            "des êtres vivants",
+            "des produits chimiques"
+          ],
+          "bonne": 0,
+          "faux": "Non. « Bio » veut dire la vie.",
+          "juste": "Oui ! Comme les poissons qui mangent les larves.",
+          "etat": "joie"
+        },
+        {
+          "qui": "g",
+          "texte": "Trois luttes. Maintenant, je les connais."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je peux l'expliquer aux voisins !"
+      }
+    },
+    "tab5": {
+      "titre": "Tout le quartier aide",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Les voisins veulent aider aussi."
+        },
+        {
+          "qui": "d",
+          "texte": "Chacun prend un balai. Au travail !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice nettoie une rue."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout le quartier a travaillé. Bravo !"
+      }
+    },
+    "tab6": {
+      "titre": "Une nuit tranquille",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le quartier est presque propre."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et les enfants dormiront bien."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Les petits dorment sans piqûres. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Lutter contre les moustiques",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Les larves de moustiques vivent dans l'eau qui ne coule pas.",
+      "On détruit les gîtes larvaires : vider, couvrir, curer, ramasser, débroussailler.",
+      "Un insecticide tue les moustiques adultes : un adulte l'utilise, avec attention.",
+      "La moustiquaire imprégnée protège des piqûres, chaque nuit.",
+      "Il y a trois luttes : physique, chimique et biologique.",
+      "Avec de la fièvre, on va vite au centre de santé."
+    ]
+  }
+}

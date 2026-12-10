@@ -1,0 +1,148 @@
+{
+  "titre": "Le chantier des mots",
+  "icone": "🧱",
+  "decor": "chantier",
+  "enseigne": "CHANTIER KONAN",
+  "personnages": {
+    "g": "Adjoua, l'apprentie",
+    "d": "Maître Konan, le maçon",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Les pièces du mot",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma maison de mots n'a pas de toit !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Un mot se construit, comme une maison."
+        },
+        {
+          "qui": "d",
+          "texte": "Il faut d'abord trouver le radical."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans « déterrer », où est le radical ?",
+          "choix": [
+            "dé",
+            "terr",
+            "er"
+          ],
+          "bonne": 1,
+          "faux": "Non. Cherche la partie qui porte le sens.",
+          "juste": "Oui ! « terr » porte le sens : la terre.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le préfixe va devant. Le suffixe va derrière."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je reconnais les pièces d'un mot !"
+      }
+    },
+    "tab2": {
+      "titre": "On assemble",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai le mot « lisible ». Je veux son contraire."
+        },
+        {
+          "qui": "d",
+          "texte": "Ajoute un préfixe. Mais choisis bien la pièce !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel préfixe devant « lisible » ?",
+          "choix": [
+            "in",
+            "im",
+            "il"
+          ],
+          "bonne": 2,
+          "faux": "Regarde la première lettre de « lisible ».",
+          "juste": "Oui ! Devant l, on écrit il : illisible.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Et avec un suffixe : laver, lavage, lavable.",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Préfixe, suffixe, ou les deux : trois façons."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le toit est posé. Quel beau chantier !"
+      }
+    },
+    "tab3": {
+      "titre": "Au travail !",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste des mots à construire."
+        },
+        {
+          "qui": "d",
+          "texte": "Je pose les briques. Toi, pose les mots.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice est une brique."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu construis vite. Bravo !"
+      }
+    },
+    "tab4": {
+      "titre": "La visite du chantier",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le chef vient voir notre maison de mots."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour le grand final."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le chef est content. Chantier réussi !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Former des mots par dérivation",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La dérivation forme un mot nouveau avec un préfixe ou un suffixe.",
+      "Le radical est la partie du mot qui porte le sens.",
+      "Le préfixe se place avant le radical : refaire.",
+      "Le suffixe se place après le radical : chanteur.",
+      "Les mots formés sur le même radical sont de la même famille.",
+      "Le préfixe change le sens du mot, pas sa classe.",
+      "Le suffixe change souvent la classe du mot.",
+      "Devant m, b, p, le préfixe in s'écrit im."
+    ]
+  }
+}

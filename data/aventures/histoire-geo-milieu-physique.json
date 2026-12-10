@@ -1,0 +1,202 @@
+{
+  "titre": "Où s'installer ?",
+  "icone": "🏞️",
+  "decor": "village",
+  "enseigne": "TERRE À CULTIVER",
+  "personnages": {
+    "g": "Papa Konan, le planteur",
+    "d": "Mariam, la guide",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "La famille cherche",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma famille cherche une terre. Où aller ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Je suis Mariam. Je connais tout le pays."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton cahier décrit chaque région. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. En route !"
+      }
+    },
+    "tab1": {
+      "titre": "Cinq choses à regarder",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Avant de choisir, je regarde le milieu physique."
+        },
+        {
+          "qui": "g",
+          "texte": "Le milieu physique ? C'est quoi ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Lequel est un élément du milieu physique ?",
+          "choix": [
+            "Le marché",
+            "Le climat",
+            "L'école"
+          ],
+          "bonne": 1,
+          "faux": "Non. Cherche une condition naturelle.",
+          "juste": "Oui ! Le climat : la chaleur et la pluie.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Relief, climat, végétation, sols, hydrographie : cinq éléments."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Cinq éléments à regarder. Je les retiens !"
+      }
+    },
+    "tab2": {
+      "titre": "Le tour du pays",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Au sud, des plaines. À l'ouest, des montagnes."
+        },
+        {
+          "qui": "g",
+          "texte": "Je veux planter du cacao. Quel sol ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel sol est bon pour le cacao ?",
+          "choix": [
+            "Le sol ferrallitique",
+            "Le sol ferrugineux",
+            "Le sol hydromorphe"
+          ],
+          "bonne": 0,
+          "faux": "Non. Ce sol porte d'autres cultures.",
+          "juste": "Oui ! C'est le sol de la forêt.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Alors cherchons sous la forêt."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais le relief, le climat et les sols."
+      }
+    },
+    "tab3": {
+      "titre": "Beaucoup de monde ici",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Au sud, il y a beaucoup de monde !"
+        },
+        {
+          "qui": "d",
+          "texte": "Oui. La densité est forte ici."
+        },
+        {
+          "qui": "aya",
+          "texte": "Pourquoi le sud est-il très peuplé ?",
+          "choix": [
+            "Une longue saison sèche",
+            "Une bonne pluie et des sols fertiles"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ça, c'est le nord, peu peuplé.",
+          "juste": "Oui ! Pluie et bonnes terres attirent les habitants.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Les gens s'installent où la terre est bonne."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends pourquoi le sud est peuplé."
+      }
+    },
+    "tab4": {
+      "titre": "Le choix de la famille",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai tout vu. Je dois choisir maintenant."
+        },
+        {
+          "qui": "aya",
+          "texte": "De quoi dépend l'installation des populations ?",
+          "choix": [
+            "Du hasard",
+            "Du milieu physique"
+          ],
+          "bonne": 1,
+          "faux": "Non. Les gens regardent la nature avant de choisir.",
+          "juste": "Oui ! C'est la conclusion de la leçon.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Revois l'essentiel avant de décider."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est clair. Je choisis ma terre !"
+      }
+    },
+    "tab5": {
+      "titre": "La nouvelle maison",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma famille arrive demain. Tout doit être prêt."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et la famille s'installe."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Nous voilà installés. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le pays de Papa Konan",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Le milieu physique est le cadre de vie des sociétés humaines.",
+      "Ses cinq éléments : relief, climat, végétation, sols, hydrographie.",
+      "Les plaines sont au sud, les montagnes à l'ouest.",
+      "Au sud : climat attiéen, forêt dense, sols ferrallitiques.",
+      "Au nord : climat baouléen, savane herbeuse, sols ferrugineux.",
+      "La densité est le nombre d'habitants au kilomètre carré.",
+      "La densité est forte au sud et faible au nord.",
+      "L'installation des populations dépend du milieu physique."
+    ]
+  }
+}

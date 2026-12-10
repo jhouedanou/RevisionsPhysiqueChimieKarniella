@@ -1,0 +1,188 @@
+{
+  "titre": "La lampe d'Awa",
+  "icone": "🪡",
+  "decor": "labo",
+  "enseigne": "BOUTIQUE KONAN",
+  "personnages": {
+    "g": "Awa, la couturière",
+    "d": "M. Konan, le vendeur",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "La lampe qui éclaire mal",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma lampe éclaire mal. Et je couds le soir !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Viens dans ma boutique. On va trouver."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella sait lire les inscriptions. D'abord, ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Regardons ma lampe !"
+      }
+    },
+    "tab1": {
+      "titre": "Lire les inscriptions",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Regarde : chaque objet porte une inscription."
+        },
+        {
+          "qui": "aya",
+          "texte": "Sur la lampe, on lit 3,5 V. C'est…",
+          "choix": [
+            "son prix",
+            "sa tension nominale"
+          ],
+          "bonne": 1,
+          "faux": "Non. V est le symbole du volt.",
+          "juste": "Oui ! La tension pour fonctionner normalement.",
+          "etat": "salue"
+        },
+        {
+          "qui": "g",
+          "texte": "Et ma pile ? Je n'ai jamais regardé !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais lire une pile et une lampe !"
+      }
+    },
+    "tab2": {
+      "titre": "Trop peu de tension",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma lampe : 6 V. Ma pile : 1,5 V."
+        },
+        {
+          "qui": "aya",
+          "texte": "La pile fournit moins. Que fait la lampe ?",
+          "choix": [
+            "Elle brille faiblement.",
+            "Elle grille."
+          ],
+          "bonne": 0,
+          "faux": "Non. La pile donne trop peu, pas trop.",
+          "juste": "Oui ! C'est la sous-tension. Elle ne risque rien.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Voilà pourquoi tu couds dans le noir !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Sous-tension : voilà ma panne !"
+      }
+    },
+    "tab3": {
+      "titre": "Trop de tension",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Alors je prends la grosse pile de 12 V !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Une lampe de 3,5 V sur 12 V ?",
+          "choix": [
+            "Elle brille normalement.",
+            "Elle brille faiblement.",
+            "Elle brille trop fort, puis grille."
+          ],
+          "bonne": 2,
+          "faux": "Non. 12 V, c'est bien trop pour elle.",
+          "juste": "Oui ! C'est la surtension : le filament casse.",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "On ne dépasse jamais la tension inscrite."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ouf ! Je repose la pile de 12 V."
+      }
+    },
+    "tab4": {
+      "titre": "La bonne lampe",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Cherchons la lampe adaptée à ta pile."
+        },
+        {
+          "qui": "aya",
+          "texte": "Pile de 4,5 V. Quelle lampe choisir ?",
+          "choix": [
+            "Lampe de 4,5 V",
+            "Lampe de 12 V"
+          ],
+          "bonne": 0,
+          "faux": "Non. Compare les deux inscriptions.",
+          "juste": "Oui ! Même tension : éclat normal.",
+          "etat": "action"
+        },
+        {
+          "qui": "g",
+          "texte": "Elle brille bien ! Je peux coudre.",
+          "etat": "joie"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma lampe est adaptée à ma pile !"
+      }
+    },
+    "tab5": {
+      "titre": "La robe à finir",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai une robe à finir ce soir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et Awa aura sa lumière."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La robe est finie. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "La tension nominale",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La tension nominale est la tension inscrite sur l'objet.",
+      "Elle se mesure en volts, avec un voltmètre.",
+      "Pile plus faible que la lampe : sous-tension, éclat faible.",
+      "Pile plus forte que la lampe : surtension, la lampe grille.",
+      "Même tension : la lampe est adaptée, son éclat est normal.",
+      "Pour prévoir, compare l'inscription de la pile à celle de la lampe."
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "titre": "Le jour des bulletins",
+  "icone": "📋",
+  "decor": "ecole",
+  "enseigne": "COLLÈGE KASSÉRÉ",
+  "personnages": {
+    "g": "Koffi, un élève de 5e",
+    "d": "Mr N'Goran, le professeur",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Koffi arrive en retard",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je suis en retard, le jour des bulletins !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Devant la classe, les élèves se mettent en rang."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel mot dit « se mettre en rang » ?",
+          "choix": [
+            "To stay down",
+            "To go up",
+            "To line up"
+          ],
+          "bonne": 2,
+          "faux": "Non. Ce mot parle de la classe suivante.",
+          "juste": "Oui ! To line up : se mettre en rang.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Hello, Koffi ! Va dans le rang."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les mots du collège !"
+      }
+    },
+    "tab2": {
+      "titre": "Que fais-tu, Koffi ?",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Koffi, what are you doing ?"
+        },
+        {
+          "qui": "g",
+          "texte": "Je cours ! Mais comment le dire ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Aide Koffi à répondre.",
+          "choix": [
+            "I running.",
+            "I am running.",
+            "I am run."
+          ],
+          "bonne": 1,
+          "faux": "Il manque un morceau. Regarde BE et -ing.",
+          "juste": "Oui ! BE, puis le verbe en -ing.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le présent continu : ce qu'on fait maintenant."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je dis ce que je suis en train de faire !"
+      }
+    },
+    "tab3": {
+      "titre": "La permission",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je suis fatigué. Je veux m'asseoir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment le demander au professeur ?",
+          "choix": [
+            "May I to sit down, sir?",
+            "May I sit down, sir?"
+          ],
+          "bonne": 1,
+          "faux": "Après may, le verbe reste tout nu.",
+          "juste": "Oui ! May + I + le verbe à la base.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Yes, you may. Assieds-toi, Koffi."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais demander la permission !"
+      }
+    },
+    "session3": {
+      "titre": "Koffi raconte l'école",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un ami me demande comment est mon école."
+        },
+        {
+          "qui": "aya",
+          "texte": "Le professeur accepte. Que dit-il ?",
+          "choix": [
+            "Yes, you may.",
+            "No, you may not."
+          ],
+          "bonne": 0,
+          "faux": "Non. Là, le professeur refuse.",
+          "juste": "Oui ! Il accorde la permission.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis le dialogue à voix haute, avec quelqu'un."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je peux parler de la vie à l'école !"
+      }
+    },
+    "dire": {
+      "titre": "Parle au professeur",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Koffi, je veux t'entendre en anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, bien fort."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Good ! Tu parles bien, Koffi."
+      }
+    },
+    "tab4": {
+      "titre": "Avant le bulletin",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Les bulletins arrivent. Travaillez encore un peu !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Fais chaque exercice. Koffi travaille dur."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "I am working hard !"
+      }
+    },
+    "tab5": {
+      "titre": "Koffi reçoit son bulletin",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Koffi, voici ton bulletin."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz pour l'aider à passer."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Well done, Koffi ! Tu passes en 4e."
+      }
+    }
+  },
+  "film": {
+    "titre": "Life at Collège Moderne Kasséré",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "To line up : se mettre en rang devant la classe.",
+      "To be late est le contraire de to be on time.",
+      "To go up : passer en classe supérieure. To stay down : redoubler.",
+      "Présent continu : sujet + am, is, are + verbe en -ing.",
+      "Question : BE passe devant le sujet. Are you learning English?",
+      "Pour demander la permission : Can I… ? ou May I… ?",
+      "May est plus poli. Pour refuser : No, you may not."
+    ]
+  }
+}

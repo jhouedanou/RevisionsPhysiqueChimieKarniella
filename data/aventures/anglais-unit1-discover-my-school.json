@@ -1,0 +1,155 @@
+{
+  "titre": "Yao est perdu",
+  "icone": "🏫",
+  "decor": "ecole",
+  "enseigne": "COLLÈGE DE BOUAKÉ",
+  "personnages": {
+    "g": "Yao, le nouvel élève",
+    "d": "Mrs Koné, la professeure",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Perdu dans l'école",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je suis nouveau. Je suis perdu !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Mrs Koné aide ceux qui parlent anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Yao a faim. Où mange-t-on à l'école ?",
+          "choix": [
+            "A staff room",
+            "A canteen",
+            "A gate"
+          ],
+          "bonne": 1,
+          "faux": "Non. Là, on ne mange pas.",
+          "juste": "Oui ! On mange à la cantine.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Hello, Yao ! Tu apprends vite."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les lieux de l'école !"
+      }
+    },
+    "tab2": {
+      "titre": "La question polie",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je cherche le portail. Comment demander ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Choisis la question polie.",
+          "choix": [
+            "Can you tell me where is the gate?",
+            "Can you tell me where the gate is?"
+          ],
+          "bonne": 1,
+          "faux": "Regarde bien la place de « is ».",
+          "juste": "Oui ! « is » passe à la fin.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "It's downstairs. C'est au rez-de-chaussée."
+        },
+        {
+          "qui": "aya",
+          "texte": "Les prépositions de lieu sont juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais demander mon chemin !"
+      }
+    },
+    "dire": {
+      "titre": "À voix haute",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je n'ose pas parler anglais tout haut."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, sans te presser."
+        },
+        {
+          "qui": "d",
+          "texte": "Je t'écoute, Yao. Vas-y !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai parlé anglais tout haut !"
+      }
+    },
+    "tab3": {
+      "titre": "La visite de l'école",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mrs Koné me fait visiter toute l'école.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice est une salle à trouver."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je ne me perds plus !"
+      }
+    },
+    "tab4": {
+      "titre": "Yao devient guide",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je guide les nouveaux élèves !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et Yao sera prêt."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Well done ! Yao est un vrai guide."
+      }
+    }
+  },
+  "film": {
+    "titre": "Discover my school",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "A gate, c'est le grand portail de l'école.",
+      "A staff room, c'est la salle des professeurs.",
+      "A library : on y emprunte des livres.",
+      "A canteen : on y mange à l'école.",
+      "A grammar school va de la 6e à la 3e.",
+      "Question polie : Can you tell me where the library is?",
+      "Upstairs, c'est à l'étage. Downstairs, c'est au rez-de-chaussée."
+    ]
+  }
+}

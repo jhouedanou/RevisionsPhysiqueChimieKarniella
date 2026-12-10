@@ -1,0 +1,236 @@
+{
+  "titre": "Le trésor sous la terre",
+  "icone": "🏺",
+  "decor": "village",
+  "enseigne": "CHANTIER DE FOUILLES",
+  "personnages": {
+    "g": "Koffi, un jeune garçon",
+    "d": "Mme Kouassi, l'historienne",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Un morceau de poterie",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai trouvé un vieux pot cassé au champ !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Montre ! Je suis historienne. C'est très ancien."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton cahier parle des premiers habitants. Lis-le."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu as lu ton cahier. Menons l'enquête !"
+      }
+    },
+    "tab1": {
+      "titre": "Les traces du passé",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Qui a fabriqué ce pot ? Aucun livre ne le dit."
+        },
+        {
+          "qui": "d",
+          "texte": "Sans livres, je cherche des traces."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ce morceau de poterie est quelle trace ?",
+          "choix": [
+            "Une trace orale",
+            "Une trace matérielle"
+          ],
+          "bonne": 1,
+          "faux": "Non. Une trace orale se raconte.",
+          "juste": "Oui ! C'est un objet trouvé dans le sol.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Les traditions, elles, sont des traces orales."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je reconnais les deux sortes de traces."
+      }
+    },
+    "tab2": {
+      "titre": "Quatre groupes « proto »",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Les premiers habitants forment quatre grands groupes."
+        },
+        {
+          "qui": "g",
+          "texte": "Protokrou, Protoakan… Quels drôles de noms !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que veut dire « proto » ?",
+          "choix": [
+            "Petit",
+            "Premier",
+            "Dernier"
+          ],
+          "bonne": 1,
+          "faux": "Non. Pense aux plus anciens de chaque groupe.",
+          "juste": "Oui ! « Proto » veut dire « premier ».",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Chaque groupe a sa zone sur la carte."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais placer les quatre groupes."
+      }
+    },
+    "tab3": {
+      "titre": "Les petits hommes mystérieux",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma grand-mère parle de petits génies de brousse."
+        },
+        {
+          "qui": "d",
+          "texte": "Ce sont les Pygmées, ou Négrilles."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment connaît-on les Pygmées d'ici ?",
+          "choix": [
+            "Par leurs livres",
+            "Par leurs poteries",
+            "Par les légendes"
+          ],
+          "bonne": 2,
+          "faux": "Non. Personne n'a trouvé leur trace.",
+          "juste": "Oui ! Les traditions orales parlent d'eux.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Chaque peuple leur donne un nom."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Les Pygmées seraient les plus anciens."
+      }
+    },
+    "tab4": {
+      "titre": "La vie au village",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et comment vivaient les premiers habitants ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Ils chassaient, pêchaient, cueillaient et cultivaient."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ils sont animistes. Qui honorent-ils ?",
+          "choix": [
+            "Les ancêtres et les génies",
+            "Le roi seulement"
+          ],
+          "bonne": 0,
+          "faux": "Non. Pense à la forêt, à l'eau, à la terre.",
+          "juste": "Oui ! C'est leur religion : l'animisme.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Au village, le chef décide avec les anciens."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Politique, économique, sociale, religieuse : j'ai tout !"
+      }
+    },
+    "tab5": {
+      "titre": "Le carnet d'enquête",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "L'enquête avance. Notons l'essentiel."
+        },
+        {
+          "qui": "aya",
+          "texte": "Un peuple autochtone, c'est un peuple…",
+          "choix": [
+            "venu d'ailleurs",
+            "ici depuis toujours"
+          ],
+          "bonne": 1,
+          "faux": "Non. Un autochtone n'a pas migré.",
+          "juste": "Oui ! Il habite le pays depuis toujours.",
+          "etat": "action"
+        },
+        {
+          "qui": "g",
+          "texte": "Mon pot vient de très loin dans le temps !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon carnet est plein. Bravo !"
+      }
+    },
+    "tab6": {
+      "titre": "Le musée du village",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux montrer mon pot à tout le village."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et le musée ouvrira."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le musée est ouvert. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "L'enquête de Koffi",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "On connaît les premiers habitants par des traces orales et matérielles.",
+      "Ils forment quatre groupes : Protoakan, Protokrou, Protomandé et Protogur.",
+      "« Proto » veut dire « premier » ou « antérieur à ».",
+      "Les Protoakan sont au centre et à l'est, les Protokrou à l'ouest.",
+      "Les Protomandé sont au nord-ouest, les Protogur au nord.",
+      "Ils sont autochtones et animistes.",
+      "Les Pygmées ou Négrilles sont connus par les légendes.",
+      "Les Gban, de petite taille, vivent au centre-ouest."
+    ]
+  }
+}
