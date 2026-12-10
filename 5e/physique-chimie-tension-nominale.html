@@ -154,10 +154,19 @@
       </tbody>
     </table>
 
-    <figure class="schema">
-      <svg viewBox="0 0 320 170" role="img" aria-label="Une pile plate et une lampe avec leurs inscriptions"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="50" width="110" height="70" rx="6"/><path d="M50 50 V30 h8 M95 50 V24 h8"/><path d="M230 112 C205 98 205 52 240 46 C275 52 275 98 250 112 Z"/><rect x="228" y="112" width="24" height="18" rx="2"/><path d="M228 118 h24 M228 124 h24 M236 130 l4 6 l4 -6"/><path d="M234 112 V88 l6 -8 l6 8 V112" stroke-width="1.5"/></g><text x="75" y="92" font-size="16" font-weight="700" text-anchor="middle">4,5 V</text><text x="40" y="30" font-size="14">+</text><text x="108" y="24" font-size="16">−</text><text x="262" y="126" font-size="13" font-weight="700" style="fill:var(--rose)">3,5 V</text><text x="75" y="145" font-size="12" text-anchor="middle">pile = générateur</text><text x="75" y="161" font-size="11" text-anchor="middle">tension d'alimentation</text><text x="240" y="152" font-size="12" text-anchor="middle">lampe = récepteur</text><text x="240" y="167" font-size="11" text-anchor="middle">tension d'usage</text></svg>
-      <figcaption>Les inscriptions : 4,5 V sur la pile, 3,5 V sur la lampe.</figcaption>
-    </figure>
+    <h3>🕹️ Légende la pile et la lampe</h3>
+    <div class="schema-interactif" data-schema="legende"
+         data-points="36,68 196,70 114,87 304,102"
+         data-pourquoi="L'inscription en volts (V) est la tension nominale. Sur la pile, c'est la tension d'alimentation. Sur la lampe, c'est la tension d'usage.">
+      <svg viewBox="0 0 320 170" role="img" aria-label="Une pile plate et une lampe avec leurs inscriptions. Quatre numéros."><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="50" width="110" height="70" rx="6"/><path d="M50 50 V30 h8 M95 50 V24 h8"/><path d="M230 112 C205 98 205 52 240 46 C275 52 275 98 250 112 Z"/><rect x="228" y="112" width="24" height="18" rx="2"/><path d="M228 118 h24 M228 124 h24 M236 130 l4 6 l4 -6"/><path d="M234 112 V88 l6 -8 l6 8 V112" stroke-width="1.5"/></g><text x="75" y="92" font-size="16" font-weight="700" text-anchor="middle">4,5 V</text><text x="40" y="30" font-size="14">+</text><text x="108" y="24" font-size="16">−</text><text x="262" y="126" font-size="13" font-weight="700" style="fill:var(--rose)">3,5 V</text><text x="75" y="145" font-size="12" text-anchor="middle" data-n="1">pile = générateur</text><text x="75" y="161" font-size="11" text-anchor="middle" data-n="3">tension d'alimentation</text><text x="240" y="152" font-size="12" text-anchor="middle" data-n="2">lampe = récepteur</text><text x="240" y="167" font-size="11" text-anchor="middle" data-n="4">tension d'usage</text></svg>
+      <ol>
+        <li data-pourquoi="Elle fournit l'énergie électrique.">la pile : le générateur</li>
+        <li data-pourquoi="Elle reçoit l'énergie et en fait de la lumière.">la lampe : le récepteur</li>
+        <li data-pourquoi="C'est la tension nominale de la pile : 4,5 V.">la tension d'alimentation</li>
+        <li data-pourquoi="C'est la tension nominale de la lampe : 3,5 V.">la tension d'usage</li>
+      </ol>
+      <p class="si-legende">Les inscriptions : 4,5 V sur la pile, 3,5 V sur la lampe.</p>
+    </div>
     <h3>1-2. Signification des inscriptions</h3>
     <div class="definition-box">
       <h4>📘 Le volt</h4>
@@ -213,6 +222,17 @@
       faiblement. Elle ne risque rien, mais elle éclaire mal.</p>
       <p style="text-align:center; font-size:18px;"><strong>U<sub>pile</sub> &lt; U<sub>nominale</sub> → sous-tension → éclat faible</strong></p>
     </div>
+
+    <h3>🕹️ Prévois l'éclat, étape par étape</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="Pour prévoir l'éclat, compare la tension de la pile à celle de la lampe. Plus petite : sous-tension.">
+      <ol>
+        <li data-image="🔋" data-pourquoi="C'est la tension qu'elle fournit.">Lis la tension de la pile : 1,5 V.</li>
+        <li data-image="💡" data-pourquoi="C'est la tension qu'il lui faut pour fonctionner normalement.">Lis la tension nominale de la lampe : 6 V.</li>
+        <li data-image="⚖️" data-pourquoi="La pile fournit moins que ce que la lampe demande.">Compare : 1,5 V est inférieur à 6 V.</li>
+        <li data-image="🔅" data-pourquoi="Elle ne risque rien, mais elle éclaire mal.">Sous-tension : la lampe brille faiblement.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -246,6 +266,21 @@
       <h4>⚠️ Danger</h4>
       <p>Ne branche jamais un appareil sur une tension plus grande que celle inscrite
       dessus. Un téléphone prévu pour 5 V, branché sur 220 V, est détruit.</p>
+    </div>
+
+    <h3>🕹️ Trie : sous-tension ou surtension ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Sous-tension : la lampe brille faiblement, sans danger. Surtension : elle brille trop fort, puis elle grille.">
+      <ul data-boite="Sous-tension" data-image="🔅">
+        <li data-pourquoi="Sa tension est inférieure à la tension nominale.">La pile fournit moins que la lampe demande.</li>
+        <li data-pourquoi="Elle ne reçoit pas assez de tension.">La lampe brille faiblement.</li>
+        <li data-pourquoi="Elle éclaire mal, mais elle ne grille pas.">La lampe ne risque rien.</li>
+      </ul>
+      <ul data-boite="Surtension" data-image="💥">
+        <li data-pourquoi="Sa tension est supérieure à la tension nominale.">La pile fournit beaucoup plus que la lampe demande.</li>
+        <li data-pourquoi="Elle reçoit trop de tension.">La lampe brille très fort un instant.</li>
+        <li data-pourquoi="La surtension détériore la lampe.">Le filament casse : la lampe grille.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -283,9 +318,9 @@
         <tr><th>Comparaison</th><th>Situation</th><th>Ce qu'on observe</th></tr>
       </thead>
       <tbody>
-        <tr><td>U<sub>pile</sub> &lt; U<sub>nominale</sub></td><td>Sous-tension</td><td>Éclat faible ou nul</td></tr>
-        <tr><td>U<sub>pile</sub> = U<sub>nominale</sub></td><td>Lampe adaptée</td><td>Éclat normal</td></tr>
-        <tr><td>U<sub>pile</sub> &gt; U<sub>nominale</sub></td><td>Surtension</td><td>Éclat très fort, puis la lampe grille</td></tr>
+        <tr><td>U<sub>pile</sub> &lt; U<sub>nominale</sub></td><td><strong>Sous-tension</strong></td><td>Éclat faible ou nul</td></tr>
+        <tr><td>U<sub>pile</sub> = U<sub>nominale</sub></td><td><strong>Lampe adaptée</strong></td><td>Éclat normal</td></tr>
+        <tr><td>U<sub>pile</sub> &gt; U<sub>nominale</sub></td><td><strong>Surtension</strong></td><td>Éclat très fort, puis la lampe grille</td></tr>
       </tbody>
     </table>
 
@@ -301,6 +336,23 @@
         <tr><td>Volt (V)</td><td>L'unité de la tension. Le voltmètre la mesure.</td></tr>
       </tbody>
     </table>
+
+    <h3>🕹️ Range les trois cas</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Compare les deux tensions. Plus petite : sous-tension. Égale : adaptée. Beaucoup plus grande : surtension.">
+      <ul data-boite="Sous-tension" data-image="🔅">
+        <li data-pourquoi="1,5 V est bien plus petit que 6 V.">Lampe de 6 V sur une pile de 1,5 V</li>
+        <li data-pourquoi="1,5 V est plus petit que 3,8 V.">Lampe de 3,8 V sur une pile de 1,5 V</li>
+      </ul>
+      <ul data-boite="Lampe adaptée" data-image="💡">
+        <li data-pourquoi="Les deux tensions sont égales.">Lampe de 4,5 V sur une pile de 4,5 V</li>
+      </ul>
+      <ul data-boite="Surtension" data-image="💥">
+        <li data-pourquoi="12 V est bien plus grand que 3,5 V.">Lampe de 3,5 V sur une pile de 12 V</li>
+        <li data-pourquoi="9 V est bien plus grand que 3,8 V.">Lampe de 3,8 V sur une pile de 9 V</li>
+        <li data-pourquoi="Il est détruit.">Téléphone de 5 V branché sur 220 V</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -321,6 +373,7 @@
 <script src="../js/schema-interactif.js" defer></script>
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

@@ -104,7 +104,8 @@ est dans la section « Écrire simple » ci-dessous.
   de la leçon. La question compte quand même comme une erreur. L'indice nomme
   le **sous-chapitre** où est la réponse (demandé le 29/11) : `js/cartes-lecon.js`
   cherche les mots clés de la bonne réponse dans la leçon. Un titre qui
-  donnerait la réponse n'est pas nommé : l'indice dit alors la partie. On peut
+  donnerait la réponse n'est pas nommé : l'indice dit alors la partie. Un
+  titre d'activité (« 🕹️ … ») n'est jamais nommé. On peut
   aussi l'écrire dans la question : `"indice": "Pense à la partie « 2. En dérivation »."`.
   Jamais la réponse dans l'indice. Les exercices font pareil : « Relis aussi
   « … » » s'ajoute à leur aide-mémoire. Après chaque réponse, juste ou fausse, « Question
@@ -200,6 +201,8 @@ Karniella tourne la page du doigt, avec les flèches ou avec les onglets.
   recherche, les pages s'affichent l'une sous l'autre.
 - Les pages des matières (`5e/<matiere>.html`, `js/chemin.js`) : 4 leçons par
   page ; le cahier s'ouvre sur la prochaine leçon à faire.
+- La boutique (`boutique.html`, `js/boutique.js`) : un rayon par page, un
+  onglet par rayon ; après un achat, elle reste sur la même page.
 - Une nouvelle liste longue devient un cahier (`KarniellaCahier.monter`),
   jamais une page de plus de 2 écrans sur téléphone.
 

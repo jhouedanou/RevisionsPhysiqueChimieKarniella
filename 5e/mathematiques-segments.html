@@ -183,8 +183,11 @@
       <strong>à égale distance</strong> de ses deux extrémités.</p>
     </div>
 
-    <figure class="schema">
-      <svg viewBox="0 0 320 90" role="img" aria-label="Figure : le segment [AB] et son milieu I. Les longueurs AI et IB sont codées par le même petit trait.">
+    <h3>🕹️ Nomme les parties du segment</h3>
+    <div class="schema-interactif" data-schema="legende" data-rayon="11"
+         data-points="30,16 160,16 290,16 225,16"
+         data-pourquoi="Un segment est caractérisé par ses deux extrémités, sa longueur et son milieu. Le milieu est sur le segment, à égale distance des extrémités.">
+      <svg viewBox="0 0 320 90" role="img" aria-label="Figure : le segment [AB] et son milieu I. Les longueurs AI et IB sont codées par le même petit trait. Un numéro au-dessus de A, de I, de B et d'un petit trait.">
         <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="30" y1="45" x2="290" y2="45"/>
           <!-- croix des points -->
@@ -201,8 +204,14 @@
           <text x="290" y="78">B</text>
         </g>
       </svg>
-      <figcaption>I est le milieu de [AB] : les petits traits identiques disent que <strong>AI = IB</strong>.</figcaption>
-    </figure>
+      <ol>
+        <li data-pourquoi="Le segment [AB] commence en A.">une extrémité : A</li>
+        <li data-pourquoi="Il est sur [AB], à égale distance de A et de B.">le milieu : I</li>
+        <li data-pourquoi="Le segment [AB] s'arrête en B.">l'autre extrémité : B</li>
+        <li data-pourquoi="Les petits traits identiques disent : même longueur.">le codage : AI = IB</li>
+      </ol>
+      <p class="si-legende">I est le milieu de [AB] : les petits traits identiques disent que <strong>AI = IB</strong>.</p>
+    </div>
 
     <h3>Le point sur le segment : AM + MB = AB</h3>
     <p>Si M est <strong>sur</strong> [AB], il coupe le segment en deux morceaux :
@@ -332,6 +341,18 @@
       <h4>🐴 Pour retenir le mot</h4>
       <p><strong>Média</strong>trice, comme <strong>médian</strong> : « au
       <strong>milieu</strong> ». Elle coupe le segment en son milieu, à angle droit.</p>
+    </div>
+
+    <h3>🕹️ Remets le tracé dans l'ordre</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="La médiatrice passe par le milieu du segment et lui est perpendiculaire. Il faut les deux à la fois.">
+      <ol>
+        <li data-image="📏" data-pourquoi="Tu connais ainsi la longueur du segment.">Mesure [AB] avec la règle graduée.</li>
+        <li data-image="➗" data-pourquoi="Le milieu est à égale distance de A et de B.">Divise par 2 et place le milieu I.</li>
+        <li data-image="📐" data-pourquoi="La médiatrice est perpendiculaire au segment.">Pose l'équerre sur [AB], l'angle droit sur I.</li>
+        <li data-image="✏️" data-pourquoi="La médiatrice passe par le milieu I.">Trace la droite par I, le long de l'équerre.</li>
+        <li data-image="🏷️" data-pourquoi="Le codage montre le milieu et l'angle droit.">Code : petits traits sur [AI] et [IB], carré en I.</li>
+      </ol>
     </div>
 
     <h3>2) Propriétés</h3>
@@ -486,6 +507,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

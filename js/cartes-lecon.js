@@ -831,8 +831,11 @@
         var numero = 0;
         parties.forEach(function (p) {
             if (p.quiz) { return; }
+            // Un titre d'activité (« 🕹️ Range… ») n'est jamais un indice : le
+            // texte qui le suit reste au sous-chapitre d'avant.
             var titres = Array.prototype.filter.call(p.section.querySelectorAll('h3'), function (h) {
-                return !h.closest('[class*="-box"], details, .exercice, .carte-passage, .section-quiz');
+                return !h.closest('[class*="-box"], details, .exercice, .carte-passage, .section-quiz') &&
+                    !/^\s*🕹/.test(h.textContent);
             });
             if (!titres.length) { return; }
             var sacs = titres.map(function () { return {}; });

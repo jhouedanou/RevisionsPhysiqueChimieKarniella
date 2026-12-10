@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/coquille.css">
 <script src="js/coquille.js"></script>
 <link rel="stylesheet" href="css/boutique.css">
+<link rel="stylesheet" href="css/cahier.css">
 <script src="js/xp.js"></script>
 <link rel="stylesheet" href="css/jeu.css">
 </head>
@@ -21,17 +22,16 @@
 
 <main class="boutique">
   <h1>La boutique</h1>
-  <p class="boutique-intro">Chaque bonne réponse à un quiz vaut <strong>10 XP</strong>, un sans-faute rapporte <strong>50 XP</strong> de plus. Dépense-les ici : 27 récompenses en 6 rayons.</p>
+  <p class="boutique-intro">Une bonne réponse au quiz : <strong>10 XP</strong>. Un sans-faute : <strong>50 XP</strong> en plus. Dépense tes XP ici.</p>
 
   <section class="solde" id="solde" aria-live="polite"></section>
-
-  <nav class="filtres" id="filtres" aria-label="Rayons de la boutique"></nav>
 
   <div class="articles" id="articles"></div>
 
   <p class="boutique-note" id="boutique-note" hidden></p>
 </main>
 
+<script src="js/cahier.js" defer></script>
 <script src="js/boutique.js" defer></script>
 <script src="js/chat-assistant.js" defer></script>
 <script src="js/inscrire-sw.js" defer></script>
