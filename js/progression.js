@@ -373,9 +373,11 @@
         var liste = page.etapesLues || (page.etapesLues = []);
         var change = false;
         if (liste.indexOf(etape) === -1) { liste.push(etape); change = true; }
-        if (!page.lue && (etapes || []).every(function (e) { return liste.indexOf(e) !== -1; })) {
-            page.lue = Date.now();
-            change = true;
+        if (etapes && etapes.length) {
+            var toutes = etapes.every(function (e) { return liste.indexOf(e) !== -1; });
+            if (toutes && !page.lue) { page.lue = Date.now(); change = true; }
+            // Une partie a été ajoutée à la leçon depuis : elle n'est plus lue en entier.
+            if (!toutes && page.lue) { delete page.lue; change = true; }
         }
         if (change) { ecrire(donnees); }
         return !!page.lue;
