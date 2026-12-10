@@ -1138,6 +1138,11 @@ html.cartes-ouvertes { overflow: hidden; }
     color: var(--encre);
     text-align: center;
 }
+/* Sur téléphone, dans une carte de leçon, la carte encadre déjà le schéma :
+   sans second cadre, le dessin gagne près de 30 px de large. */
+@media (max-width: 480px) {
+    .carte-lecon .schema { padding: 10px 0 6px; border: 0; }
+}
 .schema svg {
     display: block;
     width: 100%;
