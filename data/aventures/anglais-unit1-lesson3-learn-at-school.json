@@ -1,0 +1,235 @@
+{
+  "titre": "L'ami du Ghana",
+  "icone": "🗓️",
+  "decor": "ecole",
+  "enseigne": "COLLÈGE D'ABOBO",
+  "personnages": {
+    "g": "Adjoua, la déléguée",
+    "d": "Kwame, l'élève du Ghana",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Kwame arrive",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Kwame vient du Ghana. Il parle anglais !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Je dois lui montrer notre emploi du temps."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment dit-on « un emploi du temps » ?",
+          "choix": [
+            "A free period",
+            "A school timetable",
+            "A drawing lesson"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ce mot est un moment de la semaine.",
+          "juste": "Oui ! A school timetable, le programme de l'école.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Hello ! Thank you, Adjoua."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les matières en anglais !"
+      }
+    },
+    "tab2": {
+      "titre": "Tu aimes l'espagnol ?",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Kwame trouve l'espagnol amusant. Il veut le dire."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase est bien construite ?",
+          "choix": [
+            "I find Spanish fun.",
+            "I think Spanish fun."
+          ],
+          "bonne": 0,
+          "faux": "Avec think, il faut is ou are.",
+          "juste": "Oui ! Avec find, pas de « is ».",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "I find Spanish fun !",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu vas apprendre à donner ton avis."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais demander et donner un avis !"
+      }
+    },
+    "tab3": {
+      "titre": "Les notes de Kwame",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Kwame a toujours de bonnes notes en dessin."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment le dit-il ?",
+          "choix": [
+            "I'm good in drawing.",
+            "I'm good at drawing."
+          ],
+          "bonne": 1,
+          "faux": "Regarde le petit mot après good.",
+          "juste": "Oui ! On dit good at, jamais good in.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "A mark, c'est une note. Comme 13 sur 20."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je parle des notes en anglais !"
+      }
+    },
+    "tab4": {
+      "titre": "À quelle heure ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Adjoua, les cours commencent quand ?"
+        },
+        {
+          "qui": "g",
+          "texte": "À 7 h 30. Mais quel petit mot choisir ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Choisis le bon début.",
+          "choix": [
+            "at 7:30",
+            "in 7:30"
+          ],
+          "bonne": 0,
+          "faux": "Ce mot va avec le matin ou le soir.",
+          "juste": "Oui ! At + une heure précise.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "From, to, in, at : chacun a son rôle."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais dire quand on a cours !"
+      }
+    },
+    "tab7": {
+      "titre": "Le livre de Kwame",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Kwame ouvre son livre, pages 32 et 33."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis les réponses, puis complète le dialogue."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Good job, my friends !"
+      }
+    },
+    "dire": {
+      "titre": "Parle avec Kwame",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Adjoua, parle-moi en anglais !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro. Kwame écoute."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "I understand ! Je comprends tout."
+      }
+    },
+    "tab5": {
+      "titre": "L'emploi du temps complet",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste tout l'emploi du temps à expliquer.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice remplit une case du lundi."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "L'emploi du temps est prêt !"
+      }
+    },
+    "tab6": {
+      "titre": "Le premier jour de Kwame",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, Kwame vient seul en cours."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et il trouvera sa salle."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Thank you ! Je ne suis plus perdu."
+      }
+    }
+  },
+  "film": {
+    "titre": "What do you learn at school?",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "A school timetable, c'est l'emploi du temps.",
+      "A free period, c'est un temps libre, une pause.",
+      "Pour demander un avis : How do you find English?",
+      "On répond : I find English easy. I think English is easy.",
+      "To be good at : avoir de bonnes notes dans une matière.",
+      "From 9:20 to 10:15 : le début et la fin.",
+      "In the morning pour un moment, at 7:30 pour une heure."
+    ]
+  }
+}

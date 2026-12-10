@@ -1,0 +1,236 @@
+{
+  "titre": "Le cyber trop lent",
+  "icone": "⚡",
+  "decor": "salle",
+  "enseigne": "CYBER IBRAHIM",
+  "personnages": {
+    "g": "Tonton Ibrahim, le gérant",
+    "d": "Mariam, la technicienne",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Les clients s'en vont",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes ordinateurs sont trop lents ! Les clients partent.",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "J'ouvre l'unité centrale. On va chercher la panne.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella connaît les trois pièces. Elle a son cahier."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis-le d'abord. Il est juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bien lu ! On ouvre la machine."
+      }
+    },
+    "tab1": {
+      "titre": "Le cerveau de la machine",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Voici le processeur. Il traite toutes les commandes."
+        },
+        {
+          "qui": "g",
+          "texte": "J'en ai deux en stock. Lequel choisir ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel processeur est le plus rapide ?",
+          "choix": [
+            "1 GHz",
+            "4 GHz"
+          ],
+          "bonne": 1,
+          "faux": "Plus la fréquence est grande, plus il est…",
+          "juste": "La plus grande fréquence : le plus rapide.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "La fréquence se compte en hertz."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le nouveau processeur est posé. Ça va plus vite !"
+      }
+    },
+    "tab2": {
+      "titre": "La table de travail",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Avec dix applications ouvertes, tout ralentit encore."
+        },
+        {
+          "qui": "d",
+          "texte": "Il manque de la RAM, la mémoire de travail."
+        },
+        {
+          "qui": "aya",
+          "texte": "La RAM ressemble à…",
+          "choix": [
+            "une table de travail",
+            "une armoire"
+          ],
+          "bonne": 0,
+          "faux": "Là, on range pour garder. Cherche l'autre image.",
+          "juste": "On y pose les applications ouvertes.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Plus il y a de RAM, moins l'ordinateur ralentit."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "J'ajoute de la RAM. Tout s'ouvre vite !"
+      }
+    },
+    "tab3": {
+      "titre": "L'armoire de la machine",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le soir, j'éteins tout. Les fichiers disparaissent ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Non. Une pièce garde tout, même éteinte."
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui garde les fichiers, ordinateur éteint ?",
+          "choix": [
+            "La RAM",
+            "Le disque dur"
+          ],
+          "bonne": 1,
+          "faux": "Cette mémoire s'efface quand on éteint.",
+          "juste": "C'est la mémoire de stockage : il garde tout.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "La RAM pour travailler, le disque dur pour ranger."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mes fichiers sont à l'abri. Ouf !"
+      }
+    },
+    "tab6": {
+      "titre": "Go, Mo, Ko",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je lis « 2 Go » sur la boîte. Et en Mo ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Il faut convertir. Le Mo est plus petit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Pour passer des Go aux Mo, on…",
+          "choix": [
+            "divise par 1 024",
+            "multiplie par 1 024"
+          ],
+          "bonne": 1,
+          "faux": "Le Mo est plus petit : il en faut plus.",
+          "juste": "Vers une unité plus petite, on multiplie.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "2 Go = 2 × 1 024 Mo."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tu sais lire les boîtes. L'écran s'allume !"
+      }
+    },
+    "tab4": {
+      "titre": "Les autres postes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste cinq ordinateurs à réparer."
+        },
+        {
+          "qui": "d",
+          "texte": "Un exercice par poste. Karniella, tu nous aides ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tous les postes sont rapides. Merci !",
+        "etat": "joie"
+      }
+    },
+    "tab5": {
+      "titre": "La réouverture",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le cyber rouvre. Les clients posent des questions !"
+        },
+        {
+          "qui": "d",
+          "texte": "Karniella, réponds avec nous."
+        },
+        {
+          "qui": "aya",
+          "texte": "Processeur, RAM, disque dur : tu sais tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le cyber est plein. Quelle belle journée !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le cyber trop lent",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Le processeur traite toutes les commandes de l'utilisateur.",
+      "Sa fréquence s'exprime en hertz. Plus elle est grande, plus il est rapide.",
+      "La RAM est la mémoire de travail. Elle s'efface à l'arrêt.",
+      "Le disque dur est la mémoire de stockage. Il garde tout.",
+      "Dans l'ordre : bit, octet, Ko, Mo, Go, To.",
+      "1 octet vaut 8 bits. Chaque marche suivante vaut 1 024.",
+      "Vers une unité plus petite, on multiplie. Vers une plus grande, on divise."
+    ]
+  }
+}

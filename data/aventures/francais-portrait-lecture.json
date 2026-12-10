@@ -1,0 +1,171 @@
+{
+  "titre": "Le colis de Tante Affoué",
+  "icone": "📦",
+  "decor": "quartier",
+  "enseigne": "MARCHÉ D'ADJAMÉ",
+  "personnages": {
+    "g": "Ibrahim, le livreur",
+    "d": "Tante Affoué",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Qui est-elle ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un colis pour Tante Affoué ! Mais qui est-ce ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu as son portrait. Lisons-le ensemble."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel indice se voit de loin ?",
+          "choix": [
+            "Elle est patiente.",
+            "Elle est grande et mince."
+          ],
+          "bonne": 1,
+          "faux": "Ça, c'est son caractère. On ne le voit pas.",
+          "juste": "Oui ! C'est son portrait physique.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le portrait moral, lui, dit son caractère."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je cherche une femme grande et mince."
+      }
+    },
+    "tab2": {
+      "titre": "Les mots du portrait",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le texte dit : « généreuse ». Je ne comprends pas."
+        },
+        {
+          "qui": "aya",
+          "texte": "« Généreuse », ça veut dire…",
+          "choix": [
+            "qui donne facilement",
+            "qui sait attendre"
+          ],
+          "bonne": 0,
+          "faux": "Ça, c'est le sens de « patiente ».",
+          "juste": "Oui ! Elle donne facilement.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Tiens, mon fils, prends une orange !",
+          "etat": "salue"
+        },
+        {
+          "qui": "g",
+          "texte": "Elle donne facilement… C'est peut-être elle !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends tous les mots du portrait."
+      }
+    },
+    "tab3": {
+      "titre": "Les outils du portrait",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux être sûr. Je relis le texte."
+        },
+        {
+          "qui": "aya",
+          "texte": "Un portrait emploie des verbes d'état."
+        },
+        {
+          "qui": "aya",
+          "texte": "Où est le verbe d'état ?",
+          "choix": [
+            "Elle parle au marché.",
+            "Elle semble calme."
+          ],
+          "bonne": 1,
+          "faux": "Ici, elle fait une action.",
+          "juste": "Oui ! « Sembler » la relie à une qualité.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Oui, c'est moi, Tante Affoué !",
+          "etat": "action"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Colis livré ! Tout le quartier l'aime."
+      }
+    },
+    "tab4": {
+      "titre": "D'autres colis",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai d'autres colis, et d'autres portraits à lire."
+        },
+        {
+          "qui": "d",
+          "texte": "Je range mon étal. Bon courage !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Les exercices t'entraînent."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Avec toi, je trouve tout le monde."
+      }
+    },
+    "tab5": {
+      "titre": "La dernière livraison",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Dernier colis de la journée !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour aider Ibrahim."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est livré. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Lire un portrait",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Exploiter un texte, c'est étudier ses mots et ses outils.",
+      "Le portrait physique montre ce qu'on voit : taille, visage, cheveux.",
+      "Le portrait moral montre le caractère : qualités et défauts.",
+      "L'adjectif qualificatif dit comment est le personnage.",
+      "Les verbes d'état : être, sembler, paraître, avoir l'air.",
+      "Le portrait est souvent au présent."
+    ]
+  }
+}

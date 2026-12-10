@@ -1,0 +1,185 @@
+{
+  "titre": "La montre de Bintou",
+  "icone": "⏰",
+  "decor": "ecole",
+  "enseigne": "COLLÈGE DE YOPOUGON",
+  "personnages": {
+    "g": "Bintou, une élève",
+    "d": "Miss Akua, la professeure",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Quelle heure est-il ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma montre est cassée, et le cours commence !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Miss Akua donne l'heure, mais en anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Il est 6 h 50. Que dit Miss Akua ?",
+          "choix": [
+            "It's ten to seven.",
+            "It's ten to six."
+          ],
+          "bonne": 0,
+          "faux": "Avec to, on dit l'heure qui arrive.",
+          "juste": "Oui ! Sept heures arrivent : ten to seven.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Hello, Bintou ! Tu es à l'heure."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais lire l'heure en anglais !"
+      }
+    },
+    "tab2": {
+      "titre": "La journée de Bintou",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Bintou, parle-moi de ta sœur."
+        },
+        {
+          "qui": "g",
+          "texte": "Elle veut savoir quand ma sœur se lève."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle question pose Miss Akua ?",
+          "choix": [
+            "What time do she get up?",
+            "What time does she get up?"
+          ],
+          "bonne": 1,
+          "faux": "Avec she, le petit mot change.",
+          "juste": "Oui ! Avec she, on écrit does.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu vas raconter toute ta journée."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je raconte ma journée en anglais !"
+      }
+    },
+    "session3": {
+      "titre": "Dépêche-toi !",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Time is money, Bintou !"
+        },
+        {
+          "qui": "g",
+          "texte": "De l'argent ? Je ne comprends pas.",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que veut dire Miss Akua ?",
+          "choix": [
+            "Il ne faut pas perdre son temps.",
+            "Il faut acheter une montre."
+          ],
+          "bonne": 0,
+          "faux": "Non. Relis le titre de la leçon.",
+          "juste": "Oui ! Le temps est précieux.",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis le dialogue d'Awa et Koffi."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends le titre de la leçon !"
+      }
+    },
+    "dire": {
+      "titre": "L'heure à voix haute",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Bintou, dis-moi l'heure en anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, bien fort."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Perfect ! Tu dis l'heure très bien."
+      }
+    },
+    "tab3": {
+      "titre": "La montre se répare",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je répare ma montre, pièce par pièce.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice remet une aiguille en place."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tic, tac ! Ma montre marche."
+      }
+    },
+    "tab4": {
+      "titre": "À l'heure tous les jours",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je veux arriver la première."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et Bintou sera à l'heure."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Well done ! Bintou est toujours à l'heure."
+      }
+    }
+  },
+  "film": {
+    "titre": "Time is money",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "What time is it? Quelle heure est-il ?",
+      "A quarter, c'est le quart. Half, c'est la demie.",
+      "On dit les minutes d'abord : ten past seven.",
+      "Après la demie, on dit to et l'heure qui arrive.",
+      "What time do you get up? I get up at six.",
+      "Avec he, she, it, le verbe prend un s : she gets up.",
+      "Time is money : il ne faut pas perdre son temps."
+    ]
+  }
+}

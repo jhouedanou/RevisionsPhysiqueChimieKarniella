@@ -1,0 +1,189 @@
+{
+  "titre": "Enquête à l'internat",
+  "icone": "🔎",
+  "decor": "quartier",
+  "enseigne": "INTERNAT DE BOUAKÉ",
+  "personnages": {
+    "g": "Koffi, élève de l'internat",
+    "d": "Mme Diabaté, l'infirmière",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Des élèves malades",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes camarades de l'internat sont malades !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Menons l'enquête ensemble, Koffi."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella a des indices. Lis d'abord ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. L'enquête commence !"
+      }
+    },
+    "tab1": {
+      "titre": "D'où viennent-ils ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il y a des moustiques partout dans la cour.",
+          "etat": "fige"
+        },
+        {
+          "qui": "d",
+          "texte": "Cherchons où ils naissent."
+        },
+        {
+          "qui": "aya",
+          "texte": "Où la femelle pond-elle ses œufs ?",
+          "choix": [
+            "Dans l'eau qui coule",
+            "Dans l'eau qui ne coule pas"
+          ],
+          "bonne": 1,
+          "faux": "Non. Regarde les flaques et les vieux pneus.",
+          "juste": "Oui ! Flaques, vieux pneus, caniveaux bouchés.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "g",
+          "texte": "Et les ordures bouchent les caniveaux !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Premier indice : l'eau stagnante."
+      }
+    },
+    "tab2": {
+      "titre": "Pourquoi la fièvre ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mais pourquoi mes camarades ont-ils de la fièvre ?"
+        },
+        {
+          "qui": "d",
+          "texte": "En piquant, le moustique peut transmettre une maladie."
+        },
+        {
+          "qui": "aya",
+          "texte": "L'anophèle transmet quelle maladie ?",
+          "choix": [
+            "Le paludisme",
+            "La dengue"
+          ],
+          "bonne": 0,
+          "faux": "Non. Celle-là vient de l'aedes.",
+          "juste": "Oui ! Fièvre, frissons, maux de tête.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Avec de la fièvre, on va au centre de santé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Deuxième indice : le paludisme."
+      }
+    },
+    "tab3": {
+      "titre": "Le rapport de Koffi",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'écris mon rapport pour le directeur."
+        },
+        {
+          "qui": "aya",
+          "texte": "Une opération de salubrité, c'est…",
+          "choix": [
+            "une visite du médecin",
+            "un grand nettoyage"
+          ],
+          "bonne": 1,
+          "faux": "Non. Salubrité veut dire propreté.",
+          "juste": "Oui ! On rend le lieu propre.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Moins d'eau stagnante, moins de moustiques."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon rapport dit tout l'essentiel."
+      }
+    },
+    "tab4": {
+      "titre": "Les preuves",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le directeur veut des preuves."
+        },
+        {
+          "qui": "d",
+          "texte": "Je note tout dans mon carnet.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice est une preuve."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon rapport est complet !"
+      }
+    },
+    "tab5": {
+      "titre": "Enquête bouclée",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je présente l'enquête à tout l'internat."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour boucler l'enquête."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Enquête terminée. L'internat va nettoyer !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Pourquoi tant de moustiques ?",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La prolifération, c'est quand les moustiques deviennent très nombreux.",
+      "La femelle pond dans l'eau qui ne coule pas.",
+      "Eaux stagnantes, ordures, herbes hautes, chaleur : tout cela les aide.",
+      "Les moustiques gênent : piqûres, bruit, mauvais sommeil.",
+      "L'anophèle femelle transmet le paludisme.",
+      "Fièvre, frissons, maux de tête : va au centre de santé.",
+      "Beaucoup de malades : des absents à l'école et au travail."
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "titre": "Une place pour Aminata",
+  "icone": "🌍",
+  "decor": "classe",
+  "enseigne": "CLASSE DE 5e B",
+  "personnages": {
+    "g": "Aminata, une nouvelle élève",
+    "d": "M. Koné, le professeur",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Des droits pour tous",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je suis nouvelle. On me refuse au club.",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Ce n'est pas juste. Parlons des droits de l'homme."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quand a-t-on ses droits de l'homme ?",
+          "choix": [
+            "Dès la naissance",
+            "À 18 ans",
+            "Quand on travaille bien"
+          ],
+          "bonne": 0,
+          "faux": "Non. On n'attend pas pour avoir ses droits.",
+          "juste": "Oui ! Tout être humain les a en naissant.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "J'écris au tableau : libres et égaux."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai des droits, comme tout être humain."
+      }
+    },
+    "tab2": {
+      "titre": "Les cinq principes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Les droits ont cinq règles de base : les principes."
+        },
+        {
+          "qui": "g",
+          "texte": "On me refuse parce que je parle sénoufo."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel principe n'est pas respecté ?",
+          "choix": [
+            "L'indivisibilité",
+            "L'égalité et la non-discrimination"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ce principe dit que les droits forment un tout.",
+          "juste": "Oui ! On ne refuse personne pour sa langue.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Aminata, tu entres au club aujourd'hui !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les cinq principes. Et j'ai ma place !"
+      }
+    },
+    "tab3": {
+      "titre": "L'affiche du club",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le club prépare une affiche sur les principes."
+        },
+        {
+          "qui": "d",
+          "texte": "J'écris, j'efface, je corrige. Aidez-moi !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi. Chaque exercice complète l'affiche."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "L'affiche est belle. Merci !"
+      }
+    },
+    "tab4": {
+      "titre": "La journée des droits",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le 10 décembre, on présente l'affiche."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et l'école applaudira."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toute l'école applaudit. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "L'affiche d'Aminata",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Les droits de l'homme : toute personne les a dès sa naissance.",
+      "La DUDH a été adoptée par l'ONU le 10 décembre 1948.",
+      "L'universalité : les droits sont les mêmes pour tous.",
+      "L'inaliénabilité : personne ne peut t'enlever tes droits.",
+      "L'indivisibilité : les droits forment un tout.",
+      "L'interdépendance : les droits dépendent les uns des autres.",
+      "L'égalité et la non-discrimination : tout le monde a les mêmes droits."
+    ]
+  }
+}

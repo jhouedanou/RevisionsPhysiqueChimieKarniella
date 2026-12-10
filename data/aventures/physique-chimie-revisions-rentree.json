@@ -1,0 +1,146 @@
+{
+  "titre": "La rentrée de Kouadio",
+  "icone": "🎒",
+  "decor": "labo",
+  "enseigne": "LABO DU COLLÈGE",
+  "personnages": {
+    "g": "Kouadio, le petit cousin",
+    "d": "Mme Bamba, la professeure",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "La lampe éteinte",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, c'est la rentrée. J'ai tout oublié !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Commençons par ma lampe. Elle est éteinte.",
+          "etat": "fige"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que faire pour que la lampe s'allume ?",
+          "choix": [
+            "Ouvrir le circuit",
+            "Fermer le circuit"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ouvert veut dire coupé.",
+          "juste": "Oui ! La boucle est complète : le courant circule.",
+          "etat": "action"
+        },
+        {
+          "qui": "g",
+          "texte": "Pile, lampe, interrupteur, fils : je m'en souviens !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le circuit, c'est revenu !"
+      }
+    },
+    "tab2": {
+      "titre": "Le glaçon de Mme Bamba",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et les trois états de la matière ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde ce glaçon dans ma main."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans quel état est le glaçon ?",
+          "choix": [
+            "Solide",
+            "Liquide",
+            "Gazeux"
+          ],
+          "bonne": 0,
+          "faux": "Non. Le glaçon garde sa forme.",
+          "juste": "Oui ! Il a une forme propre.",
+          "etat": "joie"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réchauffé, il redevient liquide. C'est la même matière."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Solide, liquide, gazeux : je les connais !"
+      }
+    },
+    "tabC": {
+      "titre": "Le sucre caché",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon sucre a disparu dans l'eau !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "A-t-il vraiment disparu ?",
+          "choix": [
+            "Oui, il a disparu.",
+            "Non, il se dissout."
+          ],
+          "bonne": 1,
+          "faux": "Non. Goûte l'eau : elle est sucrée.",
+          "juste": "Oui ! Il est là, trop petit pour l'œil.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "L'eau sucrée est un mélange homogène."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le sucre se dissout. Je ne l'oublierai plus !"
+      }
+    },
+    "tab3": {
+      "titre": "Prêt pour la rentrée",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je me sens prêt pour la rentrée !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour le vérifier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est revenu. Bonne rentrée, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Mes révisions de rentrée",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un circuit simple : un générateur, un récepteur, des fils, parfois un interrupteur.",
+      "Circuit ouvert : le courant ne circule pas, la lampe est éteinte.",
+      "Circuit fermé : le courant circule, la lampe s'allume.",
+      "La matière a trois états : solide, liquide et gazeux.",
+      "L'eau et la glace sont la même matière.",
+      "Dans l'eau, le sucre se dissout : il ne disparaît pas.",
+      "L'eau sucrée est un mélange homogène."
+    ]
+  }
+}

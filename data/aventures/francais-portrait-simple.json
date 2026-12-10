@@ -1,0 +1,193 @@
+{
+  "titre": "Le portrait sans photo",
+  "icone": "📸",
+  "decor": "labo",
+  "enseigne": "STUDIO FATOU",
+  "personnages": {
+    "g": "Fatou, la photographe",
+    "d": "Papi Kouadio",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "L'appareil en panne",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon appareil photo est en panne !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Papi Kouadio attend son portrait pour ce soir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella peut faire son portrait avec des mots."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis d'abord ton cahier, juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Des mots à la place d'une photo. Bonne idée !"
+      }
+    },
+    "tab1": {
+      "titre": "Il ne bouge pas",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je suis assis. Je ne bouge plus !"
+        },
+        {
+          "qui": "g",
+          "texte": "Parfait. C'est un portrait simple, comme une photo."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase va dans son portrait simple ?",
+          "choix": [
+            "Il court vers le marché.",
+            "Il a une barbe blanche."
+          ],
+          "bonne": 1,
+          "faux": "Ici, il est en action. Papi ne bouge pas.",
+          "juste": "Oui ! On le décrit sans mouvement.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le physique d'abord. Puis le caractère : le portrait moral."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La lampe s'allume : le portrait commence !"
+      }
+    },
+    "tab2": {
+      "titre": "Les bons outils",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon texte est un peu triste. Papi sourit, pourtant !"
+        },
+        {
+          "qui": "d",
+          "texte": "Montre que tu admires mon sourire !",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase est exclamative ?",
+          "choix": [
+            "Quel beau sourire !",
+            "Qui est-ce ?"
+          ],
+          "bonne": 0,
+          "faux": "Cette phrase pose une question.",
+          "juste": "Oui ! Elle montre ton admiration.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Types de phrase, temps, expansions : ce sont tes outils."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Avec ces outils, le portrait brille."
+      }
+    },
+    "tab3": {
+      "titre": "Avant d'écrire",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un journal me demande un autre portrait.",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que fais-tu d'abord ?",
+          "choix": [
+            "Je rédige tout de suite.",
+            "Je comprends le sujet."
+          ],
+          "bonne": 1,
+          "faux": "Trop vite ! Tu risques le hors-sujet.",
+          "juste": "Oui ! Type d'écrit, thème, personnage.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Ensuite, tu notes tes informations au brouillon."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Sujet compris. La lampe reste allumée !"
+      }
+    },
+    "tab4": {
+      "titre": "La séance continue",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "D'autres clients attendent leur portrait."
+        },
+        {
+          "qui": "d",
+          "texte": "Je garde la pose. Prenez votre temps !"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi d'écrire. Les exercices t'attendent."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tes portraits sont très ressemblants."
+      }
+    },
+    "tab5": {
+      "titre": "L'exposition",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ce soir, j'expose tous nos portraits."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour ouvrir l'exposition."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Papi Kouadio adore son portrait. Bravo !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Écrire un portrait simple",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Le portrait est la description d'une personne.",
+      "Le portrait simple décrit un personnage qui n'est pas en mouvement.",
+      "Le portrait physique : taille, visage, cheveux, vêtements.",
+      "Le portrait moral : qualités, défauts, habitudes.",
+      "Mes outils : types de phrase, temps verbaux, expansions du nom.",
+      "D'abord, je comprends le sujet : type d'écrit, thème, personnage.",
+      "Puis je cherche des informations au brouillon."
+    ]
+  }
+}

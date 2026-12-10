@@ -1,0 +1,152 @@
+{
+  "titre": "Dimanche chez Mamie",
+  "icone": "🏡",
+  "decor": "village",
+  "enseigne": "VILLAGE D'AKOUPÉ",
+  "personnages": {
+    "g": "Mamie Akissi",
+    "d": "Kouadio, son petit-fils",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Qui vient dimanche ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Dimanche, toute la famille vient. Rien n'est prêt !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Ma nièce d'Accra parle seulement anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Kouadio est le fils de sa fille. C'est son…",
+          "choix": [
+            "nephew",
+            "grandson",
+            "niece"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ce mot va avec un frère ou une sœur.",
+          "juste": "Oui ! Grand + son : le petit-fils.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Mamie, je trace le chemin de ta maison !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais ma famille en anglais !"
+      }
+    },
+    "tab2": {
+      "titre": "Le programme de dimanche",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Kouadio va venir dimanche. Dis-le à ma nièce."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase est correcte ?",
+          "choix": [
+            "He going to come.",
+            "He is going to comes.",
+            "He is going to come."
+          ],
+          "bonne": 2,
+          "faux": "Il manque BE, ou le verbe a changé.",
+          "juste": "Oui ! is + going to + le verbe.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "I am going to cook rice, Mamie !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Be going to dit ce qu'on va faire bientôt."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais dire ce qu'on va faire !"
+      }
+    },
+    "dire": {
+      "titre": "L'appel à Accra",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'appelle ma nièce à Accra. Aide-moi !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, pour Mamie."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Elle a tout compris. Elle vient !"
+      }
+    },
+    "tab3": {
+      "titre": "On prépare la maison",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je range le salon, la cuisine, les chambres !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice prépare une pièce de la maison."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La maison est prête !"
+      }
+    },
+    "tab4": {
+      "titre": "Le grand dimanche",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Les voitures arrivent sur le chemin."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et la fête commence."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toute la famille est là. Merci !"
+      }
+    }
+  },
+  "film": {
+    "titre": "My family tree, Session 2",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "A grandson, c'est un petit-fils. A granddaughter, une petite-fille.",
+      "A nephew, c'est un neveu. A niece, c'est une nièce.",
+      "An only child n'a ni frère ni sœur.",
+      "A kitchen, c'est la cuisine. A bedroom, c'est la chambre.",
+      "Futur proche : sujet + am, is, are + going to + verbe.",
+      "Négatif : My brother isn't going to come tomorrow.",
+      "Question : Are you going to visit your uncle?"
+    ]
+  }
+}

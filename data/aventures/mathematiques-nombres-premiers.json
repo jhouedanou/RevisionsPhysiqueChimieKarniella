@@ -1,0 +1,141 @@
+{
+  "titre": "Les piles de briques",
+  "icone": "🧱",
+  "decor": "chantier",
+  "enseigne": "CHANTIER AFFOUÉ",
+  "personnages": {
+    "g": "Koffi, l'apprenti",
+    "d": "Tantie Affoué, la maçonne",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Des piles de cinq",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je dois ranger 23 briques. Je m'embrouille !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Fais des piles de 5 briques, Koffi."
+        },
+        {
+          "qui": "aya",
+          "texte": "23 briques, par piles de 5. Ça donne…",
+          "choix": [
+            "3 piles, reste 8",
+            "4 piles, reste 3"
+          ],
+          "bonne": 1,
+          "faux": "Le reste doit être plus petit que 5.",
+          "juste": "5 × 4 = 20. Il reste 3 briques.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "4 est le quotient. 3 est le reste."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Les briques sont rangées. Le mur monte !"
+      }
+    },
+    "tab2": {
+      "titre": "Les briques têtues",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Certains tas ne se partagent jamais bien."
+        },
+        {
+          "qui": "d",
+          "texte": "Ce sont les nombres premiers. Ils sont têtus."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel nombre est premier ?",
+          "choix": [
+            "9",
+            "13",
+            "15"
+          ],
+          "bonne": 1,
+          "faux": "Celui-là se divise par 3. Cherche encore.",
+          "juste": "13 a deux diviseurs : 1 et 13.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Un nombre premier a exactement deux diviseurs."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je reconnais les nombres premiers. Le toit est posé !"
+      }
+    },
+    "tab3": {
+      "titre": "Le carnet de Koffi",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tantie veut que je compte tout seul."
+        },
+        {
+          "qui": "d",
+          "texte": "Entraîne-toi avec Karniella. Voici des exercices."
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Vous comptez bien, tous les deux !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "Le dernier comptage",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le client arrive. Il veut le compte des briques."
+        },
+        {
+          "qui": "d",
+          "texte": "Karniella, réponds avec Koffi. Tu es prête."
+        },
+        {
+          "qui": "aya",
+          "texte": "Division, reste, nombres premiers : tu sais tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le compte est bon. La maison est finie !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "Les piles de briques",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La division euclidienne s'écrit a = b × q + r.",
+      "Le reste r est toujours plus petit que le diviseur b.",
+      "Si le reste est nul, a est un multiple de b.",
+      "Un nombre premier a exactement deux diviseurs : 1 et lui-même.",
+      "2, 3, 5, 7, 11 et 13 sont des nombres premiers.",
+      "Un nombre qui n'est pas premier se décompose en facteurs premiers."
+    ]
+  }
+}

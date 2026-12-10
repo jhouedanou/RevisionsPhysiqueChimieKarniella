@@ -1,0 +1,271 @@
+{
+  "titre": "Le toit de tonton Yao",
+  "icone": "📐",
+  "decor": "chantier",
+  "enseigne": "CHANTIER YAO",
+  "personnages": {
+    "g": "Tonton Yao, le maçon",
+    "d": "Awa, la charpentière",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le toit qui penche",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Aïe ! Mon toit penche. Les angles sont faux !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Je refais tout. Mais il me faut de l'aide.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella connaît les angles. Elle a son cahier."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis-le d'abord. Il est juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tu as lu le plan. Au travail !"
+      }
+    },
+    "tab1": {
+      "titre": "Deux poutres voisines",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je cloue deux poutres voisines sur le mur."
+        },
+        {
+          "qui": "g",
+          "texte": "Elles forment deux angles. Sont-ils adjacents ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Deux angles adjacents ont le même sommet et…",
+          "choix": [
+            "un côté commun",
+            "la même mesure"
+          ],
+          "bonne": 0,
+          "faux": "Non. La taille des angles ne compte pas.",
+          "juste": "Oui ! Et un angle de chaque côté.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Adjacent veut dire voisin. Comme deux parts de gâteau."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Les deux premières poutres tiennent. Merci !"
+      }
+    },
+    "tab2": {
+      "titre": "La poutre mal posée",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai posé une poutre sur l'autre. Regarde."
+        },
+        {
+          "qui": "d",
+          "texte": "Les deux angles se recouvrent. Hum…"
+        },
+        {
+          "qui": "aya",
+          "texte": "Ces deux angles sont-ils adjacents ?",
+          "choix": [
+            "Oui, adjacents",
+            "Non, pas adjacents"
+          ],
+          "bonne": 1,
+          "faux": "Regarde bien : sont-ils de part et d'autre ?",
+          "juste": "Bravo ! Il en faut un de chaque côté.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Un côté commun ne suffit pas. C'est le piège."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tu vois les pièges. La poutre est droite."
+      }
+    },
+    "tab5": {
+      "titre": "Le coin du mur",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Le coin du mur doit faire 90°."
+        },
+        {
+          "qui": "g",
+          "texte": "Ma cale fait 20°. Il en faut une autre."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel angle est complémentaire de 20° ?",
+          "choix": [
+            "160°",
+            "20°",
+            "70°"
+          ],
+          "bonne": 2,
+          "faux": "Complémentaires : la somme doit faire 90°.",
+          "juste": "20° + 70° = 90°. Le coin est droit !",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Complémentaires : 90°. Supplémentaires : 180°."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon mur est bien droit maintenant !"
+      }
+    },
+    "tab6": {
+      "titre": "Les poutres en croix",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je croise deux poutres, comme des ciseaux."
+        },
+        {
+          "qui": "g",
+          "texte": "Un angle mesure 50°. Et celui d'en face ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Combien mesure l'angle d'en face ?",
+          "choix": [
+            "50°",
+            "130°"
+          ],
+          "bonne": 0,
+          "faux": "Pense aux ciseaux : face à face, c'est pareil.",
+          "juste": "Opposés par le sommet : même mesure.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Deux droites qui se coupent : deux paires d'angles égaux."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "La croix est solide. Il reste le toit !"
+      }
+    },
+    "tab7": {
+      "titre": "Le triangle du toit",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le toit est un triangle. C'est le plus dur."
+        },
+        {
+          "qui": "d",
+          "texte": "En bas, deux angles de 40° chacun."
+        },
+        {
+          "qui": "aya",
+          "texte": "Combien mesure l'angle du haut ?",
+          "choix": [
+            "80°",
+            "100°",
+            "180°"
+          ],
+          "bonne": 1,
+          "faux": "Les trois angles ensemble font 180°.",
+          "juste": "40 + 40 = 80. Il reste 100°.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans un triangle, la somme des angles fait 180°."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le toit est posé ! Il ne penche plus."
+      }
+    },
+    "tab3": {
+      "titre": "On vérifie tout",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Le toit est posé. Je vérifie chaque angle."
+        },
+        {
+          "qui": "g",
+          "texte": "Aide-nous, Karniella. Un exercice par poutre !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tout est vérifié. Beau travail !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "La visite du chef",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le chef de chantier vient voir la maison !"
+        },
+        {
+          "qui": "d",
+          "texte": "Il va poser des questions sur les angles."
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu sais tout. Réponds calmement."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le chef dit bravo. La maison est prête !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le toit de tonton Yao",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Deux angles adjacents ont le même sommet et un côté commun.",
+      "Ils sont situés de part et d'autre de ce côté commun.",
+      "Deux angles complémentaires : la somme de leurs mesures fait 90°.",
+      "Deux angles supplémentaires : la somme de leurs mesures fait 180°.",
+      "Deux angles opposés par le sommet ont la même mesure.",
+      "Dans un triangle, la somme des trois angles fait 180°."
+    ]
+  }
+}
