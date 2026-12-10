@@ -2320,7 +2320,7 @@
         ],
         "correctAnswer": 2,
         "explanation": "1,5 V < 6 V : la tension est trop faible, la lampe est en sous-tension et brille faiblement.",
-        "notion": "2. Sous-tension"
+        "notion": "3. Surtension"
       },
       {
         "question": "Que fait une lampe en sous-tension ?",
@@ -4065,7 +4065,7 @@
         ],
         "correctAnswer": 3,
         "explanation": "Le même codage sur deux segments veut dire qu'ils ont la même longueur.",
-        "notion": "2. La médiatrice"
+        "notion": "1. Caractéristiques d'un segment"
       },
       {
         "question": "La médiatrice d'un segment est…",
@@ -4856,7 +4856,7 @@
         ],
         "correctAnswer": 0,
         "explanation": "Le moral, c'est qui est la personne : gentille, courageuse, bavarde…",
-        "notion": "2. Traitement de la situation"
+        "notion": "Définition"
       },
       {
         "question": "« Elle a les cheveux tressés » appartient au…",
@@ -7216,7 +7216,7 @@
         ],
         "correctAnswer": 1,
         "explanation": "Une pile à l'envers met les piles en opposition : 0 V.",
-        "notion": "2. Applications"
+        "notion": "3. En opposition"
       },
       {
         "question": "Combien de piles de 1,5 V faut-il associer en concordance pour obtenir 9 V ?",
@@ -9629,7 +9629,7 @@
         "notion": "2. Les outils de la langue"
       },
       {
-        "question": "« Samedi dernier, au marché d'Adjamé, j'ai vu Tantie Adjoua. » Dans quelle partie du portrait est cette phrase ?",
+        "question": "« Un samedi, au marché d'Adjamé, je remarquai Tantie Adjoua. » Dans quelle partie du portrait est cette phrase ?",
         "options": [
           "introduction",
           "développement",
@@ -9643,7 +9643,7 @@
       {
         "question": "Dans l'introduction d'un portrait complexe, que décrit-on ?",
         "options": [
-          "Le lieu, la circonstance de la rencontre, le nom, l'âge et la taille",
+          "Le lieu, la circonstance de la rencontre, le nom, l'âge, la taille et l'origine",
           "Seulement les sentiments",
           "Seulement les vêtements",
           "La fin de l'histoire"
@@ -9663,6 +9663,66 @@
         "correctAnswer": 0,
         "explanation": "On termine par ce qu'on ressent pour le personnage : admiration, joie, fierté.",
         "notion": "3. Organiser le portrait"
+      },
+      {
+        "question": "Quels temps verbaux emploie-t-on dans un portrait complexe ?",
+        "options": [
+          "L'imparfait et le passé simple",
+          "Le futur et le conditionnel",
+          "L'impératif seulement",
+          "Le présent du subjonctif"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Ton cahier cite l'imparfait et le passé simple. L'imparfait décrit ce qui dure, le passé simple raconte une action rapide.",
+        "notion": "2. Les outils de la langue"
+      },
+      {
+        "question": "Avant d'écrire, que cherches-tu pour comprendre le sujet ?",
+        "options": [
+          "Le type d'écrit, le personnage à décrire et le thème",
+          "Le titre, l'auteur et la date",
+          "Les fautes d'orthographe",
+          "La fin de l'histoire"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Comprendre le sujet, c'est trouver trois choses : le type d'écrit, le personnage à décrire et le thème.",
+        "notion": "4. Traiter le sujet"
+      },
+      {
+        "question": "Sujet : « Fais le portrait de ton oncle pendant une de ses journées de travail. » Quel est le thème ?",
+        "options": [
+          "Une journée de travail de ton oncle",
+          "Ton oncle",
+          "Un portrait complexe",
+          "Les vacances"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le personnage est ton oncle et le type d'écrit, un portrait complexe. Le thème, c'est ce qu'il fait : une journée de travail.",
+        "notion": "4. Traiter le sujet"
+      },
+      {
+        "question": "Après avoir compris le sujet, que fais-tu ?",
+        "options": [
+          "Je cherche des idées et je les range dans le plan",
+          "Je recopie le sujet",
+          "J'écris la conclusion d'abord",
+          "Je dessine le personnage"
+        ],
+        "correctAnswer": 0,
+        "explanation": "C'est la recherche et l'organisation des idées : tu ranges tes idées dans l'introduction, le développement et la conclusion.",
+        "notion": "4. Traiter le sujet"
+      },
+      {
+        "question": "« Son garage se situe à Adjamé. » Dans quelle partie du plan ranges-tu cette idée ?",
+        "options": [
+          "introduction",
+          "développement",
+          "conclusion",
+          "titre"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le lieu de la rencontre se donne dans l'introduction.",
+        "notion": "4. Traiter le sujet"
       }
     ]
   }

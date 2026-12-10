@@ -1,11 +1,11 @@
 {
   "lecon": "francais-portrait-complexe",
   "matiere": "francais",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "restitution": [
     {
       "question": "Donne la définition du portrait complexe.",
-      "reponse": "Le portrait complexe est un portrait dans lequel le personnage est décrit en action."
+      "reponse": "Le portrait complexe est un portrait dans lequel le personnage décrit est en action, en mouvement."
     },
     {
       "question": "Cite les trois figures de style de ton cahier.",
@@ -21,7 +21,7 @@
     },
     {
       "question": "Que décrit-on dans l'introduction d'un portrait complexe ?",
-      "reponse": "Le lieu, la circonstance de la rencontre, l'âge, la taille et le nom du personnage."
+      "reponse": "Le lieu, la circonstance de la rencontre, l'âge, la taille, le nom et l'origine du personnage."
     },
     {
       "question": "Dans un portrait complexe, par quoi découvre-t-on le portrait moral ?",
@@ -40,6 +40,18 @@
         "les verbes d'action",
         "des verbes d'action"
       ]
+    },
+    {
+      "question": "Quels temps verbaux emploie-t-on dans un portrait complexe ?",
+      "reponse": "L'imparfait et le passé simple."
+    },
+    {
+      "question": "Pour comprendre le sujet, quelles sont les trois choses à trouver ?",
+      "reponse": "Le type d'écrit, le personnage à décrire et le thème."
+    },
+    {
+      "question": "Dans le développement, sur quoi met-on l'accent ?",
+      "reponse": "Sur le portrait physique et moral du personnage, à travers ses actions."
     }
   ],
   "vrai_faux": [
@@ -77,6 +89,21 @@
       "affirmation": "Dans un portrait complexe, on dit seulement « il est généreux », sans le montrer.",
       "vrai": false,
       "correction": "Faux : on montre la qualité par une action, par exemple « il partage son pain »."
+    },
+    {
+      "affirmation": "Le portrait complexe s'écrit au présent et au futur.",
+      "vrai": false,
+      "correction": "Faux : ton cahier cite l'imparfait et le passé simple."
+    },
+    {
+      "affirmation": "Dans l'introduction, on peut donner l'origine du personnage.",
+      "vrai": true,
+      "correction": "Vrai : avec le lieu, la circonstance de la rencontre, l'âge, la taille et le nom."
+    },
+    {
+      "affirmation": "Après avoir compris le sujet, on recherche et on organise les idées.",
+      "vrai": true,
+      "correction": "Vrai : c'est la deuxième étape du traitement de la situation."
     }
   ]
 }
