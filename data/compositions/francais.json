@@ -525,19 +525,27 @@
           "points": 7,
           "questions": [
             {
+              "type": "trous",
+              "q": "Avant d'écrire, comprends le sujet ci-dessous. Complète.",
+              "texte": "Type d'écrit : un [[portrait complexe]]. Thème : une journée de [[travail]] de cette personne.",
+              "points": 1,
+              "corrige": "Le sujet demande un portrait complexe : la personne est en action. Le thème est une journée de travail.",
+              "lecon": "francais-portrait-complexe"
+            },
+            {
               "type": "production",
-              "q": "Pendant les vacances, tu accompagnes une personne de ta famille à son travail (un garage, un marché, un atelier de couture, un champ…). Fais son portrait complexe : montre-la en action. Écris une introduction, le développement et une conclusion.",
+              "q": "Pendant les vacances, tu accompagnes une personne de ta famille à son travail (un garage, un marché, un atelier de couture, un champ…). Fais son portrait complexe : montre-la en action. Écris une introduction, le développement et une conclusion, à l'imparfait et au passé simple.",
               "mots": 100,
               "criteres": [
-                "Mon introduction décrit le lieu et la circonstance de la rencontre, et donne le nom, l'âge et la taille de la personne.",
-                "Je montre la personne en action, avec au moins quatre verbes d'action.",
+                "Mon introduction décrit le lieu et la circonstance de la rencontre, et donne le nom, l'âge, la taille et l'origine de la personne.",
+                "Je montre la personne en action, avec au moins quatre verbes d'action à l'imparfait ou au passé simple.",
                 "Son caractère se voit dans une action (je ne dis pas seulement « elle est gentille »).",
                 "J'ai employé au moins une figure de style : une comparaison, une métaphore ou une hyperbole.",
-                "Ma conclusion donne mes sentiments ou mes impressions sur cette personne."
+                "Ma conclusion donne mon avis, mes sentiments ou mes impressions sur cette personne."
               ],
-              "exemple": "C'était au mois de juillet, pendant les grandes vacances. Comme chaque matin, j'accompagnais ma tante Awa à son atelier de couture, à Treichville. Ma tante a trente-cinq ans. Elle est petite et mince.\n\nCe jour-là, elle portait un pagne vert et un foulard assorti. Elle déroule le tissu sur la table, elle prend ses mesures, puis elle coupe d'un geste sûr. Ses ciseaux glissent comme un poisson dans l'eau. Ensuite, elle s'assoit à sa machine et pédale très vite. Quand une cliente arrive en colère, elle l'écoute calmement et lui offre un verre d'eau. Elle reprend la robe sans se plaindre.\n\nJ'admire beaucoup ma tante. Elle est patiente et travailleuse. Plus tard, je veux coudre aussi bien qu'elle.",
-              "points": 7,
-              "corrige": "Plan : introduction (le lieu, la circonstance de la rencontre, le nom, l'âge, la taille), développement (la personne en action : verbes d'action, le caractère montré par une action, une figure de style), conclusion (tes sentiments).",
+              "exemple": "C'était au mois de juillet, pendant les grandes vacances. Comme chaque matin, j'accompagnais ma tante Awa à son atelier de couture, à Treichville. Ma tante avait trente-cinq ans. Elle était petite et mince, et elle venait de Bouaké.\n\nCe jour-là, elle portait un pagne vert et un foulard assorti. Elle déroula le tissu sur la table, prit ses mesures, puis coupa d'un geste sûr. Ses ciseaux glissaient comme un poisson dans l'eau. Ensuite, elle s'assit à sa machine et pédala très vite. Soudain, une cliente arriva en colère. Ma tante l'écouta calmement et lui offrit un verre d'eau. Elle reprit la robe sans se plaindre.\n\nJ'admire beaucoup ma tante. Elle est patiente et travailleuse. Plus tard, je veux coudre aussi bien qu'elle.",
+              "points": 6,
+              "corrige": "Plan : introduction (le lieu, la circonstance de la rencontre, le nom, l'âge, la taille, l'origine), développement (la personne en action, à l'imparfait et au passé simple : verbes d'action, le caractère montré par une action, une figure de style), conclusion (ton avis, tes sentiments).",
               "lecon": "francais-portrait-complexe"
             }
           ]
