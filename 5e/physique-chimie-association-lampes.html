@@ -177,8 +177,8 @@
     <table class="table-vocab">
       <thead><tr><th>Élément</th><th>Son symbole</th></tr></thead>
       <tbody>
-        <tr><td>Lampe</td><td>Un cercle avec une croix (L1, L2).</td></tr>
-        <tr><td>Pile</td><td>Un grand trait fin (borne +) et un petit trait épais (borne −).</td></tr>
+        <tr><td>Lampe</td><td>Un cercle avec une <strong>croix</strong> (L1, L2).</td></tr>
+        <tr><td>Pile</td><td>Un <strong>grand trait fin</strong> (borne +) et un <strong>petit trait épais</strong> (borne −).</td></tr>
         <tr><td>Interrupteur</td><td>K. Fermé, il laisse passer le courant.</td></tr>
         <tr><td>Fil</td><td>Un trait.</td></tr>
       </tbody>
@@ -202,6 +202,17 @@
       <h4>🐴 L'image à garder</h4>
       <p>La série, c'est <strong>un seul pont</strong> sur une rivière : si une planche
       casse, plus personne ne passe.</p>
+    </div>
+
+    <h3>🕹️ En série : remets dans l'ordre</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="En série, il n'y a qu'une seule boucle. Une lampe défectueuse l'ouvre : tout s'éteint.">
+      <ol>
+        <li data-image="🔧" data-pourquoi="C'est comme si elle était grillée.">On dévisse la lampe L1.</li>
+        <li data-image="✂️" data-pourquoi="La seule boucle est coupée.">Le circuit est ouvert.</li>
+        <li data-image="🚫" data-pourquoi="En série, il n'a qu'un seul chemin.">Le courant ne passe plus.</li>
+        <li data-image="🌑" data-pourquoi="En série, toutes les autres lampes s'éteignent.">L2 s'éteint aussi.</li>
+      </ol>
     </div>
 
     <h3>1-4. Effet d'un court-circuit</h3>
@@ -262,9 +273,9 @@
     <table class="table-vocab">
       <thead><tr><th>Mot</th><th>Ce que ça veut dire</th></tr></thead>
       <tbody>
-        <tr><td>Nœud</td><td>Un point où se rejoignent au moins trois fils (A et B).</td></tr>
-        <tr><td>Branche principale</td><td>Le chemin de la pile et de l'interrupteur.</td></tr>
-        <tr><td>Branche dérivée</td><td>Un chemin entre les deux nœuds, avec une lampe.</td></tr>
+        <tr><td><strong>Nœud</strong></td><td>Un point où se rejoignent au moins trois fils (A et B).</td></tr>
+        <tr><td><strong>Branche principale</strong></td><td>Le chemin de la pile et de l'interrupteur.</td></tr>
+        <tr><td><strong>Branche dérivée</strong></td><td>Un chemin entre les deux nœuds, avec une lampe.</td></tr>
       </tbody>
     </table>
 
@@ -280,6 +291,17 @@
       <p>Dans un circuit en dérivation, si une lampe est <strong>défectueuse</strong>, les
       autres lampes <strong>continuent de briller</strong>. Chaque lampe a sa propre
       boucle, qui reste fermée.</p>
+    </div>
+
+    <h3>🕹️ En dérivation : remets dans l'ordre</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="En dérivation, chaque lampe a sa propre boucle. Une lampe défectueuse n'éteint pas les autres.">
+      <ol>
+        <li data-image="🔧" data-pourquoi="C'est comme si elle était grillée.">On dévisse la lampe L1.</li>
+        <li data-image="✂️" data-pourquoi="Seule la branche de L1 est coupée.">La boucle de L1 est ouverte.</li>
+        <li data-image="🔁" data-pourquoi="Chaque lampe a sa propre boucle.">La boucle de L2 reste fermée.</li>
+        <li data-image="💡" data-pourquoi="En dérivation, les autres lampes continuent de briller.">L2 brille toujours.</li>
+      </ol>
     </div>
 
     <h3>2-4. Effet d'un court-circuit</h3>
@@ -367,12 +389,26 @@
     <p><strong>Inconvénients :</strong> il faut <strong>plus de fils</strong>. Un
     court-circuit sur une lampe court-circuite la pile : <strong>tout s'éteint</strong>.</p>
 
+    <h3>🕹️ Trie : intérêt ou inconvénient ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="La série demande peu de fils, mais tout s'éteint ensemble. La dérivation demande plus de fils, mais chaque lampe est indépendante.">
+      <ul data-boite="Intérêt" data-image="👍">
+        <li data-pourquoi="Une seule boucle : il faut peu de fils.">En série : peu de fils.</li>
+        <li data-pourquoi="Chaque lampe s'allume ou s'éteint seule.">En dérivation : un interrupteur par lampe.</li>
+        <li data-pourquoi="Si une lampe grille, les autres continuent de briller.">En dérivation : les lampes sont indépendantes.</li>
+      </ul>
+      <ul data-boite="Inconvénient" data-image="👎">
+        <li data-pourquoi="La seule boucle est coupée.">En série : une lampe grille, toutes s'éteignent.</li>
+        <li data-pourquoi="Chaque lampe a sa branche : il faut plus de fils.">En dérivation : il faut plus de fils.</li>
+      </ul>
+    </div>
+
     <h3>Résumé</h3>
     <table class="table-vocab">
       <thead><tr><th>Montage</th><th>Ce qu'il faut retenir</th></tr></thead>
       <tbody>
-        <tr><td>En série</td><td>Une seule boucle. Les lampes brillent moins fort. Une lampe défectueuse : toutes s'éteignent. Une lampe court-circuitée : elle s'éteint, l'autre brille plus fort. Ex. : une guirlande.</td></tr>
-        <tr><td>En dérivation</td><td>Une boucle par lampe. Chaque lampe brille normalement. Une lampe défectueuse : les autres brillent. Une lampe court-circuitée : toutes s'éteignent. Ex. : la maison, les lampadaires.</td></tr>
+        <tr><td>En série</td><td><strong>Une seule boucle</strong>. Les lampes brillent moins fort. Une lampe défectueuse : toutes s'éteignent. Une lampe court-circuitée : elle s'éteint, l'autre brille plus fort. Ex. : une guirlande.</td></tr>
+        <tr><td>En dérivation</td><td><strong>Une boucle par lampe</strong>. Chaque lampe brille normalement. Une lampe défectueuse : les autres brillent. Une lampe court-circuitée : toutes s'éteignent. Ex. : la maison, les lampadaires.</td></tr>
       </tbody>
     </table>
 
@@ -537,6 +573,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>
