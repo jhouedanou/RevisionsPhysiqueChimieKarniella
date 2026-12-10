@@ -10,7 +10,7 @@
 // Seules les images et les polices, qui ne changent jamais, restent
 // « cache d'abord ».
 
-const CACHE_NAME = 'karniella-cache-v108';
+const CACHE_NAME = 'karniella-cache-v109';
 const DATA_CACHE_NAME = 'karniella-data-v1';
 
 // Au-delà, on sert la copie en cache (si on en a une) et le réseau continue
@@ -157,11 +157,29 @@ try {
 function mettreEnCacheAuMieux(cache, urls) {
     // `cache: 'reload'` : on veut la version du serveur, pas une copie que le
     // cache HTTP du navigateur aurait gardée de la visite précédente.
+    // Un fichier qui n'arrive pas garde sa copie de l'ancienne version : à
+    // l'activation, l'ancien cache est effacé, et la page manquerait hors-ligne.
     return Promise.all(urls.map((url) =>
-        cache.add(new Request(url, { cache: 'reload' })).catch(() => {
-            console.warn('[ServiceWorker] non mis en cache :', url);
-        })
+        cache.add(new Request(url, { cache: 'reload' })).catch(() =>
+            caches.match(url).then((ancienne) => {
+                if (ancienne) { return cache.put(url, ancienne); }
+                console.warn('[ServiceWorker] non mis en cache :', url);
+            }).catch(() => {
+                console.warn('[ServiceWorker] non mis en cache :', url);
+            })
+        )
     ));
+}
+
+/**
+ * Le cache des données est gardé d'une version à l'autre. Une donnée que la
+ * nouvelle version vient de précacher y serait une copie plus ancienne, servie
+ * en premier par `caches.match` : on l'en retire.
+ */
+function retirerDonneesPerimees() {
+    return Promise.all([caches.open(CACHE_NAME), caches.open(DATA_CACHE_NAME)])
+        .then(([courant, donnees]) => courant.keys().then((requetes) =>
+            Promise.all(requetes.map((requete) => donnees.delete(requete)))));
 }
 
 // Installation du Service Worker
@@ -195,7 +213,7 @@ self.addEventListener('activate', (event) => {
                     return caches.delete(key);
                 }
             }));
-        })
+        }).then(retirerDonneesPerimees)
     );
 
     return self.clients.claim();

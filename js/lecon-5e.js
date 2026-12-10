@@ -434,7 +434,9 @@
                 var deja = suivi.pourPage(lecture.slug);
                 if (deja) {
                     (deja.etapesLues || []).forEach(function (e) { lecture.lues[e] = true; });
-                    if (deja.lue) { lecture.lue = true; }
+                    // « Lue » se recalcule avec les parties d'aujourd'hui : une
+                    // partie ajoutée depuis la dernière visite reste à lire.
+                    if (lecture.etapes.every(function (e) { return lecture.lues[e]; })) { lecture.lue = true; }
                 }
                 var file = lecture.enAttente;
                 lecture.enAttente = [];

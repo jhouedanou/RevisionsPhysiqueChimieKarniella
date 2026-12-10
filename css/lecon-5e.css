@@ -847,8 +847,8 @@ a.carte-lecon:hover { transform: translateY(-3px); box-shadow: var(--ombre-forte
 a.carte-lecon:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .carte-lecon .icone { font-size: 28px; line-height: 1; }
-.carte-lecon h3 { margin: 0; color: var(--l5-rose); font-size: 17px; }
-.carte-lecon p { margin: 0; font-size: 14px; opacity: 0.85; }
+.carte-lecon h3 { margin: 0; color: var(--l5-rose); font-size: 19px; }
+.carte-lecon p { margin: 0; font-size: 16px; opacity: 0.85; }
 
 /* Le chemin des leçons d'une matière (js/chemin.js) : un rond numéroté par leçon,
    relié au suivant. Le rond prend la couleur de la matière quand le quiz de
@@ -918,8 +918,8 @@ a.carte-lecon:focus-visible { outline: 3px solid var(--focus); outline-offset: 3
     padding: 12px 14px;
 }
 .chemin .carte-lecon .icone { grid-area: icone; font-size: 26px; }
-.chemin .carte-lecon h3 { grid-area: titre; font-size: 16px; line-height: 1.25; }
-.chemin .carte-lecon p { grid-area: phrase; font-size: 13.5px; line-height: 1.35; }
+.chemin .carte-lecon h3 { grid-area: titre; font-size: 18px; line-height: 1.25; }
+.chemin .carte-lecon p { grid-area: phrase; font-size: 15.5px; line-height: 1.4; }
 .chemin .etiquette.prete { display: none; }
 .chemin .etiquette.attente { grid-column: 2; justify-self: start; }
 .chemin .chemin-infos { grid-area: infos; margin-top: 8px; }
@@ -1267,6 +1267,33 @@ html.cartes-ouvertes { overflow: hidden; }
 .tab-button.partie-verrou { opacity: .5; cursor: not-allowed; }
 .tab-button.partie-verrou::after { content: " 🔒"; }
 @media (prefers-reduced-motion: reduce) { .en-cartes .carte-lecon.active { animation: none; } }
+
+/* Le texte des cartes d'une leçon, plus gros (demandé le 10/12). Elles
+   portent la classe .carte-lecon de la liste des leçons, et en prenaient le
+   texte en 14 px, pâli : on le remet à la taille de la leçon, en plus grand. */
+@media screen {
+    .en-cartes .carte-lecon { font-size: 19px; line-height: 1.55; }
+    .en-cartes .carte-lecon p { margin: 0 0 12px; font-size: inherit; opacity: 1; }
+    .en-cartes .carte-lecon > :last-child { margin-bottom: 0; }
+    .en-cartes .carte-lecon h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.3; }
+    .en-cartes .carte-lecon h4 { font-size: 19px; }
+    .en-cartes .carte-lecon .exercice .consigne,
+    .en-cartes .carte-lecon .table-vocab { font-size: 17px; }
+    .en-cartes .carte-lecon .si-aya .guide-bulle { font-size: 17px; }
+    .en-cartes .carte-lecon .si-pourquoi { font-size: 16px; }
+    .en-cartes .carte-lecon .act-carte,
+    .en-cartes .carte-lecon .act-etiquette { font-size: 18px; }
+    .en-cartes .carte-lecon .carte-etiquette { font-size: 13px; }
+}
+/* Tablette (11 pouces en paysage) : encore un cran. */
+@media screen and (min-width: 768px) {
+    .en-cartes .carte-lecon { font-size: 21px; }
+    .en-cartes .carte-lecon h3 { font-size: 24px; }
+    .en-cartes .carte-lecon h4 { font-size: 21px; }
+    .en-cartes .carte-lecon .exercice .consigne,
+    .en-cartes .carte-lecon .table-vocab { font-size: 18px; }
+    .en-cartes .carte-lecon .si-aya .guide-bulle { font-size: 18px; }
+}
 
 /* Exemples et exercices à compléter (js/a-completer.js). */
 .ac-exemple { margin: 6px 0 8px; }
