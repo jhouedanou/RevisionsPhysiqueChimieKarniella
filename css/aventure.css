@@ -48,7 +48,12 @@
 .av-mur { fill: var(--rose-tres-pale); }
 .av-sol { fill: var(--surface-grise); }
 .av-enseigne { fill: var(--surligne); }
-.av-caisse { fill: var(--rose-clair); }
+.av-c2 { fill: var(--rose-clair); }
+.av-c3 { fill: var(--surligne); }
+.av-on { opacity: 0; transition: opacity 420ms var(--ease-out); }
+.av-off { transition: opacity 420ms var(--ease-out); }
+.av-etat-action .av-on, .av-etat-tourne .av-on, .av-etat-joie .av-on, .av-etat-salue .av-on { opacity: 1; }
+.av-etat-action .av-off, .av-etat-tourne .av-off, .av-etat-joie .av-off, .av-etat-salue .av-off { opacity: 0; }
 .av-bleu { fill: var(--rose); }
 .av-rec { fill: var(--bord); }
 
@@ -60,8 +65,7 @@
     position: absolute; top: 10px; left: 10px; padding: 3px 12px; font-weight: 800; font-size: .85rem;
     background: var(--surface); border: 2px solid var(--encre); border-radius: 999px; color: var(--encre);
 }
-.av-mode::before { content: '🎥 Film'; }
-.av-etat-fige .av-mode::before { content: '📷 Photo'; }
+.av-mode[hidden] { display: none; }
 
 .av-sous-titre {
     position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; text-align: center;
@@ -88,14 +92,14 @@
 .av-etat-fige .av-cle { opacity: 0; }
 
 /* capot : il soulève le capot. */
-.av-etat-capot .av-bras-d, .av-etat-tourne .av-bras-d { transform: rotate(-38deg); }
-.av-etat-capot .av-capot, .av-etat-tourne .av-capot { transform: rotate(48deg); }
-.av-etat-capot .av-rec, .av-etat-tourne .av-rec, .av-etat-muscle .av-rec, .av-etat-salue .av-rec { fill: var(--surligne); }
+.av-etat-action .av-bras-d, .av-etat-tourne .av-bras-d { transform: rotate(-38deg); }
+.av-etat-action .av-capot, .av-etat-tourne .av-capot { transform: rotate(48deg); }
+.av-etat-action .av-rec, .av-etat-tourne .av-rec, .av-etat-joie .av-rec, .av-etat-salue .av-rec { fill: var(--surligne); }
 
 /* muscle : il montre ses bras. */
-.av-etat-muscle .av-bras-d { transform: rotate(-105deg); }
-.av-etat-muscle .av-bras-g { transform: rotate(105deg); }
-.av-etat-muscle .av-cle { opacity: 0; }
+.av-etat-joie .av-bras-d { transform: rotate(-105deg); }
+.av-etat-joie .av-bras-g { transform: rotate(105deg); }
+.av-etat-joie .av-cle { opacity: 0; }
 
 /* salue : il fait signe. */
 .av-etat-salue .av-bras-g { transform: rotate(140deg); }
@@ -104,16 +108,15 @@
 .av-etat-panique .av-real-d { transform: rotate(-110deg); }
 .av-etat-panique .av-real-g { transform: rotate(110deg); }
 .av-etat-panique .av-photo { opacity: 1; }
-.av-etat-panique .av-mode::before { content: '📷 Photo'; }
 
 /* tourne : il répare, la caméra filme. Ce qui bouge, c'est l'action. */
 @keyframes av-serre { 0%, 100% { transform: rotate(-38deg); } 50% { transform: rotate(-12deg); } }
 @keyframes av-roule { to { transform: rotate(360deg); } }
 @keyframes av-rec { 50% { opacity: .25; } }
 .av-etat-tourne .av-bras-d { animation: av-serre 1.1s ease-in-out infinite; }
-.av-etat-tourne .av-bobine-cam, .av-etat-capot .av-bobine-cam { animation: av-roule 2.4s linear infinite; }
-.av-etat-tourne .av-bobine-cam:nth-of-type(1), .av-etat-capot .av-bobine-cam:nth-of-type(1) { transform-origin: 80px 86px; }
-.av-etat-tourne .av-bobine-cam:nth-of-type(2), .av-etat-capot .av-bobine-cam:nth-of-type(2) { transform-origin: 93px 86px; }
+.av-etat-tourne .av-bobine-cam, .av-etat-action .av-bobine-cam { animation: av-roule 2.4s linear infinite; }
+.av-etat-tourne .av-bobine-cam:nth-of-type(1), .av-etat-action .av-bobine-cam:nth-of-type(1) { transform-origin: 80px 86px; }
+.av-etat-tourne .av-bobine-cam:nth-of-type(2), .av-etat-action .av-bobine-cam:nth-of-type(2) { transform-origin: 93px 86px; }
 .av-etat-tourne .av-rec { animation: av-rec 1.2s ease-in-out infinite; }
 
 /* Le clap et le flash de la photo. */
