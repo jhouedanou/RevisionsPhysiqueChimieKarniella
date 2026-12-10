@@ -68,22 +68,29 @@
       </tbody>
     </table>
 
-    <figure class="schema">
-      <svg viewBox="0 0 320 96" role="img" aria-label="Le portrait a deux parties : le portrait physique, ce qu'on voit, et le portrait moral, le caractère.">
+    <h3>🕹️ Nomme les parties du portrait</h3>
+    <div class="schema-interactif" data-schema="legende" data-points="106,22 28,76 188,76"
+         data-pourquoi="Un portrait a deux parties : le physique, ce qu'on voit, puis le moral, le caractère.">
+      <svg viewBox="0 0 320 100" role="img" aria-label="Le portrait se divise en deux parties, avec trois numéros : un en haut, deux en dessous.">
         <g fill="none" stroke-width="2">
-          <rect x="110" y="6" width="100" height="30" rx="8" stroke-width="3" style="stroke:var(--l5-fort)"/>
-          <rect x="10" y="56" width="140" height="34" rx="8" stroke="currentColor"/>
-          <rect x="170" y="56" width="140" height="34" rx="8" stroke="currentColor"/>
-          <path d="M140 36 L80 56 M180 36 L240 56" stroke="currentColor"/>
+          <rect x="90" y="6" width="140" height="32" rx="8" stroke-width="3" style="stroke:var(--l5-fort)"/>
+          <rect x="10" y="58" width="140" height="36" rx="8" stroke="currentColor"/>
+          <rect x="170" y="58" width="140" height="36" rx="8" stroke="currentColor"/>
+          <path d="M140 38 L80 58 M180 38 L240 58" stroke="currentColor"/>
         </g>
-        <text x="160" y="26" font-size="15" font-weight="700" text-anchor="middle">le portrait</text>
-        <text x="80" y="72" font-size="13" font-weight="700" text-anchor="middle">physique</text>
-        <text x="80" y="85" font-size="11" text-anchor="middle">ce qu'on voit</text>
-        <text x="240" y="72" font-size="13" font-weight="700" text-anchor="middle">moral</text>
-        <text x="240" y="85" font-size="11" text-anchor="middle">le caractère</text>
+        <text data-n="1" x="170" y="27" font-size="15" font-weight="700" text-anchor="middle">le portrait</text>
+        <text data-n="2" x="90" y="74" font-size="13" font-weight="700" text-anchor="middle">physique</text>
+        <text data-n="2" x="90" y="88" font-size="11" text-anchor="middle">ce qu'on voit</text>
+        <text data-n="3" x="250" y="74" font-size="13" font-weight="700" text-anchor="middle">moral</text>
+        <text data-n="3" x="250" y="88" font-size="11" text-anchor="middle">le caractère</text>
       </svg>
-      <figcaption>Un portrait décrit le physique, puis le caractère.</figcaption>
-    </figure>
+      <ol>
+        <li data-pourquoi="Il décrit une personne en deux parties.">le portrait</li>
+        <li data-pourquoi="Ce qu'on voit : le corps, le visage, les vêtements.">le portrait physique</li>
+        <li data-pourquoi="Le caractère : les qualités et les défauts.">le portrait moral</li>
+      </ol>
+      <p class="si-legende">Un portrait décrit le physique, puis le caractère.</p>
+    </div>
 
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-1">
@@ -113,17 +120,38 @@
     <table class="table-vocab">
       <thead><tr><th>On décrit…</th><th>Des mots</th></tr></thead>
       <tbody>
-        <tr><td>la taille</td><td>grand, petit, mince, gros, élancé</td></tr>
-        <tr><td>le visage</td><td>rond, ovale, ridé, souriant</td></tr>
+        <tr><td><strong>la taille</strong></td><td>grand, petit, mince, gros, élancé</td></tr>
+        <tr><td><strong>le visage</strong></td><td>rond, ovale, ridé, souriant</td></tr>
         <tr><td>les yeux</td><td>noirs, vifs, brillants</td></tr>
-        <tr><td>les cheveux</td><td>tressés, courts, crépus, gris</td></tr>
+        <tr><td><strong>les cheveux</strong></td><td>tressés, courts, crépus, gris</td></tr>
         <tr><td>les vêtements</td><td>un pagne, un boubou, des sandales</td></tr>
       </tbody>
     </table>
 
+    <h3>🕹️ Range les mots du physique</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Pour le portrait physique, choisis un mot précis pour chaque partie : la taille, le visage, les cheveux, les vêtements.">
+      <ul data-boite="La taille" data-image="📏">
+        <li data-pourquoi="C'est un mot de la taille, comme grand ou mince.">élancé</li>
+        <li data-pourquoi="C'est un mot de la taille, comme petit.">gros</li>
+      </ul>
+      <ul data-boite="Le visage" data-image="🙂">
+        <li data-pourquoi="Un visage peut être rond ou ovale.">ovale</li>
+        <li data-pourquoi="C'est un mot du visage, comme souriant.">ridé</li>
+      </ul>
+      <ul data-boite="Les cheveux" data-image="💇">
+        <li data-pourquoi="C'est un mot des cheveux, comme tressés.">crépus</li>
+        <li data-pourquoi="Des cheveux courts : c'est un mot des cheveux.">courts</li>
+      </ul>
+      <ul data-boite="Les vêtements" data-image="👗">
+        <li data-pourquoi="Le boubou est un vêtement, comme le pagne.">un boubou</li>
+        <li data-pourquoi="Tante Affoué porte des sandales en cuir.">des sandales</li>
+      </ul>
+    </div>
+
     <h3>Les mots du portrait moral</h3>
     <table class="table-vocab">
-      <thead><tr><th>Les qualités</th><th>Les défauts</th></tr></thead>
+      <thead><tr><th>Les <strong>qualités</strong></th><th>Les <strong>défauts</strong></th></tr></thead>
       <tbody>
         <tr><td>généreux, patient, courageux, honnête, poli</td><td>avare, impatient, peureux, menteur, paresseux</td></tr>
       </tbody>
@@ -133,10 +161,10 @@
     <table class="table-vocab">
       <thead><tr><th>Mot</th><th>Sens</th></tr></thead>
       <tbody>
-        <tr><td>vif</td><td>qui bouge vite, plein de vie</td></tr>
+        <tr><td><strong>vif</strong></td><td>qui bouge vite, plein de vie</td></tr>
         <tr><td>large</td><td>grand, bien ouvert</td></tr>
-        <tr><td>généreuse</td><td>qui donne facilement</td></tr>
-        <tr><td>patiente</td><td>qui sait attendre sans se fâcher</td></tr>
+        <tr><td><strong>généreuse</strong></td><td>qui donne facilement</td></tr>
+        <tr><td><strong>patiente</strong></td><td>qui sait attendre sans se fâcher</td></tr>
         <tr><td>courageuse</td><td>qui n'a pas peur de l'effort</td></tr>
       </tbody>
     </table>
@@ -194,6 +222,22 @@
     </div>
     <p>On emploie aussi <strong>avoir</strong> et <strong>porter</strong> :
     <em>elle <strong>a</strong> un visage rond, elle <strong>porte</strong> un pagne</em>.</p>
+
+    <h3>🕹️ Range les mots du portrait</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="L'adjectif dit comment est le personnage. Le verbe d'état relie le personnage à une qualité.">
+      <ul data-boite="Adjectif qualificatif" data-image="🎨">
+        <li data-pourquoi="Une voix douce : il dit comment est la voix.">douce</li>
+        <li data-pourquoi="Des yeux vifs : il dit comment sont les yeux.">vifs</li>
+        <li data-pourquoi="Elle semble calme : il dit comment elle est.">calme</li>
+        <li data-pourquoi="Il dit une qualité de Tante Affoué.">patiente</li>
+      </ul>
+      <ul data-boite="Verbe d'état" data-image="🔗">
+        <li data-pourquoi="Tante Affoué est généreuse : il relie à une qualité.">être</li>
+        <li data-pourquoi="C'est un verbe d'état, comme sembler.">paraître</li>
+        <li data-pourquoi="Il relie le personnage à une qualité, comme être.">avoir l'air</li>
+      </ul>
+    </div>
 
     <h3>Le présent de description</h3>
     <div class="definition-box">
@@ -361,6 +405,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

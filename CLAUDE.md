@@ -104,7 +104,8 @@ est dans la section « Écrire simple » ci-dessous.
   de la leçon. La question compte quand même comme une erreur. L'indice nomme
   le **sous-chapitre** où est la réponse (demandé le 29/11) : `js/cartes-lecon.js`
   cherche les mots clés de la bonne réponse dans la leçon. Un titre qui
-  donnerait la réponse n'est pas nommé : l'indice dit alors la partie. On peut
+  donnerait la réponse n'est pas nommé : l'indice dit alors la partie. Un
+  titre d'activité (« 🕹️ … ») n'est jamais nommé. On peut
   aussi l'écrire dans la question : `"indice": "Pense à la partie « 2. En dérivation »."`.
   Jamais la réponse dans l'indice. Les exercices font pareil : « Relis aussi
   « … » » s'ajoute à leur aide-mémoire. Après chaque réponse, juste ou fausse, « Question
