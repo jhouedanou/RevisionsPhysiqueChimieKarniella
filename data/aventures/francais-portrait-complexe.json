@@ -1,0 +1,235 @@
+{
+  "titre": "Silence, on tourne !",
+  "decor": "garage",
+  "personnages": {
+    "g": "M. Kouamé, le réalisateur",
+    "d": "Oncle Sékou",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le scénario perdu",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Catastrophe ! J'ai perdu mon scénario !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella peut l'écrire. Elle a son cahier."
+        },
+        {
+          "qui": "g",
+          "texte": "Alors tu es ma scénariste. Bienvenue !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton carnet est juste en dessous. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton carnet. Au travail !"
+      }
+    },
+    "tab1": {
+      "titre": "Photo ou film ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je filme l'oncle Sékou dans son garage."
+        },
+        {
+          "qui": "g",
+          "texte": "Mais regarde : il ne bouge pas !",
+          "etat": "fige"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase le fait bouger ?",
+          "choix": [
+            "Il est grand et fort.",
+            "Il soulève le capot."
+          ],
+          "bonne": 1,
+          "faux": "Clic ! C'est une photo : il reste figé.",
+          "juste": "Action ! Il soulève : il bouge.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Un verbe d'action, et la photo devient un film."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu sais faire bouger un personnage !"
+      }
+    },
+    "tab2": {
+      "titre": "La boîte à outils",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon film est trop plat. Il lui faut du style."
+        },
+        {
+          "qui": "aya",
+          "texte": "Choisis la phrase avec une comparaison.",
+          "choix": [
+            "Il est fort comme un buffle.",
+            "Il est très fort."
+          ],
+          "bonne": 0,
+          "faux": "Pas d'image ici. Cherche le mot « comme ».",
+          "juste": "Oui ! « Comme » compare l'oncle à un buffle.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Comme un buffle ? Ça me plaît !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tous tes outils sont dans ce chapitre."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Quel style ! Ta boîte à outils est pleine."
+      }
+    },
+    "tab3": {
+      "titre": "Le plan du film",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes scènes sont toutes mélangées !",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle scène passe en premier ?",
+          "choix": [
+            "Je dis ce que je ressens.",
+            "Je présente l'oncle et le garage."
+          ],
+          "bonne": 1,
+          "faux": "Ça, c'est la fin du film : la conclusion.",
+          "juste": "Oui ! On commence par l'introduction.",
+          "etat": "salue"
+        },
+        {
+          "qui": "g",
+          "texte": "Introduction, développement, conclusion. Rangeons tout !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le plan est prêt. Bravo, scénariste !"
+      }
+    },
+    "tab6": {
+      "titre": "Le sujet du jour",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Voici le sujet de notre film."
+        },
+        {
+          "qui": "g",
+          "texte": "« Une journée de travail de ton oncle. »"
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui est le personnage à décrire ?",
+          "choix": [
+            "Le réalisateur",
+            "L'oncle Sékou"
+          ],
+          "bonne": 1,
+          "faux": "Non : lui, il filme. Relis le sujet.",
+          "juste": "Oui ! C'est l'oncle, la vedette du film.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "C'est moi, la vedette !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Sujet compris, idées rangées. On peut tourner !"
+      }
+    },
+    "tab4": {
+      "titre": "On tourne !",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Silence… Moteur… Action !",
+          "etat": "tourne",
+          "clap": true
+        },
+        {
+          "qui": "d",
+          "texte": "Je répare, je serre, je chante !"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi d'écrire. Chaque exercice est une prise."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Coupez ! C'est dans la boîte."
+      }
+    },
+    "tab5": {
+      "titre": "La première du film",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La salle est pleine. C'est la première !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et ton film passera."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Quel succès ! Le public applaudit."
+      }
+    }
+  },
+  "film": {
+    "titre": "Une journée de travail de mon oncle",
+    "modele": [
+      "C'était au mois d'août, pendant les vacances.",
+      "J'allais avec mon oncle à son garage.",
+      "Ce matin-là, il était couché sous une vieille voiture.",
+      "Ses mains noires de graisse serraient une grosse clé.",
+      "Soudain, un client arriva.",
+      "Mon oncle se leva d'un bond et l'accueillit en souriant.",
+      "J'admire beaucoup mon oncle."
+    ],
+    "bouton": "🎬 Voir ton film",
+    "signature": "Un film écrit par Karniella.",
+    "sonTexte": true
+  },
+  "icone": "🎬",
+  "enseigne": "GARAGE SÉKOU",
+  "modes": {
+    "fige": "📷 Photo",
+    "action": "🎥 Film"
+  }
+}

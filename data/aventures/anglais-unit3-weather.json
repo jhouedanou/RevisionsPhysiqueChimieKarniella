@@ -1,0 +1,153 @@
+{
+  "titre": "La radio de Tonton",
+  "icone": "⛅",
+  "decor": "jardin",
+  "enseigne": "CHAMP DE TONTON",
+  "personnages": {
+    "g": "Tonton Bakary, le planteur",
+    "d": "Salif, son neveu",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "La météo en anglais",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma radio parle anglais. Je ne comprends rien !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Je dois savoir s'il pleut, pour planter."
+        },
+        {
+          "qui": "aya",
+          "texte": "La radio annonce la pluie. Que dit-elle ?",
+          "choix": [
+            "It's sunny.",
+            "It's rainy.",
+            "It's windy."
+          ],
+          "bonne": 1,
+          "faux": "Non. Ce temps-là ne mouille pas.",
+          "juste": "Oui ! Rainy : l'eau tombe du ciel.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Il pleut, Tonton ! La graine sort de terre."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends la météo en anglais !"
+      }
+    },
+    "tab2": {
+      "titre": "Quand planter ?",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La radio dit quand planter le maïs."
+        },
+        {
+          "qui": "aya",
+          "texte": "« En juillet » : quel petit mot ?",
+          "choix": [
+            "in July",
+            "on July",
+            "at July"
+          ],
+          "bonne": 0,
+          "faux": "Ce mot va avec un jour ou une heure.",
+          "juste": "Oui ! In + le mois.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "In July, Tonton. Je prépare les graines !"
+        },
+        {
+          "qui": "aya",
+          "texte": "In, on, at : trois mots pour dire quand."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais dire quand, en anglais !"
+      }
+    },
+    "dire": {
+      "titre": "Tonton répète",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux répéter la météo comme la radio."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, pour Tonton."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je parle comme la radio !"
+      }
+    },
+    "tab3": {
+      "titre": "Le champ pousse",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je sème, j'arrose, je regarde le ciel !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice fait pousser le champ."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon champ est tout vert !"
+      }
+    },
+    "tab4": {
+      "titre": "La belle récolte",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La saison des pluies finit. Et ma récolte ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et la récolte sera belle."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Quelle récolte ! Merci, la météo."
+      }
+    }
+  },
+  "film": {
+    "titre": "What's the weather like?",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "What's the weather like? Quel temps fait-il ?",
+      "On répond avec It's et un adjectif : It's sunny.",
+      "Rainy, pluvieux. Cloudy, nuageux. Windy, venteux.",
+      "The rainy season, c'est la saison des pluies.",
+      "At + l'heure : School starts at seven o'clock.",
+      "On + le jour : We have English on Monday.",
+      "In + le mois ou la saison : It rains a lot in June.",
+      "Attention : in the morning, mais at night."
+    ]
+  }
+}

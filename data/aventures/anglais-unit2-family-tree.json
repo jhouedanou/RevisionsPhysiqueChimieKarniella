@@ -1,0 +1,151 @@
+{
+  "titre": "L'arbre de Konan",
+  "icone": "🌳",
+  "decor": "classe",
+  "enseigne": "CLASSE DE 5e",
+  "personnages": {
+    "g": "Konan, un élève",
+    "d": "Mariam, sa camarade",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Le tableau vide",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je présente ma famille en anglais !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Et le tableau est encore vide."
+        },
+        {
+          "qui": "aya",
+          "texte": "Le frère de ton père, c'est ton…",
+          "choix": [
+            "cousin",
+            "husband",
+            "uncle"
+          ],
+          "bonne": 2,
+          "faux": "Non. Relis le tableau des mots.",
+          "juste": "Oui ! An uncle : le frère du père.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Je l'écris au tableau. L'arbre commence !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les mots de la famille !"
+      }
+    },
+    "tab2": {
+      "titre": "À qui est ce sac ?",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mariam a oublié son sac. Je veux le dire."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment dit-on « le sac de Mariam » ?",
+          "choix": [
+            "Mariam's bag",
+            "the Mariam's bag"
+          ],
+          "bonne": 0,
+          "faux": "Pas de « the » devant un prénom.",
+          "juste": "Oui ! Le possesseur, puis 's, puis l'objet.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "It's Mariam's bag. C'est le mien !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Avec 's, tu dis à qui est une chose."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais dire à qui c'est !"
+      }
+    },
+    "dire": {
+      "titre": "La répétition",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je répète mon exposé devant Mariam."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, comme à l'exposé."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bravo Konan, je comprends tout !"
+      }
+    },
+    "tab3": {
+      "titre": "L'arbre grandit",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "J'écris un prénom, puis un autre !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice ajoute une branche à l'arbre."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon arbre est complet !"
+      }
+    },
+    "tab4": {
+      "titre": "Le jour de l'exposé",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Toute la classe me regarde. C'est à moi !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et Konan réussit son exposé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toute la classe applaudit. Merci !"
+      }
+    }
+  },
+  "film": {
+    "titre": "My family tree",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "A family tree, c'est un arbre généalogique.",
+      "An uncle, c'est le frère du père ou de la mère.",
+      "A cousin, c'est l'enfant de l'oncle ou de la tante.",
+      "Le possesseur vient en premier : Aya's brother.",
+      "Pluriel en -s, une apostrophe seule : my parents' house.",
+      "Children ne finit pas par s : the children's toys.",
+      "Whose bag is this? It's Koffi's bag."
+    ]
+  }
+}

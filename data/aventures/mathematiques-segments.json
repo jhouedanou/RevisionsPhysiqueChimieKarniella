@@ -1,0 +1,168 @@
+{
+  "titre": "Le poteau du milieu",
+  "icone": "📏",
+  "decor": "chantier",
+  "enseigne": "CHANTIER KONAN",
+  "personnages": {
+    "g": "M. Konan, le maçon",
+    "d": "Aminata, l'ingénieure",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "La poutre qui plie",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma grande poutre plie. Le toit ne tient pas !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Il faut un poteau, juste au milieu.",
+          "etat": "salue"
+        },
+        {
+          "qui": "g",
+          "texte": "Au milieu ? Mais où est-il exactement ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella sait le trouver. Lis ton cahier d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Tu as lu le plan. On mesure !"
+      }
+    },
+    "tab1": {
+      "titre": "Trouver le milieu",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "La poutre [AB] mesure 12 mètres."
+        },
+        {
+          "qui": "g",
+          "texte": "Je pose le poteau où, alors ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le milieu I est à quelle distance de A ?",
+          "choix": [
+            "4 m",
+            "6 m",
+            "12 m"
+          ],
+          "bonne": 1,
+          "faux": "Le milieu coupe la poutre en deux parts égales.",
+          "juste": "12 ÷ 2 = 6. Donc IA = 6 m.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le milieu est sur le segment, et IA = IB."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le milieu est marqué. Bien joué !"
+      }
+    },
+    "tab2": {
+      "titre": "Un poteau bien droit",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon poteau passe par le milieu, mais il penche."
+        },
+        {
+          "qui": "d",
+          "texte": "Il doit suivre la médiatrice de [AB]."
+        },
+        {
+          "qui": "aya",
+          "texte": "La médiatrice passe par le milieu, et elle est…",
+          "choix": [
+            "parallèle à [AB]",
+            "perpendiculaire à [AB]"
+          ],
+          "bonne": 1,
+          "faux": "Pense au petit carré codé sur la figure.",
+          "juste": "Oui ! Par le milieu, et à angle droit.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Il faut les deux : le milieu et l'angle droit."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Le poteau est droit. Le toit est posé !"
+      }
+    },
+    "tab3": {
+      "titre": "Les autres poutres",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste quatre poutres à soutenir."
+        },
+        {
+          "qui": "d",
+          "texte": "Un exercice par poutre. Tu nous aides ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toutes les poutres tiennent. Merci !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "Le contrôle final",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je contrôle la maison avant la fête."
+        },
+        {
+          "qui": "g",
+          "texte": "Karniella, réponds avec nous aux questions."
+        },
+        {
+          "qui": "aya",
+          "texte": "Milieu et médiatrice : tu connais tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La maison est solide. On fait la fête !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le poteau du milieu",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Si M est sur le segment [AB], alors AM + MB = AB.",
+      "Le milieu d'un segment est à égale distance de ses extrémités.",
+      "Si I est le milieu de [AB], alors IA = IB.",
+      "La médiatrice passe par le milieu du segment.",
+      "Elle est aussi perpendiculaire à ce segment.",
+      "Un point de la médiatrice est équidistant des deux extrémités."
+    ]
+  }
+}

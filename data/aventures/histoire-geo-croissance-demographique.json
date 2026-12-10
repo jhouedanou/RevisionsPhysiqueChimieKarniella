@@ -1,0 +1,137 @@
+{
+  "titre": "Le grand comptage",
+  "icone": "📈",
+  "decor": "village",
+  "enseigne": "ASSIKRO",
+  "personnages": {
+    "g": "Chef Kouadio",
+    "d": "Adjoua, l'agent recenseur",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Combien sommes-nous ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon village grandit. L'école est trop petite !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Je suis Adjoua. Je compte les habitants."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment s'appelle ce grand comptage ?",
+          "choix": [
+            "Une migration",
+            "Un recensement",
+            "Une densité"
+          ],
+          "bonne": 1,
+          "faux": "Ce mot ne parle pas de compter les habitants.",
+          "juste": "Oui ! Le recensement compte tous les habitants.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Adjoua passe de case en case. Suis son chemin !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu sais ce qu'est un recensement. Merci !"
+      }
+    },
+    "tab2": {
+      "titre": "La courbe du pays",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "J'ai la courbe de la Côte d'Ivoire."
+        },
+        {
+          "qui": "g",
+          "texte": "Je ne sais pas la lire…"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que donne l'axe couché de la courbe ?",
+          "choix": [
+            "Le nombre d'habitants",
+            "Les années"
+          ],
+          "bonne": 1,
+          "faux": "Ça, c'est l'axe debout. Regarde l'autre.",
+          "juste": "Oui ! L'axe horizontal donne les années.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Et la courbe monte : la population augmente."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je lis la courbe. Mon village grandit aussi !"
+      }
+    },
+    "tab3": {
+      "titre": "Les calculs du chef",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il me faut des nombres pour la nouvelle école."
+        },
+        {
+          "qui": "d",
+          "texte": "Je compte, je compare, je calcule !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi. Chaque exercice aide le chef."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tes calculs sont justes. Bravo !"
+      }
+    },
+    "tab4": {
+      "titre": "La nouvelle école",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tout le village attend le résultat."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et l'école sera construite."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "On construit la nouvelle école. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le pays grandit",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La croissance démographique est l'augmentation du nombre d'habitants.",
+      "Le recensement compte tous les habitants d'un pays.",
+      "Sur la courbe, l'axe horizontal donne les années.",
+      "L'axe vertical donne le nombre d'habitants.",
+      "De 1960 à 2014, la courbe monte toujours.",
+      "La population passe de 3,7 à 22,7 millions d'habitants.",
+      "La croissance de la population ivoirienne est rapide."
+    ]
+  }
+}

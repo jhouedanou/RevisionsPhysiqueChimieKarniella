@@ -166,6 +166,29 @@ est dans la section « Écrire simple » ci-dessous.
   dans `docs/sources/`. Ajouter à l'interro des questions sur le cahier et
   mettre sa `date` au jour de l'ajout.
 
+## Chaque leçon est une aventure
+
+Demandé le 10/12 (« le format actuel est trop rigide… comme un dessin
+animé »), puis pour toutes les leçons (« c'est un bon mécanisme »). Les
+compositions gardent leur format.
+- Dans la page : `<body data-aventure="oui">`, `css/aventure.css`, et
+  `js/aventure.js` chargé après `js/cartes-lecon.js`.
+- L'histoire : `data/aventures/<slug>.json` (format en tête de
+  `js/aventure.js`). Un chapitre par onglet, quiz compris.
+- Un chapitre s'ouvre sur une scène dessinée : 2 à 5 répliques de 10 mots au
+  plus, et un choix. La bonne réponse change la scène. Le choix porte sur une
+  idée de l'onglet, sans donner une réponse du quiz.
+- À la fin du chapitre, une bobine. Après le quiz, un film : 4 à 8 phrases
+  qui résument la leçon.
+- Décors : `garage`, `labo`, `jardin`, `classe`, `chantier`, `village`,
+  `ecole`, `quartier`, `salle`. États : `fige`, `action`, `joie`, `salue`,
+  `tourne`, `panique`. Un nouveau décor s'ajoute dans `FONDS`.
+- L'histoire ne change pas le contenu : cartes, activités, exercices et quiz
+  restent. Elle ne dit rien qui ne soit pas dans la leçon.
+- `?classique=1` : la leçon sans aventure.
+- Puis `npm run verifier:aventures`, et jouer les scènes à 390 px et à
+  1194 × 834.
+
 ## Relance après 1 minute sans rien faire
 
 Demandé le 29/11 : Karniella reste parfois sans rien faire devant l'écran.

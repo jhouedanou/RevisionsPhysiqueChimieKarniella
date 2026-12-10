@@ -1,0 +1,200 @@
+{
+  "titre": "La guirlande de Tantie Affoué",
+  "icone": "💡",
+  "decor": "labo",
+  "enseigne": "ATELIER KOFFI",
+  "personnages": {
+    "g": "Tantie Affoué",
+    "d": "Koffi, l'électricien",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "La guirlande éteinte",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma guirlande s'est éteinte avant la fête !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Apporte-la à l'atelier. Je prends mon tournevis."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella va nous aider. Elle a son cahier."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis-le d'abord, juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Allons voir la guirlande !"
+      }
+    },
+    "tab1": {
+      "titre": "Une seule boucle",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Une seule lampe a grillé. Tout est éteint !",
+          "etat": "fige"
+        },
+        {
+          "qui": "d",
+          "texte": "Ta guirlande est montée en série."
+        },
+        {
+          "qui": "aya",
+          "texte": "Pourquoi toutes les lampes sont-elles éteintes ?",
+          "choix": [
+            "Le circuit est ouvert.",
+            "La pile est trop forte."
+          ],
+          "bonne": 0,
+          "faux": "Non. Pense à la seule boucle du circuit.",
+          "juste": "Oui ! Une seule boucle : le courant ne passe plus.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Je change la lampe grillée. Regarde !",
+          "etat": "action"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La guirlande brille, mais faiblement…"
+      }
+    },
+    "tab2": {
+      "titre": "Chacune sa boucle",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux des lampes qui brillent normalement."
+        },
+        {
+          "qui": "d",
+          "texte": "Alors je branche chaque lampe sur sa boucle.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Koffi dévisse L1. Que fait L2 ?",
+          "choix": [
+            "Elle s'éteint aussi.",
+            "Elle brille toujours."
+          ],
+          "bonne": 1,
+          "faux": "Non. Ici, L2 a son propre chemin.",
+          "juste": "Oui ! La boucle de L2 reste fermée.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Attention au court-circuit : là, tout s'éteint !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mes lampes brillent comme si elles étaient seules !"
+      }
+    },
+    "tab3": {
+      "titre": "Quel montage choisir ?",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Série ou dérivation pour ma fête ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel montage garde les lampes indépendantes ?",
+          "choix": [
+            "En dérivation",
+            "En série"
+          ],
+          "bonne": 0,
+          "faux": "Non. Là, une lampe grille, toutes s'éteignent.",
+          "juste": "Oui ! Une lampe grille, les autres brillent.",
+          "etat": "joie"
+        },
+        {
+          "qui": "g",
+          "texte": "En dérivation, alors. Comme à la maison !"
+        },
+        {
+          "qui": "d",
+          "texte": "Il me faudra seulement plus de fils."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai choisi mon montage. Merci !"
+      }
+    },
+    "tab4": {
+      "titre": "Les derniers réglages",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Les invités arrivent bientôt. Vite !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Je vérifie chaque montage avec toi.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice est un montage."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tous les montages sont vérifiés !"
+      }
+    },
+    "tab5": {
+      "titre": "La fête de Tantie",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "C'est la fête ! Tout le quartier est là."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et la guirlande brillera."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La guirlande brille. Quelle belle fête !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Les lampes en série et en dérivation",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Des lampes en série forment une seule boucle avec la pile.",
+      "En série, deux lampes identiques brillent plus faiblement.",
+      "En série, si une lampe grille, toutes les autres s'éteignent.",
+      "En dérivation, chaque lampe a sa propre boucle, entre deux nœuds.",
+      "En dérivation, chaque lampe brille comme si elle était seule.",
+      "Si une lampe grille, les autres continuent de briller.",
+      "Un court-circuit sur une lampe en dérivation éteint tout."
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "titre": "L'exposé de Yao",
+  "icone": "🎤",
+  "decor": "classe",
+  "enseigne": "CLASSE DE 5e",
+  "personnages": {
+    "g": "Yao, un élève",
+    "d": "Awa, sa camarade",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Demain, l'exposé",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je parle du téléphone devant la classe !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Mon tableau est vide. Que dois-je dire ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Donne des informations. Puis dis ce que tu penses.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase donne un point de vue ?",
+          "choix": [
+            "Beaucoup d'élèves ont un téléphone.",
+            "À mon avis, il distrait les élèves."
+          ],
+          "bonne": 1,
+          "faux": "C'est une information. Où est ton avis ?",
+          "juste": "Oui ! Tu dis ce que tu penses.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Informer et donner son avis : voilà l'exposé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai mon thème et mon avis. Ouf !"
+      }
+    },
+    "tab2": {
+      "titre": "Préparer, puis parler",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux parler tout de suite !"
+        },
+        {
+          "qui": "d",
+          "texte": "Doucement, Yao. Il y a deux phases."
+        },
+        {
+          "qui": "aya",
+          "texte": "Que fait Yao en premier ?",
+          "choix": [
+            "Il fait des recherches.",
+            "Il parle devant la classe."
+          ],
+          "bonne": 0,
+          "faux": "Trop tôt ! Il n'a encore rien préparé.",
+          "juste": "Oui ! D'abord la phase de préparation.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Introduction, développement, conclusion. J'écris ton plan.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Rappelle aussi l'avis des autres, puis défends le tien."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon plan est au tableau. Merci, Awa !"
+      }
+    },
+    "tab3": {
+      "titre": "La répétition",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je répète mon exposé avec Awa."
+        },
+        {
+          "qui": "d",
+          "texte": "Encore une fois ! Tu progresses.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Entraîne-toi aussi avec les exercices."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais mon exposé par cœur."
+      }
+    },
+    "tab4": {
+      "titre": "Devant la classe",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "C'est mon tour. Toute la classe me regarde."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour aider Yao."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai réussi ! La classe applaudit."
+      }
+    }
+  },
+  "film": {
+    "titre": "Réussir un exposé oral",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "L'exposé oral est un discours devant un public.",
+      "On y présente des informations et son point de vue sur un thème.",
+      "Le point de vue, c'est ce qu'on pense du thème.",
+      "Le thème peut être un comportement ou un phénomène.",
+      "Première phase : la préparation. Je fais des recherches.",
+      "J'organise : introduction, développement, conclusion.",
+      "Deuxième phase : la présentation. Je rappelle les points de vue opposés.",
+      "J'utilise des phrases déclaratives."
+    ]
+  }
+}

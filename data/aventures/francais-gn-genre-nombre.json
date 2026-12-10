@@ -1,0 +1,207 @@
+{
+  "titre": "L'affiche de la boutique",
+  "icone": "🧵",
+  "decor": "salle",
+  "enseigne": "COUTURE MARIAM",
+  "personnages": {
+    "g": "Koffi, l'apprenti",
+    "d": "Tantie Mariam, la couturière",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Le nom commande",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon affiche pour la boutique est pleine de fautes !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde bien le nom, Koffi. C'est lui le chef."
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui commande dans « une petite robe » ?",
+          "choix": [
+            "petite",
+            "robe"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ce mot obéit à un autre.",
+          "juste": "Oui ! Le nom donne son genre et son nombre.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le déterminant et l'adjectif suivent le nom."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le nom commande. Je m'en souviendrai !"
+      }
+    },
+    "tab2": {
+      "titre": "Masculin ou féminin ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'écris : « une robe léger ». L'écran reste noir !"
+        },
+        {
+          "qui": "d",
+          "texte": "Robe est un nom féminin, mon petit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Une robe…",
+          "choix": [
+            "légère",
+            "léger"
+          ],
+          "bonne": 0,
+          "faux": "Robe est féminin. L'adjectif doit suivre.",
+          "juste": "Oui ! -er devient -ère au féminin.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Souvent, on ajoute juste un e : petit, petite."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "L'écran s'allume. Première ligne juste !"
+      }
+    },
+    "tab3": {
+      "titre": "Un ou plusieurs ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Maintenant, le pluriel : « de beau pagnes ».",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Il y a plusieurs pagnes. L'adjectif change aussi."
+        },
+        {
+          "qui": "aya",
+          "texte": "De … pagnes.",
+          "choix": [
+            "beaus",
+            "beaux"
+          ],
+          "bonne": 1,
+          "faux": "Pas de s ici. Regarde la fin : -eau.",
+          "juste": "Oui ! Les adjectifs en -eau prennent un x.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le plus souvent, on ajoute un s."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "De beaux pagnes ! Ça donne envie."
+      }
+    },
+    "tab4": {
+      "titre": "Fabriquer un adjectif",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ce tissu se lave bien. Comment le dire ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Fabrique un adjectif avec le verbe « laver »."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel adjectif vient de « laver » ?",
+          "choix": [
+            "lavable",
+            "lavage"
+          ],
+          "bonne": 0,
+          "faux": "Ce mot est un nom. Cherche un adjectif.",
+          "juste": "Oui ! laver + able : un tissu lavable.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Un tissu lavable : parfait pour mon affiche !",
+          "etat": "joie"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "L'affiche est presque finie."
+      }
+    },
+    "tab5": {
+      "titre": "On relit l'affiche",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je relis chaque ligne de l'affiche."
+        },
+        {
+          "qui": "d",
+          "texte": "Je couds, tu corriges. Au travail !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi d'accorder. Les exercices t'attendent."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Plus une seule faute. Merci !"
+      }
+    },
+    "tab6": {
+      "titre": "L'affiche en vitrine",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "On colle l'affiche ce soir. Les clients arrivent !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour l'afficher."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La boutique est pleine. Bravo, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Accorder dans le groupe nominal",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Le genre d'un nom est le masculin ou le féminin.",
+      "Le nombre d'un nom est le singulier ou le pluriel.",
+      "Le nom donne son genre et son nombre au déterminant et à l'adjectif.",
+      "Au féminin, on ajoute en général un e à l'adjectif.",
+      "Au pluriel, on ajoute en général un s.",
+      "Les adjectifs en -eau prennent un x au pluriel.",
+      "Souvent, -al devient -aux : des chants nationaux.",
+      "On forme un adjectif en ajoutant un suffixe à un nom ou un verbe."
+    ]
+  }
+}

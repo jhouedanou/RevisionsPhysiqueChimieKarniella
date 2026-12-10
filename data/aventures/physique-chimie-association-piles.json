@@ -1,0 +1,197 @@
+{
+  "titre": "La torche de Yao",
+  "icone": "🔦",
+  "decor": "labo",
+  "enseigne": "CHEZ ADJOUA",
+  "personnages": {
+    "g": "Yao, le gardien",
+    "d": "Adjoua, la réparatrice",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "La torche en panne",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma torche ne s'allume plus. La nuit arrive !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Apporte-la. On va regarder les piles."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella connaît les piles. Lis d'abord ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Ouvrons la torche !"
+      }
+    },
+    "tab1": {
+      "titre": "Dans le même sens",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Avec une seule pile, ma lampe brille faiblement."
+        },
+        {
+          "qui": "d",
+          "texte": "Ajoutons une pile, dans le même sens.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Deux piles de 1,5 V en concordance donnent…",
+          "choix": [
+            "1,5 V",
+            "3 V",
+            "0 V"
+          ],
+          "bonne": 1,
+          "faux": "Non. En concordance, les tensions s'ajoutent.",
+          "juste": "Oui ! Les deux tensions s'ajoutent.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le + d'une pile touche le − de l'autre."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma lampe brille plus fort !"
+      }
+    },
+    "tab2": {
+      "titre": "Dans la pile plate",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et ma vieille pile plate de 4,5 V ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Je l'ouvre. Regarde à l'intérieur !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Que cache la pile plate ?",
+          "choix": [
+            "3 éléments de 1,5 V",
+            "Une seule grosse pile"
+          ],
+          "bonne": 0,
+          "faux": "Non. Adjoua voit plusieurs piles rondes.",
+          "juste": "Oui ! Trois éléments en série concordance.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Dans ta torche aussi : deux piles en concordance."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais ce qu'il y a dans mes piles !"
+      }
+    },
+    "tab3": {
+      "titre": "La pile à l'envers",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai remis deux piles. Toujours rien !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde : une pile est à l'envers."
+        },
+        {
+          "qui": "aya",
+          "texte": "Deux piles identiques, + contre +. Quelle tension ?",
+          "choix": [
+            "3 V",
+            "0 V"
+          ],
+          "bonne": 1,
+          "faux": "Non. En opposition, une tension se retranche.",
+          "juste": "Oui ! Les tensions s'annulent : la lampe reste éteinte.",
+          "etat": "fige"
+        },
+        {
+          "qui": "d",
+          "texte": "Je retourne la pile. Et voilà !",
+          "etat": "action"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "C'était donc ça ! Une pile à l'envers."
+      }
+    },
+    "tab4": {
+      "titre": "L'atelier d'Adjoua",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma ronde commence bientôt."
+        },
+        {
+          "qui": "d",
+          "texte": "Je vérifie encore quelques piles.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Aide Adjoua avec les exercices."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toutes les piles sont dans le bon sens !"
+      }
+    },
+    "tab5": {
+      "titre": "La ronde de nuit",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La nuit tombe. Ma torche doit tenir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et Yao partira faire sa ronde."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma torche éclaire fort. Bonne nuit, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Les piles en série",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "En série concordance, le + d'une pile touche le − de la suivante.",
+      "Les tensions s'ajoutent : deux piles de 1,5 V donnent 3 V.",
+      "La pile plate contient trois éléments de 1,5 V en concordance.",
+      "En série opposition, on relie deux bornes de même signe.",
+      "La tension de la pile retournée se retranche.",
+      "Deux piles identiques en opposition donnent 0 V : la lampe reste éteinte.",
+      "Dans une torche, une pile à l'envers, et rien ne s'allume."
+    ]
+  }
+}

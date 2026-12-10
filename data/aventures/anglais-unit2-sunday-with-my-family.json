@@ -1,0 +1,216 @@
+{
+  "titre": "Un message pour Abena",
+  "icone": "💻",
+  "decor": "salle",
+  "enseigne": "CYBER D'ADJAMÉ",
+  "personnages": {
+    "g": "Fatou",
+    "d": "Seydou, son grand frère",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "L'écran reste noir",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Abena, mon amie d'Accra, attend mon message.",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Il doit être en anglais. Je n'y arrive pas !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le matin, Fatou balaie la cour. En anglais ?",
+          "choix": [
+            "To wash the dishes",
+            "To sweep the yard",
+            "To wake up"
+          ],
+          "bonne": 1,
+          "faux": "Non. Cherche le mot « yard », la cour.",
+          "juste": "Oui ! To sweep the yard.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "J'écris ta phrase. L'écran s'allume !"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais mes activités en anglais !"
+      }
+    },
+    "tab2": {
+      "titre": "Chaque dimanche",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux raconter ce que fait Seydou."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase est correcte ?",
+          "choix": [
+            "My brother watches TV.",
+            "My brother watch TV."
+          ],
+          "bonne": 0,
+          "faux": "Avec he ou she, il manque une lettre.",
+          "juste": "Oui ! Avec he, le verbe prend -es.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Eh ! Je ne regarde pas que la télé !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le présent simple dit tes habitudes."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je raconte mes dimanches !"
+      }
+    },
+    "tab3": {
+      "titre": "Dimanche dernier",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Abena demande ce que j'ai fait dimanche dernier."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment dit-on « dimanche dernier » ?",
+          "choix": [
+            "every Sunday",
+            "next Sunday",
+            "last Sunday"
+          ],
+          "bonne": 2,
+          "faux": "Non. Ce mot ne parle pas du passé.",
+          "juste": "Oui ! Last, c'est derrière toi.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu vas apprendre les mots du passé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les mots du passé !"
+      }
+    },
+    "tab4": {
+      "titre": "Le poisson d'hier",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Hier, j'ai mangé du poisson. Je l'écris."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle phrase est au prétérit ?",
+          "choix": [
+            "I eated fish.",
+            "I ate fish."
+          ],
+          "bonne": 1,
+          "faux": "Eat est irrégulier. Il ne prend pas -ed.",
+          "juste": "Oui ! Eat devient ate.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "J'envoie. Abena va adorer !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le prétérit raconte ce que tu as fait."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je raconte mon dimanche dernier !"
+      }
+    },
+    "dire": {
+      "titre": "L'appel vidéo",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Abena appelle en vidéo ! Réponds-lui."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro. Abena écoute."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Abena a compris toutes mes phrases !"
+      }
+    },
+    "tab5": {
+      "titre": "Le long message",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Je tape, je tape, tu dictes !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice ajoute une ligne au message."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon message est fini !"
+      }
+    },
+    "tab6": {
+      "titre": "La réponse d'Abena",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Abena va me répondre ce soir."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et sa réponse arrive."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Elle répond : « Great Sunday, Fatou ! »"
+      }
+    }
+  },
+  "film": {
+    "titre": "A Sunday with my family",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "To sweep the yard : balayer la cour.",
+      "Présent simple, pour les habitudes : I wake up at six.",
+      "Avec he, she, it, le verbe prend un -s : she cooks.",
+      "Négatif : I don't sweep. My brother doesn't wash.",
+      "Prétérit, pour le passé : visit devient visited.",
+      "Verbes irréguliers : go devient went, eat devient ate.",
+      "Après did et didn't, le verbe reste à la base."
+    ]
+  }
+}

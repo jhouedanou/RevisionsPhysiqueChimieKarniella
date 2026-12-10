@@ -1,0 +1,203 @@
+{
+  "titre": "La lettre de la fête",
+  "icone": "📝",
+  "decor": "salle",
+  "enseigne": "SALLE INFORMATIQUE",
+  "personnages": {
+    "g": "Mme Yao, la directrice",
+    "d": "Ismaël, le secrétaire",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Cent lettres à écrire",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "La fête de l'école arrive. Il faut cent lettres !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "À la main, je n'aurai jamais fini."
+        },
+        {
+          "qui": "d",
+          "texte": "Avec l'ordinateur, une seule lettre suffit.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella va vous aider. Lis ton cahier d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bien lu ! J'allume l'ordinateur."
+      }
+    },
+    "tab1": {
+      "titre": "Un titre bien gros",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "J'ouvre Word. Je tape la lettre au clavier."
+        },
+        {
+          "qui": "g",
+          "texte": "Le titre est trop petit. Grossis-le, en gras !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Grossir le titre et le mettre en gras, c'est…",
+          "choix": [
+            "saisir",
+            "enregistrer",
+            "mettre en forme"
+          ],
+          "bonne": 2,
+          "faux": "Ici, on change l'aspect du texte.",
+          "juste": "Oui ! On change l'aspect du texte.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Saisir, mettre en forme, enregistrer, imprimer."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma lettre est belle. Bravo !"
+      }
+    },
+    "tab2": {
+      "titre": "Où ranger la lettre ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "J'enregistre la lettre : « fete.docx ». C'est un fichier."
+        },
+        {
+          "qui": "g",
+          "texte": "Et les lettres de l'an dernier ? Tout est mélangé !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Où classer toutes les lettres de l'école ?",
+          "choix": [
+            "Dans un dossier",
+            "Dans une extension"
+          ],
+          "bonne": 0,
+          "faux": "Ça, c'est la fin du nom du fichier.",
+          "juste": "Un dossier sert à classer les fichiers.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le fichier, c'est la feuille. Le dossier, la chemise."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est bien rangé. Je retrouve tout !"
+      }
+    },
+    "tab5": {
+      "titre": "Perdue dans la fenêtre",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je rouvre Word. Est-ce la bonne lettre ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Regardez la fenêtre. Le nom du fichier est écrit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Où lit-on le nom du fichier ?",
+          "choix": [
+            "Dans la barre d'état",
+            "Dans la barre de titre"
+          ],
+          "bonne": 1,
+          "faux": "Cette barre est en bas. Cherche tout en haut.",
+          "juste": "Elle est tout en haut de la fenêtre.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque partie de la fenêtre a son rôle."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "C'est la bonne lettre. Elle s'affiche !"
+      }
+    },
+    "tab3": {
+      "titre": "Avant d'imprimer",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Avant d'imprimer, je veux être sûre de tout."
+        },
+        {
+          "qui": "d",
+          "texte": "On s'entraîne. Karniella, tu nous aides ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est clair. On peut imprimer !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "Cent lettres prêtes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "L'imprimante attend. Dernière vérification !"
+        },
+        {
+          "qui": "g",
+          "texte": "Karniella, réponds aux questions avec nous."
+        },
+        {
+          "qui": "aya",
+          "texte": "Fichier, dossier, fenêtre de Word : tu sais tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Les cent lettres sont prêtes. Vive la fête !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "La lettre de la fête",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un traitement de texte sert à saisir et mettre en forme un texte.",
+      "Il sert aussi à l'enregistrer et à l'imprimer.",
+      "Un fichier est un ensemble d'informations enregistrées sous un nom.",
+      "L'extension, après le point, dit le type du fichier.",
+      "Un dossier sert à enregistrer et à classer les fichiers.",
+      "La barre de titre affiche le nom du fichier.",
+      "On tape le texte dans la zone de saisie."
+    ]
+  }
+}

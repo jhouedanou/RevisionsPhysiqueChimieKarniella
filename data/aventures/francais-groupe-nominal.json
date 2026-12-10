@@ -1,0 +1,224 @@
+{
+  "titre": "Le jardin des mots",
+  "icone": "🌺",
+  "decor": "jardin",
+  "enseigne": "JARDIN D'AKISSI",
+  "personnages": {
+    "g": "Yao, le petit jardinier",
+    "d": "Mamie Akissi",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Des étiquettes trop courtes",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je vends les plantes de Mamie. Personne n'achète !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Mon étiquette dit juste : « une fleur »."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella sait faire grandir un groupe nominal."
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis d'abord ton cahier, juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu as ton cahier. Au jardin !"
+      }
+    },
+    "tab1": {
+      "titre": "Un mot de plus",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "« Une fleur » : c'est trop court."
+        },
+        {
+          "qui": "d",
+          "texte": "Dis comment elle est, ma fleur !",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel mot enrichit « une fleur » ?",
+          "choix": [
+            "rouge",
+            "pousse"
+          ],
+          "bonne": 0,
+          "faux": "C'est un verbe. Cherche un adjectif qualificatif.",
+          "juste": "Oui ! Un adjectif : une fleur rouge.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le nom est le noyau. L'adjectif est une expansion."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon étiquette grandit, la plante aussi !"
+      }
+    },
+    "tab2": {
+      "titre": "Avec « qui »",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux dire plus : le parfum de la fleur."
+        },
+        {
+          "qui": "d",
+          "texte": "Utilise une subordonnée relative, mon petit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Où est la subordonnée relative ?",
+          "choix": [
+            "la fleur du jardin",
+            "la fleur qui sent bon"
+          ],
+          "bonne": 1,
+          "faux": "Pas de pronom relatif ici. Pas de verbe non plus.",
+          "juste": "Oui ! « qui » est un pronom relatif.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le nom avant « qui » s'appelle l'antécédent."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Une fleur qui sent bon : vendue !"
+      }
+    },
+    "tab3": {
+      "titre": "Avec une préposition",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un client veut savoir d'où vient cette feuille."
+        },
+        {
+          "qui": "aya",
+          "texte": "Trouve le complément du nom.",
+          "choix": [
+            "une feuille de bananier",
+            "une feuille verte"
+          ],
+          "bonne": 0,
+          "faux": "C'est un adjectif. Cherche une préposition.",
+          "juste": "Oui ! « de » introduit le complément du nom.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Trois expansions : tu les connais toutes !",
+          "etat": "joie"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mes étiquettes sont belles et précises."
+      }
+    },
+    "tab6": {
+      "titre": "Plusieurs plantes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'arrose avec un canal. Demain, j'en creuse deux."
+        },
+        {
+          "qui": "aya",
+          "texte": "Un canal, des…",
+          "choix": [
+            "canals",
+            "canaux"
+          ],
+          "bonne": 1,
+          "faux": "Regarde la fin du nom : -al.",
+          "juste": "Oui ! -al devient -aux au pluriel.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le plus souvent, on ajoute juste un s."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Deux canaux : le jardin est bien arrosé."
+      }
+    },
+    "tab4": {
+      "titre": "On étiquette tout",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il reste beaucoup de plantes sans étiquette."
+        },
+        {
+          "qui": "d",
+          "texte": "J'arrose, tu écris. Allez !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice est une étiquette."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toutes les plantes ont leur étiquette."
+      }
+    },
+    "tab5": {
+      "titre": "Le jour du marché",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "C'est le jour du marché aux fleurs !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et le jardin sera en fleurs."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est vendu ! Merci, Karniella."
+      }
+    }
+  },
+  "film": {
+    "titre": "Faire grandir le groupe nominal",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Le groupe nominal est organisé autour d'un nom : le noyau.",
+      "Une expansion précise le nom. On peut la supprimer.",
+      "Il y a trois expansions du nom.",
+      "L'adjectif qualificatif : une jolie case ronde.",
+      "La subordonnée relative commence par un pronom relatif.",
+      "Le complément du nom suit une préposition : la cour de l'école.",
+      "Au pluriel, le nom prend le plus souvent un s."
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "titre": "Le champ de Brahima",
+  "icone": "🦗",
+  "decor": "jardin",
+  "enseigne": "CHAMP DE BRAHIMA",
+  "personnages": {
+    "g": "Tonton Brahima, le paysan",
+    "d": "Mme Koné, l'agronome",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le champ dévasté",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon champ de maïs ! Tout est mangé !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Ce sont les criquets. Je viens t'aider."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella va tout expliquer. D'abord, lis ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Allons au champ !"
+      }
+    },
+    "tab1": {
+      "titre": "Le nuage de criquets",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Un nuage de criquets est passé hier.",
+          "etat": "fige"
+        },
+        {
+          "qui": "d",
+          "texte": "Un criquet mange environ son poids chaque jour."
+        },
+        {
+          "qui": "aya",
+          "texte": "Que font-ils aussi dans les cours d'eau ?",
+          "choix": [
+            "Ils y laissent leurs déjections.",
+            "Ils les nettoient."
+          ],
+          "bonne": 0,
+          "faux": "Non. Leur passage salit l'eau.",
+          "juste": "Oui ! Alors l'eau est polluée.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "g",
+          "texte": "Mes cultures détruites, et mon eau polluée !",
+          "etat": "panique"
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les dégâts des criquets."
+      }
+    },
+    "tab2": {
+      "titre": "Le sol tout nu",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon sol est tout nu maintenant."
+        },
+        {
+          "qui": "aya",
+          "texte": "Que risque un sol mis à nu ?",
+          "choix": [
+            "Il devient plus riche.",
+            "L'érosion l'abîme."
+          ],
+          "bonne": 1,
+          "faux": "Non. Un sol nu n'est plus protégé.",
+          "juste": "Oui ! Puis il perd sa fertilité.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Et l'eau polluée ne sert plus aux cultures."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends pourquoi mon sol s'appauvrit."
+      }
+    },
+    "tab3": {
+      "titre": "Le village a faim",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Sans récolte, que va manger ma famille ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle conséquence touche tout le village ?",
+          "choix": [
+            "De belles récoltes",
+            "Des revenus en hausse",
+            "La famine"
+          ],
+          "bonne": 2,
+          "faux": "Non. Les cultures sont ravagées.",
+          "juste": "Oui ! Sans récoltes, les gens ont faim.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "d",
+          "texte": "Certains partent chercher des terres plus fertiles."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "C'est grave pour tout le village."
+      }
+    },
+    "tab4": {
+      "titre": "Les mots pour le dire",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux tout expliquer au chef du village."
+        },
+        {
+          "qui": "aya",
+          "texte": "Que veut dire « prolifération » ?",
+          "choix": [
+            "Se multiplier très vite",
+            "Disparaître peu à peu"
+          ],
+          "bonne": 0,
+          "faux": "Non. Les criquets deviennent très nombreux.",
+          "juste": "Oui ! Ils forment alors un essaim.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Une menace sanitaire et économique : tu as compris."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "J'ai les bons mots pour le chef."
+      }
+    },
+    "tab5": {
+      "titre": "Avant la réunion",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le village se réunit ce soir."
+        },
+        {
+          "qui": "d",
+          "texte": "Préparons bien nos explications.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Chaque exercice prépare la réunion."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je suis prêt à parler au village."
+      }
+    },
+    "tab6": {
+      "titre": "Le maïs repousse",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tout le village m'écoute."
+        },
+        {
+          "qui": "d",
+          "texte": "Et moi, je replante du maïs.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et le champ reverdira."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le village a compris. Le maïs repousse !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Les dégâts des criquets",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Les criquets pèlerins se déplacent en essaims de millions d'individus.",
+      "Ils détruisent les cultures et les végétaux.",
+      "Leurs déjections et leurs cadavres polluent les eaux.",
+      "Les sols nus s'érodent et perdent leur fertilité.",
+      "Pour l'Homme : la famine, la mort et l'exode des populations.",
+      "C'est une menace sanitaire et économique."
+    ]
+  }
+}

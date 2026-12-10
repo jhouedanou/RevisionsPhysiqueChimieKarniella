@@ -1,0 +1,147 @@
+{
+  "titre": "Où est le sucre ?",
+  "icone": "🥄",
+  "decor": "labo",
+  "enseigne": "LABO DE FATOU",
+  "personnages": {
+    "g": "Mariam, la vendeuse de jus",
+    "d": "Fatou, la laborantine",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "tab1": {
+      "titre": "Le sucre de Mariam",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai agité du sucre dans l'eau. Il a disparu !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Apporte ton verre au labo. On cherche !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Combien de choses faut-il pour un mélange ?",
+          "choix": [
+            "Une seule",
+            "Au moins deux"
+          ],
+          "bonne": 1,
+          "faux": "Non. Regarde bien ce qu'il y a dans le verre.",
+          "juste": "Oui ! Ici : le sucre et l'eau.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réponds aux questions. La correction vient après."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le verre est prêt. Cherchons mon sucre !"
+      }
+    },
+    "tab2": {
+      "titre": "Disparu ou dissous ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Alors, mon sucre a disparu ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Je goûte… L'eau est sucrée !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Alors, où est le sucre ?",
+          "choix": [
+            "Il s'est dissous dans l'eau.",
+            "Il a disparu."
+          ],
+          "bonne": 0,
+          "faux": "Non. L'eau a encore le goût sucré.",
+          "juste": "Oui ! Il est là, en morceaux trop petits.",
+          "etat": "action"
+        },
+        {
+          "qui": "g",
+          "texte": "Ah ! Ne plus voir n'est pas disparaître."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon sucre est dans l'eau. J'ai compris !"
+      }
+    },
+    "tab3": {
+      "titre": "Les mots du labo",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Et dans mon eau avec du sable, je vois tout !"
+        },
+        {
+          "qui": "aya",
+          "texte": "L'eau et le sable : quel mélange ?",
+          "choix": [
+            "Homogène",
+            "Hétérogène"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ici, on voit encore les deux choses.",
+          "juste": "Oui ! On distingue encore l'eau et le sable.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "L'eau sucrée, elle, est homogène."
+        },
+        {
+          "qui": "aya",
+          "texte": "Le sucre est soluble dans l'eau. Pas le sable."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Homogène, hétérogène : je connais les mots !"
+      }
+    },
+    "tab4": {
+      "titre": "Mariam explique tout",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je vais tout expliquer à mes clients !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et Mariam saura tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon sucre est bien là. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le sucre dans l'eau",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un mélange se fait avec au moins deux choses.",
+      "Dans l'eau, le sucre ne disparaît pas : il se dissout.",
+      "La preuve : l'eau a le goût sucré.",
+      "L'eau sucrée est un mélange homogène : le même aspect partout.",
+      "L'eau et le sable forment un mélange hétérogène.",
+      "Le sucre est soluble dans l'eau ; le sable ne l'est pas."
+    ]
+  }
+}

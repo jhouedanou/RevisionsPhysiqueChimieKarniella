@@ -1,0 +1,194 @@
+{
+  "titre": "Le chemin des ancêtres",
+  "icone": "🧭",
+  "decor": "village",
+  "enseigne": "ARBRE À PALABRES",
+  "personnages": {
+    "g": "Fatou, une élève",
+    "d": "Vieux Soro, le griot",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "L'exposé de Fatou",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai un exposé : d'où vient mon peuple ?",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Assieds-toi. Le griot connaît les vieux chemins."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton cahier raconte aussi. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu as lu ton cahier. Écoutons le griot !"
+      }
+    },
+    "tab1": {
+      "titre": "Partir pour rester",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Jadis, des peuples ont migré jusqu'ici."
+        },
+        {
+          "qui": "g",
+          "texte": "Migrer, c'est voyager, non ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Laquelle est une migration ?",
+          "choix": [
+            "Aller au village, puis rentrer",
+            "Partir et s'installer pour toujours"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ici, on rentre chez soi.",
+          "juste": "Oui ! On reste dans le nouveau territoire.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde : le chemin de mes ancêtres se trace."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Une migration, c'est partir pour rester."
+      }
+    },
+    "tab4": {
+      "titre": "Pourquoi sont-ils partis ?",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mais pourquoi quitter sa terre ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Le roi est mort. Qui le remplace ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Une querelle pour le trône : quelle cause ?",
+          "choix": [
+            "Économique",
+            "Religieuse",
+            "Politique"
+          ],
+          "bonne": 2,
+          "faux": "Non. Pense au pouvoir, aux chefs, aux rois.",
+          "juste": "Oui ! Le pouvoir, c'est la politique.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "D'autres cherchaient de l'or, la cola, des terres."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les quatre sortes de causes."
+      }
+    },
+    "tab5": {
+      "titre": "Quatre grands groupes",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Quatre grands groupes vivent dans le pays."
+        },
+        {
+          "qui": "g",
+          "texte": "Moi, je suis sénoufo. Quel est mon groupe ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Les Sénoufo sont dans quel groupe ?",
+          "choix": [
+            "Les Akan",
+            "Les Krou",
+            "Les Voltaïques"
+          ],
+          "bonne": 2,
+          "faux": "Non. Regarde le nord de la carte.",
+          "juste": "Oui ! Les Sénoufo sont des Voltaïques, au nord.",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Mandé, Voltaïques, Krou, Akan : chacun sa zone."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais où vit chaque groupe !"
+      }
+    },
+    "tab2": {
+      "titre": "Fatou s'entraîne",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon exposé est demain. Je m'entraîne."
+        },
+        {
+          "qui": "d",
+          "texte": "Répète, répète encore. Un griot fait ainsi.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi. Chaque exercice prépare l'exposé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je suis presque prête. Merci !"
+      }
+    },
+    "tab3": {
+      "titre": "Le jour de l'exposé",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Toute la classe m'écoute. C'est le moment !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et Fatou brillera."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout le monde applaudit. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "L'exposé de Fatou",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "La migration est un déplacement collectif ou individuel d'un peuple.",
+      "Le peuple s'installe définitivement dans un nouveau territoire.",
+      "Le peuplement actuel vient de plusieurs vagues migratoires.",
+      "Les causes sont politiques, économiques, sociales et démographiques, ou religieuses.",
+      "Il y a quatre grands groupes : Mandé, Voltaïques, Krou et Akan.",
+      "Les Mandé sont venus du Mali, du XIe au XVIe siècle.",
+      "Les Akan vivent au centre, à l'est et au sud-est."
+    ]
+  }
+}

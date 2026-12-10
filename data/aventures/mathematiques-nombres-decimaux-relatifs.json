@@ -1,0 +1,201 @@
+{
+  "titre": "La météo de Yao",
+  "icone": "🌡️",
+  "decor": "classe",
+  "enseigne": "CLASSE DE 5e",
+  "personnages": {
+    "g": "Yao, un élève",
+    "d": "Mme Bamba, la maîtresse",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "L'exposé de Yao",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, je présente la météo du monde !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Mais il gèle à Moscou. Comment l'écrire ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Karniella va t'aider. Elle a son cahier.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis ton cahier d'abord. Il est juste en dessous."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bien lu ! On prépare le tableau."
+      }
+    },
+    "tab1": {
+      "titre": "Sous zéro à Moscou",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "À Abidjan, il fait 30 degrés. Facile : 30."
+        },
+        {
+          "qui": "g",
+          "texte": "À Moscou, il fait 5 degrés sous zéro."
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment écrire 5 degrés sous zéro ?",
+          "choix": [
+            "+5",
+            "−5"
+          ],
+          "bonne": 1,
+          "faux": "Sous zéro, quel signe met-on devant ?",
+          "juste": "Oui ! Sous zéro : le signe moins.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "J'écris −5 au tableau. C'est un nombre négatif."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais écrire le froid. Merci !"
+      }
+    },
+    "tab2": {
+      "titre": "La ville la plus froide",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Oslo : −2. Montréal : −10. Qui a le plus froid ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Je trace une droite graduée au tableau."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel nombre est le plus petit ?",
+          "choix": [
+            "−10",
+            "−2"
+          ],
+          "bonne": 0,
+          "faux": "Regarde la droite : lequel est le plus à gauche ?",
+          "juste": "−10 est plus à gauche : il est plus petit.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Entre deux négatifs, regarde la distance à zéro."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Montréal est la plus froide. C'est noté !"
+      }
+    },
+    "tab3": {
+      "titre": "Les mots de l'exposé",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il me faut les bons mots pour demain."
+        },
+        {
+          "qui": "d",
+          "texte": "Regarde : +7 à Paris, −7 à Berlin."
+        },
+        {
+          "qui": "aya",
+          "texte": "+7 et −7 sont deux nombres…",
+          "choix": [
+            "égaux",
+            "opposés"
+          ],
+          "bonne": 1,
+          "faux": "Regarde leurs signes : sont-ils les mêmes ?",
+          "juste": "Même distance à zéro, signes contraires.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Le signe dit de quel côté du zéro on est."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Le tableau est plein. Tu as les bons mots."
+      }
+    },
+    "tab5": {
+      "titre": "La répétition",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je répète mon exposé. Entraîne-toi avec moi !"
+        },
+        {
+          "qui": "d",
+          "texte": "Voici des exercices, comme au tableau."
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je me sens prêt. Et toi aussi !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "Le jour de l'exposé",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "C'est le grand jour. La classe m'écoute."
+        },
+        {
+          "qui": "d",
+          "texte": "La classe va poser des questions. À toi !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réponds pour aider Yao. Tu connais tout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La classe applaudit. Merci, Karniella !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "La météo de Yao",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un nombre relatif porte un signe : + ou −.",
+      "Le signe + : positif. Le signe − : négatif.",
+      "La distance à zéro, c'est le nombre sans son signe.",
+      "Deux nombres opposés : même distance à zéro, signes contraires.",
+      "Sur la droite graduée, les négatifs sont à gauche du zéro.",
+      "Un nombre négatif est toujours plus petit qu'un nombre positif."
+    ]
+  }
+}

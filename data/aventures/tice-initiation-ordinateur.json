@@ -1,0 +1,208 @@
+{
+  "titre": "L'ordinateur de papi",
+  "icone": "🖥️",
+  "decor": "salle",
+  "enseigne": "SALLE INFORMATIQUE",
+  "personnages": {
+    "g": "Papi Kouassi",
+    "d": "Fatou, la monitrice",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "L'écran tout noir",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux voir la photo de mon petit-fils !",
+          "etat": "panique"
+        },
+        {
+          "qui": "g",
+          "texte": "Mais cet écran reste noir. Je n'y connais rien."
+        },
+        {
+          "qui": "d",
+          "texte": "On va apprendre ensemble, papi Kouassi.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella a son cahier. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bien lu ! Papi, on commence."
+      }
+    },
+    "tab1": {
+      "titre": "C'est quoi, l'informatique ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "L'informatique… Ce mot me fait peur."
+        },
+        {
+          "qui": "d",
+          "texte": "C'est simple : la machine traite des informations."
+        },
+        {
+          "qui": "aya",
+          "texte": "Une chanson, c'est…",
+          "choix": [
+            "une information",
+            "un traitement"
+          ],
+          "bonne": 0,
+          "faux": "Traiter, c'est agir : calculer, ranger, imprimer.",
+          "juste": "Oui ! Un son est une information.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Informatique : information et automatique."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je comprends le mot. Merci !"
+      }
+    },
+    "tab2": {
+      "titre": "Toucher ou pas ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma photo est sur cette petite clé USB."
+        },
+        {
+          "qui": "d",
+          "texte": "La clé garde l'information. On peut la toucher."
+        },
+        {
+          "qui": "aya",
+          "texte": "La clé USB est dans quelle partie ?",
+          "choix": [
+            "La partie logicielle",
+            "La partie matérielle"
+          ],
+          "bonne": 1,
+          "faux": "Peut-on voir et toucher la clé ?",
+          "juste": "On peut la voir et la toucher : matérielle.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Les logiciels sont des programmes. On ne les touche pas."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les parties de l'ordinateur !"
+      }
+    },
+    "tab5": {
+      "titre": "Le bon bouton",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tout est branché. J'appuie où, maintenant ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Sur le bouton d'allumage. Voilà, l'écran s'allume !",
+          "etat": "action"
+        },
+        {
+          "qui": "g",
+          "texte": "Je vois mon petit-fils ! Et pour éteindre ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Comment bien éteindre l'ordinateur ?",
+          "choix": [
+            "Débrancher la prise",
+            "Démarrer, puis « Arrêter »"
+          ],
+          "bonne": 1,
+          "faux": "Attention : ton travail pourrait être perdu.",
+          "juste": "Oui ! Il range tout, puis l'écran devient noir.",
+          "etat": "fige"
+        },
+        {
+          "qui": "aya",
+          "texte": "Ne débranche jamais un ordinateur allumé."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais allumer et éteindre. Merci !",
+        "etat": "joie"
+      }
+    },
+    "tab3": {
+      "titre": "Papi s'entraîne",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je veux tout retenir pour demain."
+        },
+        {
+          "qui": "d",
+          "texte": "Alors on s'entraîne. Karniella, tu l'aides ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Cherche d'abord seule. Ensuite, ouvre la correction."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je retiens tout, grâce à toi !",
+        "etat": "joie"
+      }
+    },
+    "tab4": {
+      "titre": "Papi tout seul",
+      "etat": "action",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Demain, papi viendra sans moi."
+        },
+        {
+          "qui": "g",
+          "texte": "Pose-moi des questions, pour être sûr !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Réponds avec papi. Tu connais la leçon."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais me servir d'un ordinateur. Merci !",
+        "etat": "joie"
+      }
+    }
+  },
+  "film": {
+    "titre": "L'ordinateur de papi",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "L'informatique traite automatiquement des informations.",
+      "Un système informatique réunit du matériel et des logiciels.",
+      "La partie matérielle, c'est ce qu'on peut voir et toucher.",
+      "La partie logicielle, ce sont les programmes.",
+      "Un périphérique d'entrée fait entrer l'information : clavier, souris.",
+      "Un périphérique de sortie rend le résultat : écran, imprimante.",
+      "On ne débranche jamais un ordinateur allumé."
+    ]
+  }
+}
