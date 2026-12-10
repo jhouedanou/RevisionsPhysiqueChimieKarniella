@@ -37,8 +37,11 @@ function echapper(texte) {
  */
 function etapeLecon(lecon, n) {
     const titre = echapper(lecon.titre);
-    const sousTitre = lecon.sousTitre ? `<p>${echapper(lecon.sousTitre)}</p>` : '';
-    const description = lecon.description ? `<p>${echapper(lecon.description)}</p>` : '';
+    // Une phrase courte et simple (`resume`, demandé le 09/12) ; sinon le sous-titre.
+    const phrase = lecon.resume || lecon.sousTitre;
+    const resume = (phrase ? `<p>${echapper(phrase)}</p>` : '') +
+        // La description longue reste pour l'index du chat (build-chat-knowledge.js), cachée à l'écran.
+        (lecon.description ? `\n          <p class="pour-le-chat" hidden>${echapper(lecon.description)}</p>` : '');
     const icone = echapper(lecon.icone || '📄');
 
     if (lecon.statut === 'prete') {
@@ -48,8 +51,7 @@ function etapeLecon(lecon, n) {
           <span class="icone" aria-hidden="true">${icone}</span>
           <span class="etiquette prete">Disponible</span>
           <h3>${titre}</h3>
-          ${sousTitre}
-          ${description}
+          ${resume}
         </a>
       </li>`;
     }
@@ -60,8 +62,7 @@ function etapeLecon(lecon, n) {
           <span class="icone" aria-hidden="true">${icone}</span>
           <span class="etiquette attente">À venir</span>
           <h3>${titre}</h3>
-          ${sousTitre}
-          ${description}
+          ${resume}
         </div>
       </li>`;
 }
@@ -102,7 +103,7 @@ function carteComposition(matiere) {
           <span class="interro-eclair" aria-hidden="true">📝</span>
           <span class="interro-texte">
             <strong class="interro-titre">Composition blanche</strong>
-            <span class="interro-detail">${sujets} sujet${sujets > 1 ? 's' : ''} sur 20, comme en classe · ${info.duree} min, ou un exercice à la fois</span>
+            <span class="interro-detail">${sujets} sujet${sujets > 1 ? 's' : ''} sur 20, comme en classe. ${info.duree} min.</span>
           </span>
           <span class="interro-fleche" aria-hidden="true">→</span>
         </a>
@@ -124,9 +125,9 @@ ${lecons.map((l, i) => etapeLecon(l, i + 1)).join('\n')}
         : sommaireVide(matiere);
 
     const compte = lecons.length
-        ? `${pretes} leçon${pretes > 1 ? 's' : ''} disponible${pretes > 1 ? 's' : ''}` +
+        ? `Mes ${pretes} leçon${pretes > 1 ? 's' : ''}` +
           (lecons.length > pretes ? ` · ${lecons.length - pretes} à venir` : '')
-        : 'Sommaire à remplir';
+        : 'Mes leçons';
 
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -146,6 +147,7 @@ ${lecons.map((l, i) => etapeLecon(l, i + 1)).join('\n')}
 <link rel="stylesheet" href="../css/lecon-5e.css">
 <link rel="stylesheet" href="../css/interro.css">
 <link rel="stylesheet" href="../css/jeu.css">
+<link rel="stylesheet" href="../css/cahier.css">
 </head>
 <body class="lecon-5e page-matiere" data-matiere="${echapper(matiere.id)}">
 <header>
@@ -156,13 +158,14 @@ ${lecons.map((l, i) => etapeLecon(l, i + 1)).join('\n')}
 
 <main class="content">
   <section class="container">
-    <h2>Mes leçons — ${echapper(compte)}</h2>
+    <h2>${echapper(compte)}</h2>
 ${corps}
   </section>
 </main>
 
 <p class="pied">Révisions de Karniella · ${echapper(programme.niveau)} · ${echapper(programme.anneeScolaire)}</p>
 
+<script src="../js/cahier.js" defer></script>
 <script src="../js/chemin.js" defer></script>
 <script src="../js/interro.js" defer></script>
 <script src="../js/lecons-saisies.js" defer></script>
@@ -298,6 +301,7 @@ function ecrireProgrammeJS(programme, matieres) {
                 id: l.id,
                 titre: l.titre,
                 sousTitre: l.sousTitre || '',
+                resume: l.resume || '',
                 icone: l.icone || '📄',
                 statut: l.statut,
                 mission: Boolean(l.mission)

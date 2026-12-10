@@ -34,8 +34,9 @@ est dans la section « Écrire simple » ci-dessous.
 - Fidèle au cahier ou au manuel envoyé (photo, PDF, vocal). Ce qui est
   complété ou deviné va dans un encadré `important-box data-hors-chat`
   « ✏️ À vérifier dans ton cahier ».
-- Entrée dans `data/programme-5e.json` (`statut: "prete"`, `mission: true`),
-  questions dans `data/section-questions.json`, mission de 3 minutes dans
+- Entrée dans `data/programme-5e.json` (`statut: "prete"`, `mission: true`,
+  et `resume` : une phrase simple de 8 mots au plus, qui dit de quoi parle la
+  leçon, comme « Comment naissent les champignons. »), questions dans `data/section-questions.json`, mission de 3 minutes dans
   `data/missions/<slug>.json` (format de `docs/prompt-missions.md`).
 - Interro surprise dans `data/interros/<slug>.json` : questions de cours et
   vrai ou faux (format de `docs/prompt-interros.md`), `date` = jour de
@@ -123,6 +124,28 @@ est dans la section « Écrire simple » ci-dessous.
   redonnés (question, bonne réponse, explication, notion à revoir), et elle
   refait tout de suite ces questions. La leçon reste fermée jusque-là. Ensuite,
   « À revoir » devient un lien vers le sous-chapitre (demandé le 29/11).
+- **Illustrer chaque notion, et la faire agir** (demandé le 09/12 : « elle
+  oublie le texte aussitôt qu'elle l'a lu ») :
+  - chaque notion a une **image qui porte l'idée** (schéma légendé, carte,
+    frise, tableau), jamais une image pour décorer ;
+  - chaque partie a au moins une **activité** de `js/activites.js` (à
+    charger juste avant `js/cartes-lecon.js`), sous un `<h3>` court
+    (« 🕹️ Range les causes ») : `legende` (un dessin, des numéros : elle
+    touche le numéro de chaque nom), `etapes` (un processus ou un cycle à
+    remettre dans l'ordre), `tri` (des étiquettes à ranger dans 2 à 4
+    boîtes). Le balisage est en tête de `js/activites.js`. Chaque nom,
+    étape ou étiquette peut avoir un `data-pourquoi` d'une phrase ;
+  - un schéma du cours qui porte des noms devient une activité `legende`
+    (les noms écrits dans le dessin prennent `data-n`) ;
+  - **« Sans regarder ! »** est automatique (`js/cartes-lecon.js`) : après
+    la lecture d'une notion, le texte se cache et revient avec 1 à 3 **mots
+    en gras** à retrouver parmi des étiquettes. Donc : mettre les mots clés
+    en gras (ceux de la définition d'abord), jamais un mot vague.
+    `data-rappel="non"` sur un bloc l'en retire ;
+  - pas d'animation pour décorer : seulement ce qui bouge vraiment ou ce
+    qu'elle manipule ;
+  - lisible sur téléphone (390 px) et sur sa **tablette 11 pouces en
+    paysage** (environ 1194 × 834) : vérifier les deux.
 - **Des questions de composition** (demandé le 08/12, après 3/20 en
   physique ; toutes les matières en ont) : chaque nouvelle leçon ajoute ses
   questions dans `data/compositions/<matière>.json`, réparties dans les
@@ -152,6 +175,33 @@ exercice (la case vide, la question du quiz, la carte en cours). Doux et
 prévisible : pas de rouge, pas de clignotement, un petit son coupable. Chaque
 relance part dans le suivi (type `relance`, `supabase/suivi.sql`). Pour
 essayer : `KarniellaRelance.essayer(0)` (ou 1, 2) dans la console.
+
+## Page d'accueil : une seule mission
+
+Demandé le 09/12 (« trop chargée ») : l'accueil montre **une seule action
+principale**. Dans l'ordre : le salut, **les 8 matières en tuiles** (en haut,
+demandé le 09/12), puis la mission : Aya dit la prochaine étape du programme
+du jour et pourquoi, un gros bouton « C'est parti ! » y mène (`js/accueil.js`,
+`rendreGalop`). À côté : le programme, puis une ligne (série, jauge,
+récompenses), et demain. Les tuiles restent basses : « C'est parti ! » doit
+se voir sans défiler, sur téléphone et sur tablette. Toutes les leçons sont
+dans la vue `#sommaire` (onglet « Leçons »), les badges dans `#mes-badges`. L'interro surprise est une étape
+du programme. Un nouveau bloc sur l'accueil devient une étape du programme ou
+va dans une de ces vues : jamais un bloc de plus en haut.
+
+## Les listes se feuillettent comme un cahier
+
+Demandé le 09/12 (« la liste des leçons est trop longue… flip book ») :
+`js/cahier.js` (avec `css/cahier.css`) range une longue liste en pages. Sur
+téléphone, une page à la fois ; sur tablette, le cahier ouvert (2 pages).
+Karniella tourne la page du doigt, avec les flèches ou avec les onglets.
+- La liste des leçons (`#sommaire`, `js/accueil.js`) : une matière par page,
+  6 leçons au plus (au-delà, la matière prend deux pages). Pendant une
+  recherche, les pages s'affichent l'une sous l'autre.
+- Les pages des matières (`5e/<matiere>.html`, `js/chemin.js`) : 4 leçons par
+  page ; le cahier s'ouvre sur la prochaine leçon à faire.
+- Une nouvelle liste longue devient un cahier (`KarniellaCahier.monter`),
+  jamais une page de plus de 2 écrans sur téléphone.
 
 ## Clair, plein écran, app installée
 
@@ -195,6 +245,8 @@ Demandé le 14/10 : des leçons courtes, que Karniella comprend du premier coup.
   « rédigé d'après le programme », « aide en plus », « j'entends »…). La
   provenance va dans `docs/sources/` et dans le message de commit.
 - Phrases d'environ 15 mots, une idée par phrase, tutoiement, mots simples.
+  Les phrases de l'interface (Aya, boutons, sous les titres) : 10 mots au
+  plus (demandé le 09/12 : « il faut des phrases simples »).
 - Au plus un encadré 🐴 par partie (1 à 3 phrases) ; ⚠️ seulement pour un vrai
   piège ou un danger ; pas d'idée dite deux fois.
 - « ✏️ À vérifier dans ton cahier » : un seul par onglet au plus, à la fin,
@@ -207,6 +259,14 @@ Demandé le 14/10 : des leçons courtes, que Karniella comprend du premier coup.
 - On ne simplifie jamais le texte du cahier ni les textes d'étude (seule
   l'orthographe est corrigée), ni les définitions, les schémas, les exercices
   et leurs corrections.
+- **Les skills d'écriture et de design** (`.claude/skills/`, ajoutés le 09/12 :
+  anti-slop, humanizer, stop-slop, impeccable…) relisent seulement nos
+  phrases et l'interface. Ils ne touchent jamais au texte du cahier, aux
+  définitions, aux textes d'étude ni aux citations. CLAUDE.md passe avant
+  eux : on garde les « », les tirets de dialogue, les phrases en « parce
+  que » et les questions-réponses, utiles à une élève de 5e. Ne pas lancer
+  les scripts d'`impeccable` (ils téléchargent un programme), ni ses hooks,
+  ni `npx impeccable login`.
 
 ## Leçons d'anglais : bouton de traduction sur chaque phrase
 

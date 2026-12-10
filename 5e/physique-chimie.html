@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="../css/lecon-5e.css">
 <link rel="stylesheet" href="../css/interro.css">
 <link rel="stylesheet" href="../css/jeu.css">
+<link rel="stylesheet" href="../css/cahier.css">
 </head>
 <body class="lecon-5e page-matiere" data-matiere="physique-chimie">
 <header>
@@ -26,13 +27,13 @@
 
 <main class="content">
   <section class="container">
-    <h2>Mes leçons — 5 leçons disponibles</h2>
+    <h2>Mes 5 leçons</h2>
       <div class="composition-matiere">
         <a class="interro-carte" href="composition.html?matiere=physique-chimie">
           <span class="interro-eclair" aria-hidden="true">📝</span>
           <span class="interro-texte">
             <strong class="interro-titre">Composition blanche</strong>
-            <span class="interro-detail">3 sujets sur 20, comme en classe · 45 min, ou un exercice à la fois</span>
+            <span class="interro-detail">3 sujets sur 20, comme en classe. 45 min.</span>
           </span>
           <span class="interro-fleche" aria-hidden="true">→</span>
         </a>
@@ -46,8 +47,8 @@
           <span class="icone" aria-hidden="true">🔌</span>
           <span class="etiquette prete">Disponible</span>
           <h3>Révisions de rentrée</h3>
-          <p>Circuits électriques et états de la matière</p>
-          <p>Ce qu&#39;il faut avoir retenu de la 6e avant d&#39;attaquer le programme.</p>
+          <p>Le circuit et les états de la matière.</p>
+          <p class="pour-le-chat" hidden>Ce qu&#39;il faut avoir retenu de la 6e avant d&#39;attaquer le programme.</p>
         </a>
       </li>
       <li class="chemin-etape" data-lecon="physique-chimie-les-melanges">
@@ -56,8 +57,8 @@
           <span class="icone" aria-hidden="true">🥤</span>
           <span class="etiquette prete">Disponible</span>
           <h3>Les mélanges</h3>
-          <p>Dissolution et mélange homogène</p>
-          <p>Le sucre dans l&#39;eau : il ne disparaît pas, il se dissout.</p>
+          <p>Le sucre se dissout dans l&#39;eau.</p>
+          <p class="pour-le-chat" hidden>Le sucre dans l&#39;eau : il ne disparaît pas, il se dissout.</p>
         </a>
       </li>
       <li class="chemin-etape" data-lecon="physique-chimie-tension-nominale">
@@ -66,8 +67,8 @@
           <span class="icone" aria-hidden="true">🔋</span>
           <span class="etiquette prete">Disponible</span>
           <h3>Tension nominale d&#39;un générateur et d&#39;un récepteur</h3>
-          <p>Leçon 1 — Sous-tension, surtension, lampe adaptée</p>
-          <p>Les inscriptions sur une pile et une lampe, et ce qui se passe quand les tensions ne vont pas ensemble.</p>
+          <p>La tension de la pile et de la lampe.</p>
+          <p class="pour-le-chat" hidden>Les inscriptions sur une pile et une lampe, et ce qui se passe quand les tensions ne vont pas ensemble.</p>
         </a>
       </li>
       <li class="chemin-etape" data-lecon="physique-chimie-association-lampes">
@@ -76,8 +77,8 @@
           <span class="icone" aria-hidden="true">💡</span>
           <span class="etiquette prete">Disponible</span>
           <h3>Association de lampes électriques</h3>
-          <p>Leçon 2 — En série, en dérivation, court-circuit</p>
-          <p>Une seule boucle ou une boucle par lampe : ce qui change quand une lampe grille.</p>
+          <p>Des lampes en série ou en dérivation.</p>
+          <p class="pour-le-chat" hidden>Une seule boucle ou une boucle par lampe : ce qui change quand une lampe grille.</p>
         </a>
       </li>
       <li class="chemin-etape" data-lecon="physique-chimie-association-piles">
@@ -86,8 +87,8 @@
           <span class="icone" aria-hidden="true">🔦</span>
           <span class="etiquette prete">Disponible</span>
           <h3>Association de piles en série</h3>
-          <p>Leçon 3 — Concordance, opposition, pile plate, lampe torche</p>
-          <p>Le + contre le − : les tensions s&#39;ajoutent. Le + contre le + : elles se retranchent.</p>
+          <p>Deux piles : la tension change.</p>
+          <p class="pour-le-chat" hidden>Le + contre le − : les tensions s&#39;ajoutent. Le + contre le + : elles se retranchent.</p>
         </a>
       </li>
       </ol>
@@ -96,6 +97,7 @@
 
 <p class="pied">Révisions de Karniella · 5e · 2026-2027</p>
 
+<script src="../js/cahier.js" defer></script>
 <script src="../js/chemin.js" defer></script>
 <script src="../js/interro.js" defer></script>
 <script src="../js/lecons-saisies.js" defer></script>

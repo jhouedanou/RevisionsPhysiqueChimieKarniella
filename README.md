@@ -461,19 +461,28 @@ contexte donné au modèle est relu côté serveur depuis `data/chat/`.
 
 ## 🏠 La page d'accueil
 
-Volontairement courte : un en-tête, une recherche, le sommaire des leçons groupé
-par matière, un pied de page. Elle est passée de **828 à 66 lignes** — ses
-349 lignes de CSS et 313 lignes de JS vivent maintenant dans `css/accueil.css`,
-`js/accueil.js` et `js/inscrire-sw.js`.
+**Une seule mission** (09/12, « trop chargée ») : en haut, le salut et les
+8 matières en tuiles. Puis Aya dit la prochaine étape du programme du jour et
+pourquoi ; un gros bouton « C'est parti ! » y mène, visible sans défiler. À
+côté, le programme (erreurs du jour, interro surprise, réciter le cours,
+exercice de composition, leçon du jour), puis une ligne série · jauge ·
+récompenses et les cours de demain. La page est
+passée d'environ 12 écrans de haut à 2,5 sur téléphone, et tient presque dans
+un écran de tablette en paysage.
 
-Ce qui a été retiré : la section « Programme », **qui listait une deuxième fois
-les mêmes leçons que les cartes de matières** — c'était la vraie cause de la
-surcharge. Avec elle sont partis le bandeau « Ta session en 3 étapes », le titre
-d'accroche, les deux boutons d'appel à l'action et la ligne de compteurs.
+**Les listes se feuillettent comme un cahier** (09/12, `js/cahier.js`) : la
+liste des leçons montre une matière par page, les pages des matières 4 leçons
+par page. On tourne la page du doigt, avec les flèches ou les onglets ; sur
+tablette, le cahier est ouvert sur deux pages. Sous chaque titre de leçon, une
+phrase courte (`resume` dans `data/programme-5e.json`).
 
-Les matières encore vides ne prennent **pas** un bloc chacune : elles sont
-réunies sur une ligne « Bientôt ». Six blocs vides sur huit alourdiraient la page
-au lieu de l'éclaircir.
+Trois vues sur la même page (`js/accueil.js`, selon l'ancre) :
+- sans ancre : « Aujourd'hui » ;
+- `#sommaire` : toutes les leçons et la recherche (onglet « Leçons ») ;
+- `#mes-badges` : les récompenses (onglet « Badges »).
+
+Les matières encore vides ne prennent **pas** un bloc chacune : dans la vue
+des leçons, elles sont réunies sur une ligne « Bientôt ».
 
 La recherche de l'accueil filtre **carte par carte** : noms de matières, titres
 de leçons **et titres des notions** (via l'index du chat). Taper « canteen » ou
@@ -495,8 +504,8 @@ Chargée par `chat-assistant.js` : aucune page HTML à modifier.
 ### 🔥 Série de jours et 🏅 badges
 
 `js/progression.js` note chaque jour de révision (leçon ouverte ou quiz fait).
-L'accueil affiche la série, le programme du jour (plus bas) et la dernière
-leçon ouverte. `js/badges.js` déduit les badges de la progression, les garde une fois
+L'accueil affiche la série et le programme du jour ; sa dernière étape mène
+à la dernière leçon ouverte. `js/badges.js` déduit les badges de la progression, les garde une fois
 gagnés (clé `karniella-badges`) et affiche un message de félicitations à chaque nouveau
 badge, ou au premier progrès du jour quand la série continue. Chaque nouveau badge
 s'affiche dans la bannière « Récompense débloquée » avec sa médaille dessinée

@@ -700,6 +700,113 @@ main.content > .kv-reglage { margin: 0 0 14px; }
 
 /* Le « Pourquoi ? » d'Aya : l'explication, sous l'observation. */
 .si-pourquoi { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--bord); font-weight: 500; font-size: 14px; }
+
+/* ============================================================
+   Activités (js/activites.js) : légende, étapes, tri
+   Téléphone : en colonne. Tablette en paysage : côte à côte.
+   ============================================================ */
+.act { text-align: left; }
+.act, .act * { box-sizing: border-box; }
+.act-aya { margin: 0 0 10px; }
+.act-corps { display: grid; gap: 12px; }
+.act-actions { display: flex; justify-content: center; margin-top: 12px; }
+.act-actions:empty { display: none; }
+.act-suivant, .act-refaire { min-height: 48px; padding: 0 22px; font-size: 16px; }
+
+/* Légende : les ronds numérotés du dessin et la liste des noms */
+.act-dessin svg { display: block; width: 100%; height: auto; max-height: 60vh; }
+.act-repere { cursor: pointer; outline: none; }
+.act-dessin .act-cache { display: none; }
+.act-repere circle { fill: var(--surface); stroke: var(--l5-rose); stroke-width: 2.5; }
+.act-repere text { font-weight: 800; fill: currentColor; pointer-events: none; }
+.act-repere:focus-visible circle { stroke: var(--focus); stroke-width: 4; }
+.act-repere.vu circle { fill: var(--rose-pale); }
+.act-repere.juste circle { fill: var(--succes-fond); stroke: var(--succes-bord); }
+.act-repere.indice circle { stroke: var(--boite-important-texte); stroke-width: 4; stroke-dasharray: 4 3; }
+.act-noms { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.act-nom {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 12px;
+    border: 2px solid var(--bord); border-radius: 12px; background: var(--surface); color: inherit;
+    font: inherit; font-size: 16px; text-align: left; cursor: pointer;
+}
+.act-nom:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.act-num {
+    flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid var(--l5-rose); font-weight: 800;
+}
+.act-nom .act-texte { font-weight: 700; }
+.act-nom.vu { border-color: var(--l5-rose); background: var(--rose-pale); }
+.act-nom.juste { border-color: var(--succes-bord); background: var(--succes-fond); color: var(--succes-texte); }
+.act-nom.indice { border-color: var(--boite-important-texte); border-style: dashed; }
+
+/* Étapes : la frise et les cartes à remettre dans l'ordre */
+.act-frise { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
+.act-etape {
+    position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px;
+    min-height: 56px; padding: 8px 12px; border: 2px solid var(--l5-rose); border-radius: 14px; background: var(--surface);
+}
+.act-etape:not(:last-child)::after {
+    content: "↓"; position: absolute; left: 50%; bottom: -25px; transform: translateX(-50%);
+    font-size: 20px; font-weight: 800; color: var(--l5-rose); line-height: 1;
+}
+.act-etape.vide { border-style: dashed; border-color: var(--bord); color: var(--doux); }
+.act-etape.juste { border-color: var(--succes-bord); background: var(--succes-fond); }
+.act-etape.arrive { animation: act-arrive .3s ease-out; }
+.act-picto { font-size: 30px; line-height: 1; min-width: 1.2em; text-align: center; }
+.act-rang {
+    display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--l5-rose); color: var(--surface); font-weight: 800; font-size: 14px;
+}
+.act-boucle { align-self: center; padding: 4px 12px; border-radius: 999px; background: var(--rose-pale); font-weight: 700; }
+.act-pile { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.act-pile:empty { display: none; }
+.act-carte, .act-etiquette {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 14px;
+    border: 2px solid var(--bord); border-radius: 14px; background: var(--surface-grise); color: inherit;
+    font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.act-carte { flex: 1 1 100%; }
+.act-carte:focus-visible, .act-etiquette:focus-visible, .act-boite:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.act-carte.place, .act-etiquette.place { display: none; }
+.act-carte.indice, .act-boite.indice { border-color: var(--boite-important-texte); border-style: dashed; border-width: 3px; }
+.act-carte.pas-encore { border-color: var(--boite-important-bord); animation: si-secoue .4s ease-in-out 1; }
+
+/* Tri : les étiquettes en haut, les boîtes dessous */
+.act-etiquette { border-radius: 999px; }
+.act-etiquette[aria-pressed="true"] { border-color: var(--l5-rose); background: var(--rose-pale); box-shadow: 0 0 0 2px var(--l5-rose); }
+.act-boites { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.act-boite {
+    display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 110px; padding: 10px;
+    border: 2px solid var(--l5-rose); border-radius: 14px; background: var(--surface); color: inherit;
+    font: inherit; text-align: left; cursor: pointer;
+}
+.act-boite-titre { font-weight: 800; font-size: 16px; color: var(--l5-rose); text-align: center; }
+.act-boite-liste { display: flex; flex-wrap: wrap; gap: 6px; }
+.act-range {
+    padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--succes-bord);
+    background: var(--succes-fond); color: var(--succes-texte); font-size: 14px; font-weight: 700;
+}
+
+@keyframes act-arrive { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .act-etape.arrive, .act-carte.pas-encore { animation: none; }
+}
+
+/* Tablette en paysage (11 pouces : environ 1194 × 834) */
+@media (min-width: 900px) {
+    .act-legende .act-corps { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 20px; }
+    .act-frise { display: grid; grid-template-columns: repeat(var(--act-n, 4), minmax(0, 1fr)); gap: 14px 28px; }
+    .act-etape {
+        grid-template-columns: 1fr; justify-items: center; text-align: center;
+        align-content: start; padding: 12px 10px;
+    }
+    .act-etape:not(:last-child)::after { content: "→"; left: auto; right: -24px; bottom: auto; top: 50%; transform: translateY(-50%); }
+    .act-boucle { grid-column: 1 / -1; justify-self: center; }
+    .act-picto { font-size: 34px; }
+    .act-carte { flex: 1 1 calc(33% - 8px); }
+    .act-boites { grid-template-columns: repeat(var(--act-colonnes, 2), minmax(0, 1fr)); }
+    .act-boite { min-height: 160px; }
+}
 /* Un curseur à glisser (figures de maths). */
 .si-curseur { display: flex; flex-direction: column; align-items: stretch; gap: 2px; width: 100%; max-width: 300px; font-weight: 800; text-align: center; }
 .si-curseur input { width: 100%; min-height: 36px; accent-color: var(--l5-rose); cursor: pointer; }
@@ -795,12 +902,38 @@ a.carte-lecon:focus-visible { outline: 3px solid var(--focus); outline-offset: 3
 .chemin-infos .chip { min-height: 32px; padding: 2px 11px; font-size: .92rem; }
 .chemin-jauge { margin: 4px 0 18px; padding: 16px 18px; border: 2px solid var(--bord); border-radius: 20px; background: var(--surface); }
 .chemin-jauge[hidden] { display: none; }
+/* Le chemin en cahier à feuilleter (js/chemin.js, js/cahier.js) : 4 leçons par page. */
+.chemin-page { padding: 16px 16px 40px; }
+.chemin-page .chemin { margin: 0; }
+.chemin-page-titre { margin: 0 0 12px; font-weight: 800; color: var(--matiere-texte, var(--encre)); }
+.chemin-page .chemin { gap: 12px; }
+.chemin .carte-lecon {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icone titre" "icone phrase" "infos infos";
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 0;   /* pas la hauteur des cartes d'une leçon (js/cartes-lecon.js) */
+    margin: 0;
+    padding: 12px 14px;
+}
+.chemin .carte-lecon .icone { grid-area: icone; font-size: 26px; }
+.chemin .carte-lecon h3 { grid-area: titre; font-size: 16px; line-height: 1.25; }
+.chemin .carte-lecon p { grid-area: phrase; font-size: 13.5px; line-height: 1.35; }
+.chemin .etiquette.prete { display: none; }
+.chemin .etiquette.attente { grid-column: 2; justify-self: start; }
+.chemin .chemin-infos { grid-area: infos; margin-top: 8px; }
+.chemin .chemin-numero { margin-top: 4px; }
 
 @media (max-width: 480px) {
     .chemin-etape { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
     .chemin-numero { width: 40px; height: 40px; font-size: 1.1rem; }
     .chemin-etape:not(:last-child)::before { left: 18px; top: 48px; }
     .chemin-action { margin-left: 0; }
+    /* Dans le cahier, sur téléphone : le numéro suffit, le titre garde la place. */
+    .chemin-page { padding: 12px 10px 40px; }
+    .chemin .carte-lecon { grid-template-columns: minmax(0, 1fr); grid-template-areas: "titre" "phrase" "infos"; }
+    .chemin .carte-lecon .icone { display: none; }
 }
 
 /* Leçon pas encore saisie : visible, mais clairement inerte. */
@@ -1096,6 +1229,33 @@ html.cartes-ouvertes { overflow: hidden; }
 .passage-retour.juste strong { color: var(--succes-texte); }
 .passage-retour.faux strong { color: var(--erreur-texte); }
 .passage-retour p { margin: 4px 0 8px; }
+/* « Sans regarder ! » (js/cartes-lecon.js) : le texte se cache, il revient avec des trous. */
+.carte-lecon.en-rappel > :not(.carte-etiquette):not(h2):not(h3):not(h4):not(h5):not(.rappel) { display: none; }
+.carte-lecon:not(.en-rappel) > .rappel { display: none; }
+.rappel-fini .rappel-etiquettes,
+.rappel-fini .rappel-verifier { display: none; }
+.rappel-aya { margin: 0 0 10px; }
+.rappel-texte > * { margin-top: 0; }
+.rappel-texte .definition-box, .rappel-texte .note-box { margin: 0 0 10px; }
+.rappel-trou {
+    display: inline-block; min-width: 5.5em; min-height: 36px; margin: 2px 2px; padding: 2px 10px;
+    border: 2px dashed var(--l5-rose); border-radius: 10px;
+    background: var(--surface); color: var(--encre);
+    font: inherit; font-weight: 800; cursor: pointer; vertical-align: baseline;
+}
+.rappel-trou.actif { border-style: solid; box-shadow: 0 0 0 3px var(--rose-pale, var(--boite-important)); }
+.rappel-trou.juste, .rappel-trou.montre { border: 2px solid var(--succes-bord); background: var(--succes-fond); color: var(--succes-texte); }
+.rappel-trou.faux { border: 2px solid var(--erreur-bord); background: var(--erreur-fond); color: var(--erreur-texte); }
+.rappel-trou:focus-visible, .rappel-etiquette:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rappel-etiquettes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+.rappel-etiquette {
+    min-height: 44px; padding: 6px 14px;
+    border: 2px solid var(--bord); border-radius: 999px;
+    background: var(--surface-grise); color: var(--encre);
+    font: inherit; font-weight: 800; cursor: pointer;
+}
+.rappel-etiquette:disabled { opacity: .35; cursor: default; }
+
 /* Une partie pas terminée : pas de bouton vers la suite, pas de repère de fin. */
 .en-cartes:not(.partie-faite) .fin-etape { display: none; }
 .suite-suivant:disabled { opacity: .45; cursor: not-allowed; }
@@ -1368,6 +1528,7 @@ main.content > .trad-tout { display: block; margin: 0 0 14px auto; }
    naviguer, écouter ou jouer reste à l'écran. */
 
 @media print {
+    .act-actions, .act-pile, .act-aya { display: none; }
     /* Le papier est toujours clair, quel que soit le thème choisi à l'écran.
        :root:root l'emporte sur html[data-theme="dark"] et html[data-skin]. */
     html:root:root {

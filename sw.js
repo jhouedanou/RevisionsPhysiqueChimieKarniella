@@ -10,7 +10,7 @@
 // Seules les images et les polices, qui ne changent jamais, restent
 // « cache d'abord ».
 
-const CACHE_NAME = 'karniella-cache-v99';
+const CACHE_NAME = 'karniella-cache-v102';
 const DATA_CACHE_NAME = 'karniella-data-v1';
 
 // Au-delà, on sert la copie en cache (si on en a une) et le réseau continue
@@ -45,6 +45,7 @@ const FILES_TO_CACHE = [
     '/css/imprimer-quiz.css',
     '/css/composition.css',
     '/css/accueil.css',
+    '/css/cahier.css',
     '/css/lecon-5e.css',
     '/css/section-quiz.css',
     '/css/recherche.css',
@@ -52,6 +53,7 @@ const FILES_TO_CACHE = [
     '/css/emploi-du-temps.css',
     '/css/jeu.css',
 
+    '/js/cahier.js',
     '/js/accueil.js',
     '/js/imprimer-quiz.js',
     '/js/composition.js',
@@ -63,6 +65,7 @@ const FILES_TO_CACHE = [
     '/js/lecon-5e.js',
     '/js/schema-interactif.js',
     '/js/a-completer.js',
+    '/js/activites.js',
     '/js/cartes-lecon.js',
     '/js/lecture-vocale.js',
     '/js/recherche.js',
