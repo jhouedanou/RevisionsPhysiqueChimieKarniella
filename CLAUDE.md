@@ -166,6 +166,21 @@ est dans la section « Écrire simple » ci-dessous.
   dans `docs/sources/`. Ajouter à l'interro des questions sur le cahier et
   mettre sa `date` au jour de l'ajout.
 
+## Aventure (pilote)
+
+Demandé le 10/12 (« le format actuel est trop rigide… comme un dessin
+animé ») : une leçon peut se vivre comme une aventure. Pilote : « Le portrait
+complexe ». Les compositions gardent leur format.
+- `js/aventure.js` (à charger après `js/cartes-lecon.js`), `css/aventure.css`
+  et `<body data-aventure="oui">`. L'histoire est dans
+  `data/aventures/<slug>.json` (format en tête de `js/aventure.js`).
+- Chaque chapitre (onglet) s'ouvre sur une scène dessinée : des répliques de
+  10 mots au plus, et un choix dont la réponse change la scène. À la fin du
+  chapitre, une bobine. Après le quiz, « Voir ton film » joue son texte.
+- Le contenu ne change pas : cartes, activités, exercices et quiz restent.
+- `?classique=1` : la leçon sans aventure.
+- À étendre aux autres leçons seulement après l'avis de Karniella.
+
 ## Relance après 1 minute sans rien faire
 
 Demandé le 29/11 : Karniella reste parfois sans rien faire devant l'écran.
