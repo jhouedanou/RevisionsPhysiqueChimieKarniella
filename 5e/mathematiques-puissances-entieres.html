@@ -189,6 +189,39 @@
       </ul>
     </div>
 
+    <h3>🕹️ Nomme la base et l'exposant</h3>
+    <div class="schema-interactif" data-schema="legende" data-rayon="12"
+         data-points="34,124 88,28 178,128"
+         data-pourquoi="L'exposant compte les facteurs : 3⁴ = 3 × 3 × 3 × 3 = 81. Ce n'est pas 3 × 4.">
+      <svg viewBox="0 0 320 150" role="img" aria-label="3 exposant 4 égale 3 fois 3 fois 3 fois 3, égale 81. Un numéro sous la base 3, un à côté de l'exposant 4, un sous les quatre facteurs.">
+        <text x="34" y="90" font-size="48" font-weight="700" text-anchor="middle">3</text>
+        <text x="60" y="54" font-size="26" font-weight="700" text-anchor="middle" style="fill:var(--rose)">4</text>
+        <g font-size="26" font-weight="700" text-anchor="middle">
+          <text x="92" y="88">=</text>
+          <text x="118" y="88">3</text>
+          <text x="138" y="88">×</text>
+          <text x="158" y="88">3</text>
+          <text x="178" y="88">×</text>
+          <text x="198" y="88">3</text>
+          <text x="218" y="88">×</text>
+          <text x="238" y="88">3</text>
+          <text x="262" y="88">=</text>
+          <text x="292" y="88">81</text>
+        </g>
+        <path d="M108 98 Q108 106 116 106 H170 Q178 106 178 114 Q178 106 186 106 H240 Q248 106 248 98" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M34 98 V110 M77 33 L68 40" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <text data-n="1" x="52" y="129" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--l5-rose)">base</text>
+        <text data-n="2" x="104" y="33" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--l5-rose)">exposant</text>
+        <text data-n="3" x="196" y="133" font-size="15" font-weight="700" text-anchor="start" style="fill:var(--l5-rose)">4 facteurs égaux</text>
+      </svg>
+      <ol>
+        <li data-pourquoi="a, ici 3 : le nombre qu'on multiplie par lui-même.">la base</li>
+        <li data-pourquoi="n, ici 4 : il dit combien de facteurs on écrit.">l'exposant</li>
+        <li data-pourquoi="On écrit 3 quatre fois. Ce n'est pas 3 × 4 !">les facteurs</li>
+      </ol>
+      <p class="si-legende">3<sup>4</sup> = 3 × 3 × 3 × 3 = 81, et pas 3 × 4.</p>
+    </div>
+
     <h3>🕹️ Essaie toi-même</h3>
     <p>Choisis le nombre a et l'exposant n.</p>
     <div class="schema-interactif" data-schema="puissance"></div>
@@ -225,6 +258,21 @@
       <p>(−3)<sup>2</sup> = (−3) × (−3) = <strong>+9</strong>, mais −3<sup>2</sup>
       = −(3 × 3) = <strong>−9</strong>. Sans parenthèses, la puissance porte seulement
       sur le 3.</p>
+    </div>
+
+    <h3>🕹️ Range : positive ou négative ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Base négative : exposant pair, les signes − s'annulent par deux ; exposant impair, il en reste un. Attention aux parenthèses !">
+      <ul data-boite="Positive" data-image="➕">
+        <li data-pourquoi="Base négative, exposant pair : (−2)⁴ = +16.">(−2)<sup>4</sup></li>
+        <li data-pourquoi="Exposant pair : (−3) × (−3) = +9.">(−3)<sup>2</sup></li>
+        <li data-pourquoi="La base 2 est positive : sa puissance aussi.">2<sup>3</sup></li>
+      </ul>
+      <ul data-boite="Négative" data-image="➖">
+        <li data-pourquoi="Base négative, exposant impair : (−2)⁵ = −32.">(−2)<sup>5</sup></li>
+        <li data-pourquoi="Exposant impair : il reste un signe −.">(−2)<sup>3</sup></li>
+        <li data-pourquoi="Sans parenthèses, la puissance porte seulement sur le 3.">−3<sup>2</sup></li>
+      </ul>
     </div>
 
     <h3>b) Produit de deux puissances de même base</h3>
@@ -265,6 +313,23 @@
       <p>(2 × 5)<sup>3</sup> = 2<sup>3</sup> × 5<sup>3</sup> = 8 × 125 = 1 000.
       Vérification : 10<sup>3</sup> = 1 000. ✓</p>
     </div>
+
+    <h3>🕹️ Range : quelle propriété ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Même base : on additionne les exposants. Puissance d'une puissance : on multiplie les exposants. Même exposant : on multiplie les bases.">
+      <ul data-boite="J'additionne les exposants" data-image="➕">
+        <li data-pourquoi="Même base 2 : 5 + 3 = 8, donc 2⁸.">2<sup>5</sup> × 2<sup>3</sup></li>
+        <li data-pourquoi="Même base 2 : 3 + 2 = 5, donc 2⁵.">2<sup>3</sup> × 2<sup>2</sup></li>
+        <li data-pourquoi="Même base −2 : 3 + 2 = 5, donc (−2)⁵.">(−2)<sup>3</sup> × (−2)<sup>2</sup></li>
+      </ul>
+      <ul data-boite="Je multiplie les exposants" data-image="✖️">
+        <li data-pourquoi="Une puissance de puissance : 3 × 2 = 6, donc 2⁶.">(2<sup>3</sup>)<sup>2</sup></li>
+      </ul>
+      <ul data-boite="Je multiplie les bases" data-image="🤝">
+        <li data-pourquoi="Même exposant 4 : 3 × 5 = 15, donc 15⁴.">3<sup>4</sup> × 5<sup>4</sup></li>
+        <li data-pourquoi="Même exposant 3 : 2 × 5 = 10, donc 10³.">2<sup>3</sup> × 5<sup>3</sup></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -284,6 +349,17 @@
       </ol>
       <p>La puissance passe <strong>avant</strong> la multiplication : elle est
       « prioritaire ».</p>
+    </div>
+
+    <h3>🕹️ Remets les calculs dans l'ordre</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="Parenthèses, puissances, × et ÷, puis + et −. La puissance passe avant la multiplication.">
+      <ol>
+        <li data-image="📦" data-pourquoi="Les calculs entre parenthèses sont prioritaires.">les parenthèses</li>
+        <li data-image="⚡" data-pourquoi="La puissance passe avant la multiplication.">les puissances</li>
+        <li data-image="✖️" data-pourquoi="Ensuite, on fait les × et les ÷.">les multiplications et les divisions</li>
+        <li data-image="➕" data-pourquoi="On finit par les + et les −.">les additions et les soustractions</li>
+      </ol>
     </div>
 
     <h3>Trois exemples</h3>
@@ -326,6 +402,7 @@
 <script src="../js/schema-interactif.js" defer></script>
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

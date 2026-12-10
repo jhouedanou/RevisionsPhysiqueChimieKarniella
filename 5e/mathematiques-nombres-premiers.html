@@ -101,6 +101,40 @@
     <p>On dit alors : 20 est un <strong>multiple</strong> de 4 ; 4 est un
     <strong>diviseur</strong> de 20 ; 20 est <strong>divisible</strong> par 4.</p>
 
+    <h3>🕹️ Nomme les nombres de la division</h3>
+    <div class="schema-interactif" data-schema="legende" data-rayon="12"
+         data-points="46,24 128,24 206,24 282,24"
+         data-pourquoi="Dans a = b × q + r, avec r &lt; b : a est le dividende, b le diviseur, q le quotient et r le reste.">
+      <svg viewBox="0 0 320 146" role="img" aria-label="La division euclidienne 91 = 5 × 18 + 1, avec un numéro au-dessus de 91, de 5, de 18 et de 1.">
+        <g font-size="34" font-weight="700" text-anchor="middle">
+          <text x="46" y="82">91</text>
+          <text x="88" y="82">=</text>
+          <text x="128" y="82">5</text>
+          <text x="166" y="82">×</text>
+          <text x="206" y="82">18</text>
+          <text x="246" y="82">+</text>
+          <text x="282" y="82">1</text>
+        </g>
+        <g font-size="16" font-style="italic" text-anchor="middle" opacity=".75">
+          <text x="46" y="106">a</text>
+          <text x="128" y="106">b</text>
+          <text x="206" y="106">q</text>
+          <text x="282" y="106">r</text>
+        </g>
+        <text data-n="1" x="46" y="134" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">dividende</text>
+        <text data-n="2" x="128" y="134" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">diviseur</text>
+        <text data-n="3" x="206" y="134" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">quotient</text>
+        <text data-n="4" x="282" y="134" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">reste</text>
+      </svg>
+      <ol>
+        <li data-pourquoi="91 : le nombre qu'on divise.">le dividende</li>
+        <li data-pourquoi="5 : le nombre par lequel on divise. Jamais 0.">le diviseur</li>
+        <li data-pourquoi="18 : combien de fois 5 « rentre » dans 91.">le quotient</li>
+        <li data-pourquoi="1 : ce qui reste. Il est plus petit que 5.">le reste</li>
+      </ol>
+      <p class="si-legende">La division euclidienne de 91 par 5 : 91 = 5 × 18 + 1, et 1 &lt; 5.</p>
+    </div>
+
     <h3>2. Encadrement d'un nombre entier naturel par deux multiples consécutifs d'un même nombre</h3>
     <div class="definition-box">
       <h4>📘 Propriété</h4>
@@ -227,6 +261,22 @@
     <h3>🕹️ Essaie toi-même</h3>
     <p>Choisis un nombre. Peut-on ranger ses points en rectangle ?</p>
     <div class="schema-interactif" data-schema="diviseurs"></div>
+
+    <h3>🕹️ Range : premier ou pas ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Un nombre premier a exactement deux diviseurs : 1 et lui-même. Les autres se cassent en un produit plus petit.">
+      <ul data-boite="Premier" data-image="🧱">
+        <li data-pourquoi="Ses seuls diviseurs : 1 et 2.">2</li>
+        <li data-pourquoi="Ses seuls diviseurs : 1 et 5.">5</li>
+        <li data-pourquoi="7 = 1 × 7 seulement : il ne se casse pas.">7</li>
+        <li data-pourquoi="Ses seuls diviseurs : 1 et 11.">11</li>
+      </ul>
+      <ul data-boite="Pas premier" data-image="🔨">
+        <li data-pourquoi="6 = 2 × 3 : il a 4 diviseurs.">6</li>
+        <li data-pourquoi="91 = 7 × 13 : le reste par 7 est nul.">91</li>
+        <li data-pourquoi="60 est divisible par 2 : il n'est pas premier.">60</li>
+      </ul>
+    </div>
 
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-3">
@@ -422,6 +472,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

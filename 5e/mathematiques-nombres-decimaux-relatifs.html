@@ -185,6 +185,22 @@
       étages positifs ; au sous-sol, les négatifs.</p>
     </div>
 
+    <h3>🕹️ Range : positif ou négatif ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Au-dessus de zéro, ou ce qu'on gagne : positif, signe +. Au-dessous de zéro, ou ce qu'on doit : négatif, signe −.">
+      <ul data-boite="Positif (+)" data-image="⬆️">
+        <li data-pourquoi="Au-dessus de zéro : on écrit +30.">30 °C à Abidjan l'après-midi</li>
+        <li data-pourquoi="Il est au-dessus de la mer : +1 752 m.">Le sommet du mont Nimba</li>
+        <li data-pourquoi="On a gagné : on écrit +5 000.">On a gagné 5 000 F</li>
+        <li data-pourquoi="Au-dessus du sol : étage +3.">L'étage 3, au-dessus du sol</li>
+      </ul>
+      <ul data-boite="Négatif (−)" data-image="⬇️">
+        <li data-pourquoi="Sous la mer, on écrit −10 m.">Un plongeur sous la mer</li>
+        <li data-pourquoi="On doit de l'argent : on écrit −2 000.">On doit 2 000 F</li>
+        <li data-pourquoi="Sous le sol : étage −1.">Le parking en sous-sol</li>
+      </ul>
+    </div>
+
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-1">
       <h4>Exemple 1</h4>
@@ -255,7 +271,7 @@
 
     <h3>3. Sur la droite graduée</h3>
     <p>On place les nombres relatifs sur une droite graduée : le 0 au milieu,
-    les positifs à droite, les négatifs à gauche.</p>
+    les positifs à <strong>droite</strong>, les négatifs à <strong>gauche</strong>.</p>
     <div class="example-box">
       <p style="font-family: monospace; font-size: 18px; letter-spacing: 0.05em; text-align: center;">
         −4 &nbsp; −3 &nbsp; −2 &nbsp; −1 &nbsp; <strong>0</strong> &nbsp; +1 &nbsp; +2 &nbsp; +3 &nbsp; +4
@@ -286,6 +302,19 @@
     <h3>🕹️ Essaie toi-même</h3>
     <p>Déplace le nombre sur la droite graduée.</p>
     <div class="schema-interactif" data-schema="droite"></div>
+
+    <h3>🕹️ Range du plus petit au plus grand</h3>
+    <p>De la température la plus froide à la plus chaude.</p>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="Plus un nombre est à gauche sur la droite graduée, plus il est petit. Entre deux négatifs, le plus petit est le plus loin du zéro.">
+      <ol>
+        <li data-image="🧊" data-pourquoi="Négatif et loin du zéro : c'est le plus petit.">−7 °C</li>
+        <li data-image="❄️" data-pourquoi="Négatif, mais tout près du zéro : plus grand que −7.">−0,5 °C</li>
+        <li data-image="💧" data-pourquoi="0 est entre les négatifs et les positifs.">0 °C</li>
+        <li data-image="🌤️" data-pourquoi="Positif : plus grand que 0 et que tous les négatifs.">+3,5 °C</li>
+        <li data-image="☀️" data-pourquoi="Positif et loin du zéro : c'est le plus grand.">+25 °C</li>
+      </ol>
+    </div>
 
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-2">
@@ -506,6 +535,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>

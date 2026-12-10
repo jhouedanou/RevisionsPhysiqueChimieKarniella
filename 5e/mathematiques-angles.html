@@ -149,35 +149,46 @@
     point. Ce point est le <strong>sommet</strong>. Les deux demi-droites sont les
     <strong>côtés</strong>.</p>
 
-    <figure class="schema">
-      <svg viewBox="0 0 320 200" role="img" aria-label="Figure : l'angle AOB. Son sommet est le point O. Ses côtés sont les demi-droites [OA) et [OB). Un arc marque l'angle.">
-        <g stroke="none"><path d="M80 160 L120 160 A40 40 0 0 0 111.5 135.4 Z" style="fill:var(--rose);fill-opacity:.18"/></g>
-        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <line x1="80" y1="160" x2="308" y2="160"/>
-          <line x1="80" y1="160" x2="249.4" y2="27.6"/>
-        </g>
-        <path d="M120 160 A40 40 0 0 0 111.5 135.4" fill="none" stroke-width="2.5" style="stroke:var(--rose)"/>
-        <path d="M27.1 52.8 L48 43.8 L68.9 52.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M205.5 53.9 L214.5 62.9 M205.5 62.9 L214.5 53.9"/><path d="M247.5 155.5 L256.5 164.5 M247.5 164.5 L256.5 155.5"/></g>
-        <text x="200.8" y="52.1" font-size="16" font-weight="700" text-anchor="middle">A</text>
-        <text x="252" y="186" font-size="16" font-weight="700" text-anchor="middle">B</text>
-        <text x="80" y="188" font-size="16" font-weight="700" text-anchor="middle">O</text>
-        <text x="44" y="165" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">sommet</text>
-        <text x="160" y="76" font-size="13" font-weight="700" text-anchor="end" style="fill:var(--l5-rose)">côté [OA)</text>
-        <text x="170" y="186" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">côté [OB)</text>
-        <text x="48" y="70" font-size="22" font-weight="700" text-anchor="middle">AOB</text>
-        <text x="48" y="92" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">son nom</text>
-      </svg>
-      <figcaption>L'angle AÔB : son sommet est O, ses côtés sont [OA) et [OB). À la
-      main, on trace souvent un grand chapeau sur les trois lettres.</figcaption>
-    </figure>
-
     <ul>
       <li>On nomme un angle avec trois lettres et un chapeau : <strong>AÔB</strong>.</li>
       <li>La lettre du <strong>milieu</strong> est toujours le <strong>sommet</strong>.</li>
       <li><strong>AÔB</strong> et <strong>BÔA</strong> sont le même angle.</li>
       <li>Si les côtés s'appellent [Ox) et [Oy), on écrit <strong>xÔy</strong>.</li>
     </ul>
+
+    <h3>🕹️ Nomme les parties de l'angle</h3>
+    <div class="schema-interactif" data-schema="legende"
+         data-points="80,160 175,86 170,160 135,141"
+         data-pourquoi="Un angle a un sommet et deux côtés. Dans son nom, le sommet est toujours la lettre du milieu.">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Figure : l'angle AOB, avec quatre numéros : sur le sommet O, sur le côté [OA), sur le côté [OB) et dans l'angle.">
+        <g stroke="none"><path d="M80 160 L120 160 A40 40 0 0 0 111.5 135.4 Z" style="fill:var(--rose);fill-opacity:.18"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="80" y1="160" x2="308" y2="160"/>
+          <line x1="80" y1="160" x2="249.4" y2="27.6"/>
+        </g>
+        <path d="M120 160 A40 40 0 0 0 111.5 135.4" fill="none" stroke-width="2.5" style="stroke:var(--rose)"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M205.5 53.9 L214.5 62.9 M205.5 62.9 L214.5 53.9"/><path d="M247.5 155.5 L256.5 164.5 M247.5 164.5 L256.5 155.5"/></g>
+        <text x="200.8" y="52.1" font-size="16" font-weight="700" text-anchor="middle">A</text>
+        <text x="252" y="186" font-size="16" font-weight="700" text-anchor="middle">B</text>
+        <text x="80" y="188" font-size="16" font-weight="700" text-anchor="middle">O</text>
+        <text data-n="1" x="40" y="165" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">sommet</text>
+        <text data-n="2" x="160" y="76" font-size="13" font-weight="700" text-anchor="end" style="fill:var(--l5-rose)">côté [OA)</text>
+        <text data-n="3" x="170" y="186" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">côté [OB)</text>
+        <g data-n="4">
+          <path d="M27.1 52.8 L48 43.8 L68.9 52.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="48" y="70" font-size="22" font-weight="700" text-anchor="middle">AOB</text>
+          <text x="48" y="92" font-size="12" font-weight="700" text-anchor="middle" style="fill:var(--l5-rose)">son nom</text>
+        </g>
+      </svg>
+      <ol>
+        <li data-pourquoi="Le point O : les deux demi-droites partent de lui.">le sommet</li>
+        <li data-pourquoi="Une demi-droite qui part de O et passe par A.">le côté [OA)</li>
+        <li data-pourquoi="L'autre demi-droite : elle part de O et passe par B.">le côté [OB)</li>
+        <li data-pourquoi="Trois lettres et un chapeau. Le sommet O est au milieu.">l'angle AÔB</li>
+      </ol>
+      <p class="si-legende">L'angle AÔB : son sommet est O, ses côtés sont [OA) et [OB). À la
+      main, on trace souvent un grand chapeau sur les trois lettres.</p>
+    </div>
 
     <h3>1. Définition</h3>
     <div class="definition-box">
@@ -371,6 +382,21 @@
       <figcaption>AÔE a pour sommet O, OÊF a pour sommet E. Les sommets sont
       différents : ils ne sont <strong>pas adjacents</strong>.</figcaption>
     </figure>
+
+    <h3>🕹️ Range : adjacents ou pas ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="Il faut les trois à la fois : même sommet, un côté commun, un angle de chaque côté. Un seul « non » : pas adjacents.">
+      <ul data-boite="Adjacents" data-image="🤝">
+        <li data-pourquoi="Trois « oui » : les angles sont adjacents.">Même sommet, un côté commun, un de chaque côté</li>
+        <li data-pourquoi="Même pointe, un bord commun, elles ne se recouvrent pas.">Deux parts de gâteau voisines</li>
+        <li data-pourquoi="La taille des angles ne compte pas.">Un petit angle et un grand angle voisins</li>
+      </ul>
+      <ul data-boite="Pas adjacents" data-image="🚫">
+        <li data-pourquoi="Sans côté commun, ils ne sont pas adjacents.">Même sommet, mais pas de côté commun</li>
+        <li data-pourquoi="Ils se recouvrent : ils sont du même côté.">Un côté commun, mais un angle dans l'autre</li>
+        <li data-pourquoi="Deux angles adjacents ont le même sommet.">Deux sommets différents</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -460,6 +486,22 @@
     <p>Fais tourner la demi-droite [OB). Regarde la somme.</p>
     <div class="schema-interactif" data-schema="angles" data-figure="supplementaires"></div>
 
+    <h3>🕹️ Range : 90° ou 180° ?</h3>
+    <div class="schema-interactif" data-schema="tri"
+         data-pourquoi="C avant S, 90 avant 180 : complémentaires, la somme fait 90° ; supplémentaires, 180°. Seule la somme compte.">
+      <ul data-boite="Complémentaires" data-image="📐">
+        <li data-pourquoi="C'est la définition des angles complémentaires.">La somme fait 90°</li>
+        <li data-pourquoi="35° + 55° = 90°.">35° et 55°</li>
+        <li data-pourquoi="30° + 60° = 90°.">30° et 60°</li>
+        <li data-pourquoi="Un angle droit mesure 90°.">Côte à côte, ils font un angle droit</li>
+      </ul>
+      <ul data-boite="Supplémentaires" data-image="➖">
+        <li data-pourquoi="C'est la définition des angles supplémentaires.">La somme fait 180°</li>
+        <li data-pourquoi="30° + 150° = 180°.">30° et 150°</li>
+        <li data-pourquoi="Un angle plat mesure 180°.">Côte à côte, ils font un angle plat</li>
+      </ul>
+    </div>
+
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-5">
       <h4>Exemple 5</h4>
@@ -496,8 +538,14 @@
       <strong>prolongement</strong> des côtés de l'autre.</p>
     </div>
 
-    <figure class="schema">
-      <svg viewBox="0 0 320 200" role="img" aria-label="Figure : les droites (xx') et (yy') se coupent en O. Les angles xOy et x'Oy' sont face à face, marqués de la même couleur. Les angles yOx' et y'Ox aussi.">
+    <p>Deux droites qui se coupent forment <strong>deux paires</strong> d'angles opposés
+    par le sommet.</p>
+
+    <h3>🕹️ Trouve les quatre angles</h3>
+    <div class="schema-interactif" data-schema="legende"
+         data-points="199,61 121,139 121,61 199,139"
+         data-pourquoi="Deux droites qui se coupent forment deux paires d'angles opposés par le sommet. Les angles face à face ont la même mesure.">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Figure : les droites (xx') et (yy') se coupent en O. Un numéro dans chacun des quatre angles.">
         <g stroke="none"><path d="M160 100 L191.9 88.4 A34 34 0 0 0 171.6 68.1 Z" style="fill:var(--rose);fill-opacity:.18"/><path d="M160 100 L128.1 111.6 A34 34 0 0 0 148.4 131.9 Z" style="fill:var(--rose);fill-opacity:.18"/></g>
         <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <line x1="37.8" y1="144.5" x2="282.2" y2="55.5"/>
@@ -507,18 +555,20 @@
         <path d="M128.1 111.6 A34 34 0 0 0 148.4 131.9" fill="none" stroke-width="2.5" style="stroke:var(--rose)"/>
         <path d="M167.5 79.3 A22 22 0 0 0 139.3 107.5" fill="none" stroke-width="2.5" style="stroke:var(--orange-encre)"/>
         <path d="M152.5 120.7 A22 22 0 0 0 180.7 92.5" fill="none" stroke-width="2.5" style="stroke:var(--orange-encre)"/>
-        
         <text x="294" y="52" font-size="16" font-weight="700" text-anchor="middle">x</text>
         <text x="26" y="152" font-size="16" font-weight="700" text-anchor="middle">x'</text>
         <text x="204" y="22" font-size="16" font-weight="700" text-anchor="middle">y</text>
         <text x="116" y="190" font-size="16" font-weight="700" text-anchor="middle">y'</text>
         <text x="166" y="122" font-size="14" font-weight="700" text-anchor="middle">O</text>
       </svg>
-      <figcaption>xÔy et x'Ôy' sont <strong>opposés par le sommet</strong> : ils ont la même mesure. yÔx' et y'Ôx aussi.</figcaption>
-    </figure>
-
-    <p>Deux droites qui se coupent forment <strong>deux paires</strong> d'angles opposés
-    par le sommet.</p>
+      <ol>
+        <li data-pourquoi="Entre [Ox) et [Oy). Il est face à x'Ôy' : même mesure.">xÔy</li>
+        <li data-pourquoi="Entre [Ox') et [Oy'). Il est opposé par le sommet à xÔy.">x'Ôy'</li>
+        <li data-pourquoi="Entre [Oy) et [Ox'). Il est face à y'Ôx : même mesure.">yÔx'</li>
+        <li data-pourquoi="Entre [Oy') et [Ox). Il est opposé par le sommet à yÔx'.">y'Ôx</li>
+      </ol>
+      <p class="si-legende">xÔy et x'Ôy' sont <strong>opposés par le sommet</strong> : ils ont la même mesure. yÔx' et y'Ôx aussi.</p>
+    </div>
 
     <h3>2. Propriété</h3>
     <div class="definition-box">
@@ -583,8 +633,8 @@
     <h3>Trouver le troisième angle</h3>
     <p>Tu connais deux angles d'un triangle. Pour trouver le troisième :</p>
     <ol>
-      <li>Additionne les deux angles connus.</li>
-      <li>Enlève cette somme de 180°.</li>
+      <li><strong>Additionne</strong> les deux angles connus.</li>
+      <li>Enlève cette somme de <strong>180°</strong>.</li>
     </ol>
 
     <div class="example-box">
@@ -605,6 +655,17 @@
     <h3>🕹️ Essaie toi-même</h3>
     <p>Change les angles Â et B̂. Regarde l'angle Ĉ.</p>
     <div class="schema-interactif" data-schema="angles" data-figure="triangle"></div>
+
+    <h3>🕹️ Remets la méthode dans l'ordre</h3>
+    <div class="schema-interactif" data-schema="etapes"
+         data-pourquoi="Les trois angles d'un triangle font 180° en tout. On additionne les deux angles connus, puis on enlève cette somme de 180°.">
+      <ol>
+        <li data-image="🔍" data-pourquoi="Dans le triangle EFG : Ê = 50° et F̂ = 70°.">Repère les deux angles connus.</li>
+        <li data-image="➕" data-pourquoi="50° + 70° = 120°.">Additionne les deux angles connus.</li>
+        <li data-image="➖" data-pourquoi="180° − 120° = 60°.">Enlève cette somme de 180°.</li>
+        <li data-image="✅" data-pourquoi="L'angle Ĝ mesure 60°.">Écris la mesure du troisième angle.</li>
+      </ol>
+    </div>
 
     <h3 class="exemples-titre">💡 Exemples pour les exercices</h3>
     <div class="example-box exemple-exo" id="exemple-8">
@@ -986,6 +1047,7 @@
 <script src="../js/lecture-vocale.js" defer></script>
 <script src="../js/section-quiz.js" defer></script>
 <script src="../js/a-completer.js" defer></script>
+<script src="../js/activites.js" defer></script>
 <script src="../js/cartes-lecon.js" defer></script>
 <script src="../js/chat-assistant.js" defer></script>
 <script>
