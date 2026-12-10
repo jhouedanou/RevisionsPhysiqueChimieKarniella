@@ -51,7 +51,7 @@
         },
         {
           "qui": "aya",
-          "texte": "Quel processeur est le plus rapide ?",
+          "texte": "Lequel calcule le plus vite ?",
           "choix": [
             "1 GHz",
             "4 GHz"
