@@ -185,10 +185,10 @@
         {
           "id": "physique-chimie-intensite-courant",
           "titre": "Intensité du courant électrique",
-          "sousTitre": "Leçon 4 — Le sens conventionnel du courant",
-          "resume": "Dans quel sens va le courant.",
+          "sousTitre": "Leçon 4 — Sens du courant, ampèremètre, lois des intensités",
+          "resume": "Le sens du courant et son intensité.",
           "icone": "➡️",
-          "description": "À l'extérieur de la pile, le courant va de la borne + à la borne −.",
+          "description": "Le courant va du + au −. Son intensité se mesure en ampères, avec un ampèremètre.",
           "statut": "prete",
           "mission": true
         }
@@ -483,11 +483,11 @@
         },
         {
           "id": "edhc-protection-victimes-conflits",
-          "titre": "La protection des victimes des conflits armés",
+          "titre": "Les règles de protection des victimes de conflits armés et l'assistance aux populations en détresse",
           "sousTitre": "Thème 1 : Les droits et devoirs du citoyen en temps de paix ou de conflits",
-          "resume": "Les conflits armés et leurs conséquences.",
+          "resume": "Les conflits armés et l'aide aux victimes.",
           "icone": "🕊️",
-          "description": "Le conflit armé, ses deux formes (interne et international) et ses conséquences sur la population et sur l'économie des pays.",
+          "description": "Le conflit armé, ses deux formes, ses conséquences, les besoins des victimes et l'acte humanitaire.",
           "statut": "prete",
           "mission": true
         }

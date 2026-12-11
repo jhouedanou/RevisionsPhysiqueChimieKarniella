@@ -24,23 +24,26 @@
       ]
     },
     {
-      "question": "Complète : de la borne + à la borne −, c'est le sens … du courant.",
-      "reponse": "conventionnel",
+      "question": "Quelle est l'unité légale d'intensité du courant ?",
+      "reponse": "ampère",
       "accepte": [
-        "sens conventionnel"
+        "l'ampère",
+        "ampères",
+        "A",
+        "ampere"
       ]
     },
     {
-      "question": "Dans quel sens va le courant électrique, à l'extérieur du générateur ?",
-      "reponse": "À l'extérieur du générateur, le courant électrique va de la borne + à la borne −."
+      "question": "Comment branche-t-on un ampèremètre dans un circuit ?",
+      "reponse": "En série. Le courant entre par la borne A et sort par la borne COM."
     },
     {
-      "question": "À quoi sert un ampèremètre ?",
-      "reponse": "Il sert à mesurer l'intensité du courant dans le circuit."
+      "question": "Énonce la loi des intensités dans un circuit en série.",
+      "reponse": "Dans un circuit en série, l'intensité du courant est la même en tout point du circuit."
     },
     {
-      "question": "Quels appareils compte le circuit de l'activité d'application ?",
-      "reponse": "Une pile, un interrupteur, deux lampes L1 et L2 en série et un ampèremètre."
+      "question": "Énonce la loi des intensités dans un circuit avec dérivation.",
+      "reponse": "L'intensité dans la branche principale est la somme des intensités dans les branches dérivées : I = I1 + I2."
     }
   ],
   "vrai_faux": [
@@ -55,24 +58,34 @@
       "correction": "Oui : c'est le sens conventionnel du courant électrique."
     },
     {
-      "affirmation": "L'ampèremètre mesure l'intensité du courant.",
+      "affirmation": "L'intensité du courant se note I.",
       "vrai": true,
-      "correction": "Oui : l'ampèremètre mesure l'intensité du courant dans le circuit."
+      "correction": "Oui : on écrit par exemple I = 0,2 A."
     },
     {
-      "affirmation": "On mesure l'intensité du courant avec un interrupteur.",
+      "affirmation": "L'unité légale d'intensité est le volt.",
       "vrai": false,
-      "correction": "Non : on la mesure avec un ampèremètre. L'interrupteur ouvre ou ferme le circuit."
+      "correction": "Non : c'est l'ampère, de symbole A. Le volt est l'unité de la tension."
     },
     {
-      "affirmation": "Dans l'activité d'application, les lampes L1 et L2 sont montées en série.",
+      "affirmation": "L'ampèremètre se branche en série dans le circuit.",
       "vrai": true,
-      "correction": "Oui : les deux lampes sont en série avec le générateur."
+      "correction": "Oui : il est dans la boucle, en série."
     },
     {
-      "affirmation": "Dans un circuit, le générateur est la lampe.",
+      "affirmation": "Le courant entre dans l'ampèremètre par la borne COM.",
       "vrai": false,
-      "correction": "Non : le générateur est la pile. Elle fournit le courant."
+      "correction": "Non : il entre par la borne A et sort par la borne COM."
+    },
+    {
+      "affirmation": "Dans un circuit en série, l'intensité est la même en tout point.",
+      "vrai": true,
+      "correction": "Oui : c'est la loi des intensités en série."
+    },
+    {
+      "affirmation": "Avec dérivation, l'intensité est la même dans la branche principale et dans chaque branche dérivée.",
+      "vrai": false,
+      "correction": "Non : l'intensité de la branche principale est la somme des intensités des branches dérivées."
     }
   ]
 }

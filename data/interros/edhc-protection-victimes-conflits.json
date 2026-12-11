@@ -41,6 +41,22 @@
     {
       "question": "Que penses-tu des hommes qui viennent en aide aux personnes en détresse ?",
       "reponse": "Je pense qu'ils font une bonne action."
+    },
+    {
+      "question": "Que veut dire le sigle DIH ?",
+      "reponse": "Droit International Humanitaire",
+      "accepte": [
+        "le Droit International Humanitaire",
+        "droit international humanitaire"
+      ]
+    },
+    {
+      "question": "Cite trois besoins nécessaires à la survie.",
+      "reponse": "Trois au choix : l'eau, la nourriture, les abris, les vêtements, les couvertures, les soins médicaux."
+    },
+    {
+      "question": "À quoi sert l'acte humanitaire ?",
+      "reponse": "Il sert à protéger la vie et la dignité humaine des personnes, en temps de conflit."
     }
   ],
   "vrai_faux": [
@@ -83,6 +99,21 @@
       "affirmation": "Aider des personnes en détresse est une bonne action.",
       "vrai": true,
       "correction": "Vrai : c'est ce que tu as écrit sous l'image de la leçon."
+    },
+    {
+      "affirmation": "Seules les ONG peuvent accomplir un acte humanitaire.",
+      "vrai": false,
+      "correction": "Faux : le citoyen, les bonnes volontés, les autorités, le CICR, le HCR et l'UNICEF aussi."
+    },
+    {
+      "affirmation": "L'eau et les soins médicaux sont des besoins nécessaires à la survie.",
+      "vrai": true,
+      "correction": "Vrai : comme la nourriture, les abris, les vêtements et les couvertures."
+    },
+    {
+      "affirmation": "Le DIH aide à soulager les souffrances humaines.",
+      "vrai": true,
+      "correction": "Vrai : il préserve aussi la vie et la dignité humaine."
     }
   ]
 }

@@ -9727,7 +9727,7 @@
     ]
   },
   "edhc-protection-victimes-conflits": {
-    "tab4": [
+    "tab5": [
       {
         "question": "Un conflit armé est…",
         "options": [
@@ -9741,18 +9741,6 @@
         "notion": "1. Le conflit armé"
       },
       {
-        "question": "Combien de formes de conflit armé la leçon donne-t-elle ?",
-        "options": [
-          "1",
-          "2",
-          "3",
-          "4"
-        ],
-        "correctAnswer": 1,
-        "explanation": "Deux formes : le conflit interne et le conflit international.",
-        "notion": "1. Le conflit armé"
-      },
-      {
         "question": "Un conflit armé qui se passe au sein d'un même État est un conflit…",
         "options": [
           "interne",
@@ -9762,18 +9750,6 @@
         ],
         "correctAnswer": 0,
         "explanation": "Interne : à l'intérieur d'un même pays.",
-        "notion": "1. Le conflit armé"
-      },
-      {
-        "question": "Un conflit armé entre plusieurs nations est un conflit…",
-        "options": [
-          "interne",
-          "économique",
-          "international",
-          "scolaire"
-        ],
-        "correctAnswer": 2,
-        "explanation": "International : entre plusieurs nations, donc entre plusieurs pays.",
         "notion": "1. Le conflit armé"
       },
       {
@@ -9849,30 +9825,6 @@
         "notion": "2. Les conséquences"
       },
       {
-        "question": "Pendant un conflit armé, les infrastructures sont…",
-        "options": [
-          "construites",
-          "agrandies",
-          "détruites",
-          "repeintes"
-        ],
-        "correctAnswer": 2,
-        "explanation": "La destruction des infrastructures est une conséquence des conflits armés.",
-        "notion": "2. Les conséquences"
-      },
-      {
-        "question": "Pendant un conflit armé, le chômage…",
-        "options": [
-          "monte",
-          "baisse",
-          "disparaît",
-          "ne change pas"
-        ],
-        "correctAnswer": 0,
-        "explanation": "La montée du chômage est une conséquence sur l'économie.",
-        "notion": "2. Les conséquences"
-      },
-      {
         "question": "Des hommes viennent en aide à des personnes en détresse. Ils font…",
         "options": [
           "une mauvaise action",
@@ -9883,11 +9835,72 @@
         "correctAnswer": 3,
         "explanation": "Aider des personnes en détresse est une bonne action.",
         "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Lequel est un besoin nécessaire à la survie ?",
+        "options": [
+          "Un ballon",
+          "La nourriture",
+          "Un téléphone",
+          "Un cahier"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Sans nourriture, on ne peut pas survivre : c'est un besoin vital.",
+        "notion": "3. L'aide humanitaire"
+      },
+      {
+        "question": "La prise en charge des personnes traumatisées est un besoin…",
+        "options": [
+          "vital",
+          "social",
+          "économique",
+          "psychologique"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Un traumatisme touche la tête et le cœur : le besoin est psychologique.",
+        "notion": "3. L'aide humanitaire",
+        "notionFixe": true
+      },
+      {
+        "question": "L'acte humanitaire protège la vie et…",
+        "options": [
+          "la dignité humaine",
+          "les frontières",
+          "les richesses",
+          "les armes"
+        ],
+        "correctAnswer": 0,
+        "explanation": "L'acte humanitaire protège la vie et la dignité humaine.",
+        "notion": "3. L'aide humanitaire"
+      },
+      {
+        "question": "Le CICR est le Comité International de…",
+        "options": [
+          "la Côte d'Ivoire",
+          "la Culture",
+          "la Croix-Rouge",
+          "la Circulation"
+        ],
+        "correctAnswer": 2,
+        "explanation": "CICR : Comité International de la Croix-Rouge.",
+        "notion": "3. L'aide humanitaire"
+      },
+      {
+        "question": "Respecter le DIH en temps de conflit armé permet de…",
+        "options": [
+          "choisir le vainqueur",
+          "soulager les souffrances humaines",
+          "fermer les écoles",
+          "agrandir les pays"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Le DIH préserve la vie et la dignité, et soulage les souffrances humaines.",
+        "notion": "3. L'aide humanitaire"
       }
     ]
   },
   "physique-chimie-intensite-courant": {
-    "tab4": [
+    "tab6": [
       {
         "question": "À l'extérieur du générateur, le courant électrique va…",
         "options": [
@@ -9946,18 +9959,6 @@
         ],
         "correctAnswer": 1,
         "explanation": "L'ampèremètre mesure l'intensité du courant dans le circuit.",
-        "notion": "2. L'activité"
-      },
-      {
-        "question": "L'ampèremètre mesure…",
-        "options": [
-          "la tension de la pile",
-          "l'éclat de la lampe",
-          "l'intensité du courant",
-          "la longueur des fils"
-        ],
-        "correctAnswer": 2,
-        "explanation": "L'ampèremètre mesure l'intensité du courant.",
         "notion": "2. L'activité"
       },
       {
@@ -10031,6 +10032,114 @@
         "correctAnswer": 2,
         "explanation": "Le courant sort par la borne + et revient par la borne −.",
         "notion": "2. L'activité"
+      },
+      {
+        "question": "L'intensité du courant se note…",
+        "options": [
+          "U",
+          "I",
+          "L",
+          "K"
+        ],
+        "correctAnswer": 1,
+        "explanation": "L'intensité se note I.",
+        "notion": "3. L'intensité"
+      },
+      {
+        "question": "Quelle est l'unité légale d'intensité ?",
+        "options": [
+          "le volt",
+          "le mètre",
+          "l'ampère",
+          "le litre"
+        ],
+        "correctAnswer": 2,
+        "explanation": "L'intensité se mesure en ampères.",
+        "notion": "3. L'intensité"
+      },
+      {
+        "question": "Quel est le symbole de l'ampère ?",
+        "options": [
+          "V",
+          "I",
+          "COM",
+          "A"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Le symbole de l'ampère est A. Exemple : I = 0,2 A.",
+        "notion": "3. L'intensité"
+      },
+      {
+        "question": "On passe d'une pile à trois piles en série concordance. La lampe de 3,5 V…",
+        "options": [
+          "brille plus fort",
+          "brille moins fort",
+          "s'éteint",
+          "ne change pas"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Avec plus de piles, le courant est plus intense : la lampe brille plus fort.",
+        "notion": "3. L'intensité"
+      },
+      {
+        "question": "Le courant entre dans l'ampèremètre par…",
+        "options": [
+          "la borne COM",
+          "la borne A",
+          "l'écran",
+          "les deux bornes à la fois"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Il entre par la borne A et sort par la borne COM.",
+        "notion": "3. L'intensité"
+      },
+      {
+        "question": "Dans un circuit en série, l'intensité du courant est…",
+        "options": [
+          "plus grande près de la pile",
+          "nulle après la première lampe",
+          "la même en tout point",
+          "différente dans chaque lampe"
+        ],
+        "correctAnswer": 2,
+        "explanation": "C'est la loi des intensités en série : la même intensité en tout point.",
+        "notion": "4. Les lois"
+      },
+      {
+        "question": "Dans un circuit en série, un ampèremètre affiche 0,3 A avant la lampe. Après la lampe, un autre affiche…",
+        "options": [
+          "0 A",
+          "0,6 A",
+          "0,15 A",
+          "0,3 A"
+        ],
+        "correctAnswer": 3,
+        "explanation": "En série, l'intensité est la même en tout point du circuit.",
+        "notion": "4. Les lois"
+      },
+      {
+        "question": "Dans un circuit avec dérivation, l'intensité dans la branche principale est…",
+        "options": [
+          "la somme des intensités dans les branches dérivées",
+          "la plus petite des intensités",
+          "toujours nulle",
+          "la même que dans chaque branche dérivée"
+        ],
+        "correctAnswer": 0,
+        "explanation": "C'est la loi des intensités avec dérivation : I = I1 + I2.",
+        "notion": "4. Les lois"
+      },
+      {
+        "question": "Dans les branches dérivées : I1 = 0,2 A et I2 = 0,3 A. Dans la branche principale, I vaut…",
+        "options": [
+          "0,1 A",
+          "0,5 A",
+          "0,2 A",
+          "0,3 A"
+        ],
+        "correctAnswer": 1,
+        "explanation": "I = I1 + I2 = 0,2 A + 0,3 A = 0,5 A.",
+        "notion": "4. Les lois"
       }
     ]
   }

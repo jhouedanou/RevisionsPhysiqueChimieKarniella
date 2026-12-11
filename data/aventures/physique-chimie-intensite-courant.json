@@ -103,12 +103,82 @@
       }
     },
     "tab3": {
+      "titre": "Que dit l'écran ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma lampe brille. Mais le courant est-il fort ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Je branche l'ampèremètre en série.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "L'écran affiche 0,2 A. Que lit Konan ?",
+          "choix": [
+            "Une tension",
+            "Une intensité"
+          ],
+          "bonne": 1,
+          "faux": "Non. Regarde l'unité : A, comme ampère.",
+          "juste": "Oui ! Une intensité, en ampères.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "L'intensité se note I. Son unité est l'ampère."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je sais mesurer l'intensité du courant !"
+      }
+    },
+    "tab4": {
+      "titre": "Deux circuits, deux lois",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Le professeur veut deux montages, avec leurs lois."
+        },
+        {
+          "qui": "d",
+          "texte": "Je mets une lampe dans chaque branche.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Deux branches de 0,1 A. Et la principale ?",
+          "choix": [
+            "0,2 A",
+            "0,1 A"
+          ],
+          "bonne": 0,
+          "faux": "Non. Pense à la loi avec dérivation.",
+          "juste": "Oui ! Les deux intensités s'ajoutent.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "En série, l'intensité est la même partout."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Je connais les deux lois des intensités !"
+      }
+    },
+    "tab5": {
       "titre": "Les schémas de Konan",
       "etat": "tourne",
       "scene": [
         {
           "qui": "g",
-          "texte": "J'ai encore trois schémas à finir."
+          "texte": "J'ai encore six exercices à finir."
         },
         {
           "qui": "d",
@@ -125,7 +195,7 @@
         "texte": "Toutes mes flèches sont dans le bon sens !"
       }
     },
-    "tab4": {
+    "tab6": {
       "titre": "Le contrôle de Konan",
       "etat": "salue",
       "scene": [
@@ -148,12 +218,13 @@
     "titre": "Le sens du courant",
     "bouton": "⭐ Voir le résumé",
     "modele": [
-      "Dans un circuit, la pile est le générateur.",
       "Hors du générateur, le courant va de la borne + à la borne −.",
       "C'est le sens conventionnel du courant électrique.",
-      "Sur un schéma, une flèche montre ce sens.",
-      "L'ampèremètre mesure l'intensité du courant dans le circuit.",
-      "Dans l'activité, tout est en série : une seule boucle."
+      "L'intensité se note I. Son unité est l'ampère, de symbole A.",
+      "L'ampèremètre mesure l'intensité. Il se branche en série.",
+      "Le courant entre par la borne A et sort par la borne COM.",
+      "En série, l'intensité est la même en tout point du circuit.",
+      "Avec dérivation, les intensités des branches s'ajoutent : I = I1 + I2."
     ]
   }
 }

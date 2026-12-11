@@ -101,10 +101,10 @@
             },
             {
               "type": "vrai-faux",
-              "q": "Un conflit armé interne oppose plusieurs nations.",
+              "q": "L'eau et la nourriture sont des besoins psychologiques.",
               "vrai": false,
               "points": 0.5,
-              "corrige": "Faux : un conflit interne se passe au sein d'un même État. Entre plusieurs nations, il est international.",
+              "corrige": "Faux : ce sont des besoins vitaux, nécessaires à la survie. Un besoin psychologique, c'est la prise en charge des personnes traumatisées.",
               "lecon": "edhc-protection-victimes-conflits"
             },
             {
@@ -388,17 +388,15 @@
             },
             {
               "type": "saisie",
-              "q": "Comment appelle-t-on un conflit armé entre plusieurs nations ?",
-              "reponse": "un conflit international",
+              "q": "Que veut dire le sigle CICR ?",
+              "reponse": "Comité International de la Croix-Rouge",
               "accepte": [
-                "international",
-                "conflit international",
-                "le conflit international",
-                "conflit armé international",
-                "un conflit armé international"
+                "le Comité International de la Croix-Rouge",
+                "Comité International de la Croix Rouge",
+                "le Comité International de la Croix Rouge"
               ],
               "points": 0.5,
-              "corrige": "Un conflit international : il oppose plusieurs nations.",
+              "corrige": "CICR : Comité International de la Croix-Rouge. Il aide les victimes des conflits armés.",
               "lecon": "edhc-protection-victimes-conflits"
             }
           ]

@@ -678,9 +678,21 @@
                 "3 piles",
                 "trois piles"
               ],
-              "points": 1,
+              "points": 0.5,
               "corrige": "Trois piles rondes de 1,5 V, en série concordance : 1,5 + 1,5 + 1,5 = 4,5 V.",
               "lecon": "physique-chimie-association-piles"
+            },
+            {
+              "type": "calcul",
+              "q": "Dans les branches dérivées d'un circuit : I1 = 0,2 A et I2 = 0,3 A. Calcule l'intensité I dans la branche principale, en ampères.",
+              "reponse": "0,5",
+              "accepte": [
+                "0,5 A",
+                "0,5A"
+              ],
+              "points": 0.5,
+              "corrige": "I = I1 + I2 = 0,2 A + 0,3 A = 0,5 A.",
+              "lecon": "physique-chimie-intensite-courant"
             }
           ]
         },

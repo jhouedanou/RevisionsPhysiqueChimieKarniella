@@ -71,3 +71,12 @@ Le vocal s'arrête là : la suite de la leçon n'est pas dictée.
   en vies humaines, déplacement des populations).
 - Physique-chimie : la réponse b) dépend du schéma du cahier, que le vocal ne
   montre pas.
+
+## Complément du 11/12 (EDHC)
+
+La leçon d'EDHC a été complétée avec le programme officiel EDHC 5e (leçon 3 :
+« Les règles de protection des victimes de conflits armés et l'assistance aux
+populations en détresse », fiche de leçon et résumé) : victimes humaines,
+destructions matérielles, besoins, acte humanitaire, importance du DIH.
+Le programme renvoie les règles du DIH au dossier de 6e : aucune règle
+précise n'est citée. « Les violés » n'est pas repris.

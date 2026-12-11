@@ -105,6 +105,41 @@
       }
     },
     "tab3": {
+      "titre": "De quoi ont-ils besoin ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes enfants ont soif. Ils ont faim aussi."
+        },
+        {
+          "qui": "d",
+          "texte": "J'apporte de l'eau et du riz !",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui peut accomplir un acte humanitaire ?",
+          "choix": [
+            "Seulement les ONG",
+            "Le citoyen aussi"
+          ],
+          "bonne": 1,
+          "faux": "Non. Regarde Koffi : il aide déjà.",
+          "juste": "Oui ! Le citoyen aide, comme les ONG.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Demain, le CICR cherchera votre famille."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu sais qui aide les victimes, et comment."
+      }
+    },
+    "tab4": {
       "titre": "On installe l'abri",
       "etat": "tourne",
       "scene": [
@@ -127,7 +162,7 @@
         "texte": "L'abri est prêt. Merci pour ton aide !"
       }
     },
-    "tab4": {
+    "tab5": {
       "titre": "Le village accueille",
       "etat": "salue",
       "scene": [
@@ -151,12 +186,12 @@
     "bouton": "⭐ Voir le résumé",
     "modele": [
       "Un conflit armé est une lutte armée entre des groupes opposés.",
-      "Il est interne quand il se passe au sein d'un même État.",
-      "Il est international quand il oppose plusieurs nations.",
-      "Il a des conséquences sur la population et sur l'économie.",
-      "La population souffre : famine, maladies, déplacements, traumatismes.",
-      "L'économie souffre : activités perturbées, infrastructures détruites, chômage.",
-      "Aider les personnes en détresse est une bonne action."
+      "Il est interne dans un même État, international entre plusieurs nations.",
+      "Il fait souffrir la population et abîme l'économie.",
+      "Les victimes ont des besoins : eau, nourriture, abris, soins.",
+      "L'acte humanitaire protège la vie et la dignité humaine.",
+      "Le citoyen, les autorités, les ONG et le CICR aident.",
+      "Le DIH soulage les souffrances et humanise les conflits armés."
     ]
   }
 }

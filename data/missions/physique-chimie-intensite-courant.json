@@ -4,19 +4,19 @@
   "matiere": "physique-chimie",
   "titre": "Le sens secret du courant",
   "duree_minutes": 3,
-  "story_context": "Capitaine Karniella, le robot du labo ne démarre plus. Sur son plan, il manque la flèche du courant ! Retrouve dans quel sens le courant fait le tour du circuit.",
+  "story_context": "Capitaine Karniella, le robot du labo ne démarre plus. Son plan n'a ni flèche ni mesure ! Retrouve le sens du courant, puis mesure son intensité.",
   "micro_learning_blocks": [
-    {
-      "titre": "🔋 La pile est le générateur",
-      "contenu": "La pile fournit le courant : c'est le générateur. Elle a deux portes : la borne + et la borne −. Le courant sort par l'une et rentre par l'autre."
-    },
     {
       "titre": "➡️ Du plus vers le moins",
       "contenu": "À l'extérieur du générateur, le courant va de la borne + à la borne −. C'est le sens conventionnel. Comme une rue à sens unique : on y roule toujours dans le même sens."
     },
     {
-      "titre": "🅰️ L'ampèremètre",
-      "contenu": "L'ampèremètre mesure l'intensité du courant dans le circuit. Dans l'activité, il est en série, dans la boucle, comme un compteur sur la route. Indice : son symbole est un cercle avec la lettre A."
+      "titre": "🅰️ L'ampèremètre et l'ampère",
+      "contenu": "L'intensité du courant se note I et se mesure en ampères (A). L'ampèremètre se branche en série, comme un compteur posé sur la route. Le courant entre par la borne A et sort par la borne COM."
+    },
+    {
+      "titre": "🔀 Les deux lois",
+      "contenu": "En série, une seule route : l'intensité est la même partout. Avec dérivation, la route se partage : I = I1 + I2. Indice : les voitures des deux petites routes viennent toutes de la grande."
     }
   ],
   "quiz": [
@@ -32,26 +32,26 @@
       "explanation": "À l'extérieur du générateur, le courant va de la borne + à la borne −."
     },
     {
-      "question": "Ce sens du courant s'appelle…",
+      "question": "L'intensité du courant se mesure en…",
       "options": [
-        "le sens conventionnel",
-        "le sens inverse",
-        "le sens de la lampe",
-        "le sens du voltmètre"
-      ],
-      "correct_answer_index": 0,
-      "explanation": "De la borne + à la borne − : c'est le sens conventionnel."
-    },
-    {
-      "question": "Pour mesurer l'intensité du courant, tu prends…",
-      "options": [
-        "un voltmètre",
-        "une lampe",
-        "un interrupteur",
-        "un ampèremètre"
+        "volts",
+        "mètres",
+        "litres",
+        "ampères"
       ],
       "correct_answer_index": 3,
-      "explanation": "L'ampèremètre mesure l'intensité du courant."
+      "explanation": "L'unité légale d'intensité est l'ampère, de symbole A."
+    },
+    {
+      "question": "Deux branches dérivées : 0,1 A et 0,3 A. Dans la branche principale…",
+      "options": [
+        "0,4 A",
+        "0,2 A",
+        "0,1 A",
+        "0,3 A"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Avec dérivation, I = I1 + I2 = 0,1 A + 0,3 A = 0,4 A."
     }
   ]
 }
