@@ -158,6 +158,10 @@ est dans la section « Écrire simple » ci-dessous.
   et structure par matière : `docs/prompt-compositions.md` ; puis
   `npm run verifier:compositions`. Les erreurs des quiz, des interros et des
   compositions vont toutes seules au carnet d'erreurs.
+- **Une aventure pour chaque leçon** (demandé le 11/12 : « pris en compte à
+  l'avenir ») : une nouvelle leçon a son histoire dans
+  `data/aventures/<slug>.json` et ses trois balises, selon « Chaque leçon est
+  une aventure ». Sans elle, `npm run build:all` échoue.
 - Puis `npm run build:all` et incrémenter `CACHE_NAME` dans `sw.js`.
 - Quand Karniella envoie son **cahier** pour une leçon déjà faite d'après le
   manuel : ajouter un premier onglet « Mon cahier » (`data-onglet="cahier"`)
@@ -186,8 +190,11 @@ compositions gardent leur format.
 - L'histoire ne change pas le contenu : cartes, activités, exercices et quiz
   restent. Elle ne dit rien qui ne soit pas dans la leçon.
 - `?classique=1` : la leçon sans aventure.
-- Puis `npm run verifier:aventures`, et jouer les scènes à 390 px et à
-  1194 × 834.
+- Puis `npm run verifier:aventures` (il signale aussi une leçon sans
+  histoire ; `npm run build:all` le lance), et jouer les scènes à 390 px et
+  à 1194 × 834.
+- La fin du quiz se guette sur son écran de fin (`.quiz-fin-score`) :
+  `js/progression.js` arrive parfois après `js/aventure.js`.
 
 ## Relance après 1 minute sans rien faire
 
