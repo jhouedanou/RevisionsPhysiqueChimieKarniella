@@ -1,0 +1,57 @@
+{
+  "id": "edhc-protection-victimes-conflits",
+  "lecon": "edhc-protection-victimes-conflits",
+  "matiere": "edhc",
+  "titre": "Le camp de l'entraide",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, des familles arrivent au village : elles ont fui un conflit armé. Comprends ce qui leur est arrivé, puis trouve comment les aider. À toi de jouer !",
+  "micro_learning_blocks": [
+    {
+      "titre": "⚔️ Le conflit armé",
+      "contenu": "C'est une lutte armée entre des groupes opposés. Interne, comme « intérieur » : dans un même État. International : entre plusieurs nations."
+    },
+    {
+      "titre": "💔 Les conséquences",
+      "contenu": "La population souffre : famine, maladies, déplacements, traumatismes, baisse du niveau scolaire. L'économie aussi : activités perturbées, infrastructures détruites, chômage qui monte."
+    },
+    {
+      "titre": "🤝 L'acte humanitaire",
+      "contenu": "Les victimes ont des besoins : eau, nourriture, abris, soins. Le citoyen, les autorités, les ONG et le CICR les aident. Ils protègent la vie et la dignité humaine, comme un grand filet de sécurité."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Un conflit au sein d'un même État est…",
+      "options": [
+        "international",
+        "interne",
+        "sportif",
+        "amical"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "Interne, comme « intérieur » : un seul pays."
+    },
+    {
+      "question": "Lequel est un besoin vital ?",
+      "options": [
+        "L'eau",
+        "Un ballon",
+        "Un téléphone",
+        "Un vélo"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "Sans eau, on ne peut pas survivre."
+    },
+    {
+      "question": "Laquelle touche l'économie du pays ?",
+      "options": [
+        "La famine",
+        "Les maladies",
+        "La montée du chômage",
+        "Les traumatismes"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "Le chômage, c'est le travail qui manque : l'économie."
+    }
+  ]
+}

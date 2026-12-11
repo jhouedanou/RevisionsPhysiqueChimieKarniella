@@ -3,6 +3,7 @@
  * Vérifie les histoires de data/aventures/ (js/aventure.js) :
  * chapitres = onglets de la leçon, répliques de 10 mots au plus, choix
  * corrects, décor et états connus, balises posées dans la page.
+ * Sans argument, il signale aussi toute leçon de 5e/ qui n'a pas d'histoire.
  * Usage : node scripts/verifier-aventures.js [slug…]
  */
 const fs = require('fs');
@@ -14,8 +15,20 @@ const QUI = ['g', 'd', 'aya'];
 const mots = t => String(t).replace(/[«»!?:;,.…"]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
 
 let slugs = process.argv.slice(2);
-if (!slugs.length) { slugs = fs.readdirSync(path.join(racine, 'data/aventures')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')); }
 let total = 0;
+if (!slugs.length) {
+    slugs = fs.readdirSync(path.join(racine, 'data/aventures')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
+    // Toute leçon en cartes a son aventure : une leçon sans histoire est une erreur.
+    // (5e/lecon.html, la page provisoire d'une leçon tapée, n'en a pas.)
+    fs.readdirSync(path.join(racine, '5e')).filter(f => f.endsWith('.html') && f !== 'lecon.html').forEach(f => {
+        const slug = f.replace(/\.html$/, '');
+        if (slugs.includes(slug)) { return; }
+        if (/js\/cartes-lecon\.js/.test(fs.readFileSync(path.join(racine, '5e', f), 'utf8'))) {
+            console.log('✗ ' + slug + ' : leçon sans aventure (il manque data/aventures/' + slug + '.json)');
+            total++;
+        }
+    });
+}
 for (const slug of slugs) {
     const err = [];
     let h;

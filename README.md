@@ -225,8 +225,10 @@ Anglais, Physique-Chimie, Mathématiques, SVT, Français, Histoire-Géographie, 
 3. Pour un quiz : ajouter les questions dans `data/section-questions.json` sous la
    clé `<slug>`, dans `tab3`. Le chat les reprend automatiquement pour son mode
    « Interroge-moi », et le score alimente le suivi des progrès.
-4. `npm run build:all`
-5. **Incrémenter `CACHE_NAME` dans `sw.js`** (`v10` → `v11`, …).
+4. Écrire son aventure dans `data/aventures/<slug>.json` (voir « 🎬 Chaque
+   leçon est une aventure »). Sans elle, le build échoue.
+5. `npm run build:all`
+6. **Incrémenter `CACHE_NAME` dans `sw.js`** (`v10` → `v11`, …).
 
 Une leçon annoncée `"prete"` dont la page n'existe pas est signalée par le
 générateur — pas de lien mort sur un sommaire.
@@ -729,6 +731,23 @@ fait courir l'ancien record sur une piste pendant qu'on répond.
   numéroté par leçon, relié au suivant, coloré quand le quiz est fait ; la
   prochaine leçon est entourée. Chaque carte montre étoiles, niveau, meilleur
   score et erreurs à réviser.
+
+### 🎬 Chaque leçon est une aventure
+
+Chaque leçon se vit comme un petit dessin animé (`js/aventure.js`,
+`css/aventure.css`). Un chapitre par onglet : une scène dessinée, des
+répliques courtes, un choix. La bonne réponse change la scène. Une bobine à
+la fin du chapitre, et un film après le quiz. Les compositions gardent leur
+format.
+
+- L'histoire d'une leçon : `data/aventures/<slug>.json` (format en tête de
+  `js/aventure.js`).
+- Dans la page : `<body data-aventure="oui">`, `css/aventure.css`, et
+  `js/aventure.js` après `js/cartes-lecon.js`.
+- `npm run verifier:aventures` contrôle les histoires. Il signale aussi une
+  leçon sans histoire. `npm run build:all` le lance : **une leçon sans
+  aventure fait échouer le build.**
+- `?classique=1` dans l'adresse : la leçon sans aventure.
 
 ### 🚀 Missions de 3 minutes
 

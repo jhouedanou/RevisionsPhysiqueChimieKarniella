@@ -206,7 +206,10 @@
         if (forts.length === nombre) {
             liste = Array.prototype.map.call(forts, function (f) { return propre(f.textContent); });
         } else if (!forts.length) {
-            var texte = propre(correction.textContent);
+            // Sans le titre « Voir la correction », qui n'est pas une réponse.
+            var copie = correction.cloneNode(true);
+            Array.prototype.forEach.call(copie.querySelectorAll('summary'), function (s) { s.remove(); });
+            var texte = propre(copie.textContent);
             if (nombre === 1) { liste = [texte.split(/\s[:—]\s/)[0]]; }
             else {
                 var morceaux = texte.split(/\s*[·;]\s*|\s+\/\s+|\s*…\s*/).filter(Boolean);

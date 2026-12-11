@@ -13,7 +13,7 @@
     "build:interros": "node scripts/build-interros.js",
     "verifier:compositions": "node scripts/verifier-compositions.js",
     "verifier:aventures": "node scripts/verifier-aventures.js",
-    "build:all": "npm run verifier:compositions && npm run build:programme && npm run build:interros && npm run build:chat"
+    "build:all": "npm run verifier:compositions && npm run verifier:aventures && npm run build:programme && npm run build:interros && npm run build:chat"
   },
   "keywords": [
     "education",

@@ -16,9 +16,17 @@
               "type": "trous",
               "q": "Complète la définition des droits au développement de l'enfant.",
               "texte": "Les droits au développement de l'enfant sont des [[garanties fondamentales|garantie fondamentale]] reconnues par les [[États|État]]. Ils permettent à l'enfant de recevoir tout ce dont il a [[besoin|besoins]] pour vivre et développer toutes ses [[capacités|capacité]]. Ils sont inscrits dans la CIDE.",
-              "points": 2,
+              "points": 1,
               "corrige": "Les droits au développement de l'enfant sont des garanties fondamentales reconnues par les États. Ils permettent à l'enfant de recevoir tout ce dont il a besoin pour vivre et développer toutes ses capacités. Ils sont inscrits dans la CIDE.",
               "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "trous",
+              "q": "Complète la définition du conflit armé.",
+              "texte": "Un conflit armé est un affrontement [[militaire]]. Il peut se dérouler à l'intérieur d'un même [[pays|État]] ou entre [[plusieurs]] pays.",
+              "points": 1,
+              "corrige": "Un conflit armé est un affrontement militaire. Il peut se dérouler à l'intérieur d'un même pays ou entre plusieurs pays.",
+              "lecon": "edhc-protection-victimes-conflits"
             },
             {
               "type": "saisie",
@@ -92,6 +100,14 @@
               "lecon": "edhc-principes-droits-homme"
             },
             {
+              "type": "vrai-faux",
+              "q": "L'eau et la nourriture sont des besoins psychologiques.",
+              "vrai": false,
+              "points": 0.5,
+              "corrige": "Faux : ce sont des besoins vitaux, nécessaires à la survie. Un besoin psychologique, c'est la prise en charge des personnes traumatisées.",
+              "lecon": "edhc-protection-victimes-conflits"
+            },
+            {
               "type": "choix",
               "q": "La Déclaration universelle des droits de l'homme (DUDH) a été adoptée par l'ONU le…",
               "options": [
@@ -101,7 +117,7 @@
                 "1er janvier 2000"
               ],
               "bonne": 1,
-              "points": 1,
+              "points": 0.5,
               "corrige": "Le 10 décembre 1948. Le 20 novembre 1989, c'est la CIDE, pour les enfants.",
               "lecon": "edhc-principes-droits-homme"
             }
@@ -266,7 +282,7 @@
               "type": "trous",
               "q": "Complète la définition des droits à la participation de l'enfant.",
               "texte": "Les droits à la participation de l'enfant sont des [[libertés|liberté]] reconnues par les États. Ils sont accordés à l'enfant pour lui permettre de donner son [[avis]] sur toutes les [[décisions|décision]] qui le concernent. Ils sont inscrits dans la [[CIDE|Convention internationale relative aux droits de l'enfant]].",
-              "points": 2,
+              "points": 1,
               "corrige": "Les droits à la participation de l'enfant sont des libertés reconnues par les États. Ils sont accordés à l'enfant pour lui permettre de donner son avis sur toutes les décisions qui le concernent. Ils sont inscrits dans la CIDE.",
               "lecon": "edhc-droits-developpement-participation"
             },
@@ -303,9 +319,34 @@
                   "On ne traite personne moins bien à cause de son sexe, sa religion ou son handicap."
                 ]
               ],
-              "points": 2.5,
+              "points": 2,
               "corrige": "Universalité : les mêmes droits pour tous, partout. Inaliénabilité : personne ne peut t'enlever tes droits. Indivisibilité : les droits forment un tout. Interdépendance : les droits dépendent les uns des autres. Égalité et non-discrimination : personne n'est traité moins bien.",
               "lecon": "edhc-principes-droits-homme"
+            },
+            {
+              "type": "relier",
+              "q": "Classe chaque conséquence des conflits armés : sur la population ou sur l'économie ?",
+              "paires": [
+                [
+                  "La famine",
+                  "Sur la population"
+                ],
+                [
+                  "La montée du chômage",
+                  "Sur l'économie"
+                ],
+                [
+                  "Les maladies",
+                  "Sur la population"
+                ],
+                [
+                  "La destruction des infrastructures",
+                  "Sur l'économie"
+                ]
+              ],
+              "points": 1,
+              "corrige": "Sur la population : la famine et les maladies. Sur l'économie : la montée du chômage et la destruction des infrastructures.",
+              "lecon": "edhc-protection-victimes-conflits"
             },
             {
               "type": "vrai-faux",
@@ -344,6 +385,19 @@
               "points": 1,
               "corrige": "Respecter ses parents et ses enseignants est un devoir. Les autres sont des droits.",
               "lecon": "edhc-droits-developpement-participation"
+            },
+            {
+              "type": "saisie",
+              "q": "Que veut dire le sigle CICR ?",
+              "reponse": "Comité International de la Croix-Rouge",
+              "accepte": [
+                "le Comité International de la Croix-Rouge",
+                "Comité International de la Croix Rouge",
+                "le Comité International de la Croix Rouge"
+              ],
+              "points": 0.5,
+              "corrige": "CICR : Comité International de la Croix-Rouge. Il aide les victimes des conflits armés.",
+              "lecon": "edhc-protection-victimes-conflits"
             }
           ]
         },

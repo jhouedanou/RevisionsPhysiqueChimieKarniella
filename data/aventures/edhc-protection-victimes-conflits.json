@@ -1,0 +1,197 @@
+{
+  "titre": "L'accueil au village",
+  "icone": "🕊️",
+  "decor": "village",
+  "enseigne": "VILLAGE DE KOSSOU",
+  "personnages": {
+    "g": "Adjoua, une mère déplacée",
+    "d": "Koffi, un jeune du village",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Une famille arrive",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Nous avons marché longtemps. Nous cherchons de l'aide."
+        },
+        {
+          "qui": "d",
+          "texte": "Bienvenue au village. Nous allons vous aider.",
+          "etat": "salue"
+        },
+        {
+          "qui": "aya",
+          "texte": "Aider des personnes en détresse : une bonne action."
+        },
+        {
+          "qui": "aya",
+          "texte": "Ton cahier explique leur histoire. Lis-le d'abord."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Merci. Tu connais bien ton cahier."
+      }
+    },
+    "tab1": {
+      "titre": "Pourquoi sont-ils partis ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Dans mon pays, deux groupes armés s'opposent."
+        },
+        {
+          "qui": "d",
+          "texte": "Tout se passe dans un seul État, alors ?"
+        },
+        {
+          "qui": "aya",
+          "texte": "Quelle est la forme de ce conflit armé ?",
+          "choix": [
+            "International",
+            "Interne"
+          ],
+          "bonne": 1,
+          "faux": "Non. Compte les États : il y en a un seul.",
+          "juste": "Oui ! Interne : au sein d'un même État.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Entre plusieurs nations, le conflit est international."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu sais nommer les deux formes de conflit."
+      }
+    },
+    "tab2": {
+      "titre": "Ce que le conflit abîme",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Chez nous, l'école est fermée. Les marchés aussi."
+        },
+        {
+          "qui": "d",
+          "texte": "Le conflit touche la population et l'économie."
+        },
+        {
+          "qui": "aya",
+          "texte": "Les marchés fermés : qu'est-ce qui souffre ?",
+          "choix": [
+            "L'économie",
+            "Le niveau scolaire"
+          ],
+          "bonne": 0,
+          "faux": "Non. Au marché, on vend et on achète.",
+          "juste": "Oui ! Les activités économiques sont perturbées.",
+          "etat": "action"
+        },
+        {
+          "qui": "d",
+          "texte": "Venez. Je trace le chemin jusqu'au puits."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais les conséquences d'un conflit armé."
+      }
+    },
+    "tab3": {
+      "titre": "De quoi ont-ils besoin ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes enfants ont soif. Ils ont faim aussi."
+        },
+        {
+          "qui": "d",
+          "texte": "J'apporte de l'eau et du riz !",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Qui peut accomplir un acte humanitaire ?",
+          "choix": [
+            "Seulement les ONG",
+            "Le citoyen aussi"
+          ],
+          "bonne": 1,
+          "faux": "Non. Regarde Koffi : il aide déjà.",
+          "juste": "Oui ! Le citoyen aide, comme les ONG.",
+          "etat": "salue"
+        },
+        {
+          "qui": "d",
+          "texte": "Demain, le CICR cherchera votre famille."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu sais qui aide les victimes, et comment."
+      }
+    },
+    "tab4": {
+      "titre": "On installe l'abri",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il nous faut un abri pour ce soir."
+        },
+        {
+          "qui": "d",
+          "texte": "Je porte, je cloue, j'installe sans arrêt !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi. Chaque exercice aide Koffi."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "L'abri est prêt. Merci pour ton aide !"
+      }
+    },
+    "tab5": {
+      "titre": "Le village accueille",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Tout le village vient nous saluer."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz. La famille sera bien installée."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Nous sommes bien accueillis. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "L'accueil au village",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Un conflit armé est une lutte armée entre des groupes opposés.",
+      "Il est interne dans un même État, international entre plusieurs nations.",
+      "Il fait souffrir la population et abîme l'économie.",
+      "Les victimes ont des besoins : eau, nourriture, abris, soins.",
+      "L'acte humanitaire protège la vie et la dignité humaine.",
+      "Le citoyen, les autorités, les ONG et le CICR aident.",
+      "Le DIH soulage les souffrances et humanise les conflits armés."
+    ]
+  }
+}

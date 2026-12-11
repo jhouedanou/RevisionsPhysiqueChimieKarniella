@@ -181,6 +181,16 @@
           "description": "Le + contre le − : les tensions s'ajoutent. Le + contre le + : elles se retranchent.",
           "statut": "prete",
           "mission": true
+        },
+        {
+          "id": "physique-chimie-intensite-courant",
+          "titre": "Intensité du courant électrique",
+          "sousTitre": "Leçon 4 — Sens du courant, ampèremètre, lois des intensités",
+          "resume": "Le sens du courant et son intensité.",
+          "icone": "➡️",
+          "description": "Le courant va du + au −. Son intensité se mesure en ampères, avec un ampèremètre.",
+          "statut": "prete",
+          "mission": true
         }
       ]
     },
@@ -468,6 +478,16 @@
           "resume": "Les droits de toute personne.",
           "icone": "🌍",
           "description": "Les droits de toute personne dès sa naissance et leurs principes : universalité, inaliénabilité, indivisibilité, interdépendance, égalité et non-discrimination.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
+          "id": "edhc-protection-victimes-conflits",
+          "titre": "Les règles de protection des victimes de conflits armés et l'assistance aux populations en détresse",
+          "sousTitre": "Thème 1 : Les droits et devoirs du citoyen en temps de paix ou de conflits",
+          "resume": "Les conflits armés et l'aide aux victimes.",
+          "icone": "🕊️",
+          "description": "Le conflit armé, ses deux formes, ses conséquences, les besoins des victimes et l'acte humanitaire.",
           "statut": "prete",
           "mission": true
         }

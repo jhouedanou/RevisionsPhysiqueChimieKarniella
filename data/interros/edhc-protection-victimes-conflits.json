@@ -1,0 +1,119 @@
+{
+  "lecon": "edhc-protection-victimes-conflits",
+  "matiere": "edhc",
+  "date": "2026-12-11",
+  "restitution": [
+    {
+      "question": "Complète : un conflit armé est un affrontement …",
+      "reponse": "militaire",
+      "accepte": [
+        "affrontement militaire"
+      ]
+    },
+    {
+      "question": "Comment appelle-t-on un conflit armé qui se passe au sein d'un même État ?",
+      "reponse": "un conflit interne",
+      "accepte": [
+        "interne",
+        "conflit interne",
+        "conflit armé interne",
+        "un conflit armé interne"
+      ]
+    },
+    {
+      "question": "Comment appelle-t-on un conflit armé entre plusieurs nations ?",
+      "reponse": "un conflit international",
+      "accepte": [
+        "international",
+        "conflit international",
+        "conflit armé international",
+        "un conflit armé international"
+      ]
+    },
+    {
+      "question": "Cite les deux formes de conflit armé.",
+      "reponse": "Le conflit interne, au sein d'un même État, et le conflit international, entre plusieurs nations."
+    },
+    {
+      "question": "Cite quatre conséquences des conflits armés.",
+      "reponse": "Quatre au choix : la perturbation des activités économiques, la destruction des infrastructures, les maladies, le chômage, la famine, l'insécurité alimentaire, la dégradation de l'environnement, la baisse du niveau scolaire, les traumatismes."
+    },
+    {
+      "question": "Que penses-tu des hommes qui viennent en aide aux personnes en détresse ?",
+      "reponse": "Je pense qu'ils font une bonne action."
+    },
+    {
+      "question": "Que veut dire le sigle DIH ?",
+      "reponse": "Droit International Humanitaire",
+      "accepte": [
+        "le Droit International Humanitaire",
+        "droit international humanitaire"
+      ]
+    },
+    {
+      "question": "Cite trois besoins nécessaires à la survie.",
+      "reponse": "Trois au choix : l'eau, la nourriture, les abris, les vêtements, les couvertures, les soins médicaux."
+    },
+    {
+      "question": "À quoi sert l'acte humanitaire ?",
+      "reponse": "Il sert à protéger la vie et la dignité humaine des personnes, en temps de conflit."
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "Un conflit armé interne se passe entre plusieurs nations.",
+      "vrai": false,
+      "correction": "Faux : interne, c'est au sein d'un même État. Entre plusieurs nations, il est international."
+    },
+    {
+      "affirmation": "Un conflit armé est un affrontement militaire.",
+      "vrai": true,
+      "correction": "Vrai : il peut se dérouler dans un même pays ou entre plusieurs pays."
+    },
+    {
+      "affirmation": "Un conflit armé a trois formes.",
+      "vrai": false,
+      "correction": "Faux : il a deux formes, interne et international."
+    },
+    {
+      "affirmation": "La famine est une conséquence des conflits armés.",
+      "vrai": true,
+      "correction": "Vrai : comme l'insécurité alimentaire et les maladies."
+    },
+    {
+      "affirmation": "Pendant un conflit armé, le niveau scolaire monte.",
+      "vrai": false,
+      "correction": "Faux : la baisse du niveau scolaire est une conséquence des conflits armés."
+    },
+    {
+      "affirmation": "Les conflits armés ont des conséquences sur l'économie des pays.",
+      "vrai": true,
+      "correction": "Vrai : les activités économiques sont perturbées et les infrastructures sont détruites."
+    },
+    {
+      "affirmation": "Pendant un conflit armé, le chômage baisse.",
+      "vrai": false,
+      "correction": "Faux : le chômage monte."
+    },
+    {
+      "affirmation": "Aider des personnes en détresse est une bonne action.",
+      "vrai": true,
+      "correction": "Vrai : c'est ce que tu as écrit sous l'image de la leçon."
+    },
+    {
+      "affirmation": "Seules les ONG peuvent accomplir un acte humanitaire.",
+      "vrai": false,
+      "correction": "Faux : le citoyen, les bonnes volontés, les autorités, le CICR, le HCR et l'UNICEF aussi."
+    },
+    {
+      "affirmation": "L'eau et les soins médicaux sont des besoins nécessaires à la survie.",
+      "vrai": true,
+      "correction": "Vrai : comme la nourriture, les abris, les vêtements et les couvertures."
+    },
+    {
+      "affirmation": "Le DIH aide à soulager les souffrances humaines.",
+      "vrai": true,
+      "correction": "Vrai : il préserve aussi la vie et la dignité humaine."
+    }
+  ]
+}
