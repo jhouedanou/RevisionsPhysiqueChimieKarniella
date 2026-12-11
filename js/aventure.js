@@ -527,21 +527,20 @@
             if (p) { p.gagner(); }
         });
 
-        // La fin du quiz : la dernière bobine, puis le film.
-        var prog = window.KarniellaProgression;
-        if (prog && typeof prog.enregistrerQuiz === 'function') {
-            var ancien = prog.enregistrerQuiz;
-            prog.enregistrerQuiz = function () {
-                var r = ancien.apply(this, arguments);
-                try {
-                    Object.keys(plateaux).forEach(function (id) {
-                        if (plateaux[id].el.parentNode.querySelector('[id^="quiz"]')) { plateaux[id].gagner(); }
-                    });
-                    proposerFilm();
-                } catch (err) { /* le quiz passe avant le film */ }
-                return r;
-            };
-        }
+        // La fin du quiz : la dernière bobine, puis le film. On guette l'écran
+        // de fin du quiz lui-même : js/progression.js arrive parfois après nous.
+        Object.keys(plateaux).forEach(function (id) {
+            var section = plateaux[id].el.parentNode;
+            if (!section.querySelector('[id^="quiz"]')) { return; }
+            var finVue = false;
+            new MutationObserver(function () {
+                var fin = !!section.querySelector('.quiz-fin-score');
+                if (fin && !finVue) {
+                    try { plateaux[id].gagner(); proposerFilm(); } catch (err) { /* le quiz passe avant le film */ }
+                }
+                finVue = fin;
+            }).observe(section, { childList: true, subtree: true });
+        });
         var quizFait = Object.keys(plateaux).some(function (id) {
             return memoire.bobines[id] && plateaux[id].el.parentNode.querySelector('[id^="quiz"]');
         });
