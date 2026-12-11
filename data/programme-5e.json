@@ -181,6 +181,16 @@
           "description": "Le + contre le − : les tensions s'ajoutent. Le + contre le + : elles se retranchent.",
           "statut": "prete",
           "mission": true
+        },
+        {
+          "id": "physique-chimie-intensite-courant",
+          "titre": "Intensité du courant électrique",
+          "sousTitre": "Leçon 4 — Le sens conventionnel du courant",
+          "resume": "Dans quel sens va le courant.",
+          "icone": "➡️",
+          "description": "À l'extérieur de la pile, le courant va de la borne + à la borne −.",
+          "statut": "prete",
+          "mission": true
         }
       ]
     },
@@ -468,6 +478,16 @@
           "resume": "Les droits de toute personne.",
           "icone": "🌍",
           "description": "Les droits de toute personne dès sa naissance et leurs principes : universalité, inaliénabilité, indivisibilité, interdépendance, égalité et non-discrimination.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
+          "id": "edhc-protection-victimes-conflits",
+          "titre": "La protection des victimes des conflits armés",
+          "sousTitre": "Thème 1 : Les droits et devoirs du citoyen en temps de paix ou de conflits",
+          "resume": "Les conflits armés et leurs conséquences.",
+          "icone": "🕊️",
+          "description": "Le conflit armé, ses deux formes (interne et international) et ses conséquences sur la population et sur l'économie des pays.",
           "statut": "prete",
           "mission": true
         }

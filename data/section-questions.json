@@ -9725,5 +9725,313 @@
         "notion": "4. Traiter le sujet"
       }
     ]
+  },
+  "edhc-protection-victimes-conflits": {
+    "tab4": [
+      {
+        "question": "Un conflit armé est…",
+        "options": [
+          "une dispute entre deux élèves",
+          "une lutte armée entre des groupes opposés",
+          "un match entre deux équipes",
+          "une réunion entre deux chefs"
+        ],
+        "correctAnswer": 1,
+        "explanation": "C'est la définition : une lutte armée entre des groupes opposés.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Combien de formes de conflit armé la leçon donne-t-elle ?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Deux formes : le conflit interne et le conflit international.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Un conflit armé qui se passe au sein d'un même État est un conflit…",
+        "options": [
+          "interne",
+          "international",
+          "économique",
+          "scolaire"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Interne : à l'intérieur d'un même pays.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Un conflit armé entre plusieurs nations est un conflit…",
+        "options": [
+          "interne",
+          "économique",
+          "international",
+          "scolaire"
+        ],
+        "correctAnswer": 2,
+        "explanation": "International : entre plusieurs nations, donc entre plusieurs pays.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Un conflit armé est un affrontement…",
+        "options": [
+          "sportif",
+          "amical",
+          "scolaire",
+          "militaire"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Un conflit armé est un affrontement militaire.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Deux pays voisins s'affrontent avec leurs armées. C'est un conflit…",
+        "options": [
+          "international",
+          "interne",
+          "économique",
+          "scolaire"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Deux pays s'opposent : le conflit est entre plusieurs nations.",
+        "notion": "1. Le conflit armé"
+      },
+      {
+        "question": "Les conflits armés ont des conséquences sur la population et sur…",
+        "options": [
+          "la météo",
+          "les vacances",
+          "l'économie des pays",
+          "le sport"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Les conséquences touchent la population et l'économie des pays.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Laquelle est une conséquence des conflits armés sur l'économie ?",
+        "options": [
+          "La famine",
+          "Les maladies",
+          "Les traumatismes psychologiques",
+          "La perturbation des activités économiques"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Le commerce et le travail s'arrêtent : c'est l'économie du pays qui souffre.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Laquelle est une conséquence des conflits armés sur la population ?",
+        "options": [
+          "La famine",
+          "La montée du chômage",
+          "La destruction des infrastructures",
+          "La perturbation des activités économiques"
+        ],
+        "correctAnswer": 0,
+        "explanation": "La famine touche les personnes : elles n'ont plus assez à manger.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Pendant un conflit armé, le niveau scolaire…",
+        "options": [
+          "monte",
+          "baisse",
+          "ne change pas",
+          "double"
+        ],
+        "correctAnswer": 1,
+        "explanation": "La baisse du niveau scolaire est une conséquence des conflits armés.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Pendant un conflit armé, les infrastructures sont…",
+        "options": [
+          "construites",
+          "agrandies",
+          "détruites",
+          "repeintes"
+        ],
+        "correctAnswer": 2,
+        "explanation": "La destruction des infrastructures est une conséquence des conflits armés.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Pendant un conflit armé, le chômage…",
+        "options": [
+          "monte",
+          "baisse",
+          "disparaît",
+          "ne change pas"
+        ],
+        "correctAnswer": 0,
+        "explanation": "La montée du chômage est une conséquence sur l'économie.",
+        "notion": "2. Les conséquences"
+      },
+      {
+        "question": "Des hommes viennent en aide à des personnes en détresse. Ils font…",
+        "options": [
+          "une mauvaise action",
+          "un conflit",
+          "une erreur",
+          "une bonne action"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Aider des personnes en détresse est une bonne action.",
+        "notion": "1. Le conflit armé"
+      }
+    ]
+  },
+  "physique-chimie-intensite-courant": {
+    "tab4": [
+      {
+        "question": "À l'extérieur du générateur, le courant électrique va…",
+        "options": [
+          "de la borne − à la borne +",
+          "de la borne + à la borne −",
+          "d'une lampe à l'autre, dans les deux sens",
+          "de l'interrupteur à la pile"
+        ],
+        "correctAnswer": 1,
+        "explanation": "À l'extérieur du générateur, le courant va de la borne + à la borne −.",
+        "notion": "1. Le sens du courant"
+      },
+      {
+        "question": "Comment appelle-t-on le sens du courant, de la borne + à la borne − ?",
+        "options": [
+          "le sens inverse",
+          "le sens de la lampe",
+          "le sens conventionnel",
+          "le sens interdit"
+        ],
+        "correctAnswer": 2,
+        "explanation": "C'est le sens conventionnel du courant électrique.",
+        "notion": "1. Le sens du courant"
+      },
+      {
+        "question": "Dans un circuit, le générateur est…",
+        "options": [
+          "la lampe",
+          "l'interrupteur",
+          "le fil",
+          "la pile"
+        ],
+        "correctAnswer": 3,
+        "explanation": "La pile fournit le courant : c'est le générateur.",
+        "notion": "1. Le sens du courant"
+      },
+      {
+        "question": "Sur un schéma, on indique le sens du courant par…",
+        "options": [
+          "une flèche",
+          "une croix",
+          "un cercle",
+          "la lettre K"
+        ],
+        "correctAnswer": 0,
+        "explanation": "La flèche part de la borne + et va vers la borne −.",
+        "notion": "1. Le sens du courant"
+      },
+      {
+        "question": "Quel appareil mesure l'intensité du courant ?",
+        "options": [
+          "le voltmètre",
+          "l'ampèremètre",
+          "l'interrupteur",
+          "la pile"
+        ],
+        "correctAnswer": 1,
+        "explanation": "L'ampèremètre mesure l'intensité du courant dans le circuit.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "L'ampèremètre mesure…",
+        "options": [
+          "la tension de la pile",
+          "l'éclat de la lampe",
+          "l'intensité du courant",
+          "la longueur des fils"
+        ],
+        "correctAnswer": 2,
+        "explanation": "L'ampèremètre mesure l'intensité du courant.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "Quel est le symbole de l'ampèremètre ?",
+        "options": [
+          "un cercle avec une croix",
+          "un cercle avec la lettre V",
+          "un grand trait et un petit trait",
+          "un cercle avec la lettre A"
+        ],
+        "correctAnswer": 3,
+        "explanation": "A comme ampèremètre. Le cercle avec une croix, c'est la lampe.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "Dans l'activité, les lampes L1 et L2 sont montées…",
+        "options": [
+          "en série",
+          "en dérivation",
+          "en opposition",
+          "sans pile"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Les deux lampes sont en série avec le générateur : une seule boucle.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "Dans l'activité, l'ampèremètre est placé…",
+        "options": [
+          "hors du circuit",
+          "en série, dans la boucle",
+          "à la place de la pile",
+          "à la place de l'interrupteur"
+        ],
+        "correctAnswer": 1,
+        "explanation": "L'ampèremètre est dans la boucle, en série avec les lampes.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "En partant de la borne +, le courant rencontre la lampe L1, puis la lampe L2. Il circule…",
+        "options": [
+          "de L2 vers L1",
+          "dans les deux sens",
+          "de L1 vers L2",
+          "seulement dans L1"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Le courant part de la borne + : il traverse d'abord L1, puis L2.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "Dans le symbole de la pile, la borne + est…",
+        "options": [
+          "le petit trait épais",
+          "le grand trait fin",
+          "le cercle",
+          "la flèche"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Grand trait fin : borne +. Petit trait épais : borne −.",
+        "notion": "2. L'activité"
+      },
+      {
+        "question": "Après avoir traversé les lampes, le courant revient à la pile par…",
+        "options": [
+          "la borne +",
+          "l'interrupteur ouvert",
+          "la borne −",
+          "l'ampèremètre seulement"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Le courant sort par la borne + et revient par la borne −.",
+        "notion": "2. L'activité"
+      }
+    ]
   }
 }

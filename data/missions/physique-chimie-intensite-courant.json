@@ -1,0 +1,57 @@
+{
+  "id": "physique-chimie-intensite-courant",
+  "lecon": "physique-chimie-intensite-courant",
+  "matiere": "physique-chimie",
+  "titre": "Le sens secret du courant",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, le robot du labo ne démarre plus. Sur son plan, il manque la flèche du courant ! Retrouve dans quel sens le courant fait le tour du circuit.",
+  "micro_learning_blocks": [
+    {
+      "titre": "🔋 La pile est le générateur",
+      "contenu": "La pile fournit le courant : c'est le générateur. Elle a deux portes : la borne + et la borne −. Le courant sort par l'une et rentre par l'autre."
+    },
+    {
+      "titre": "➡️ Du plus vers le moins",
+      "contenu": "À l'extérieur du générateur, le courant va de la borne + à la borne −. C'est le sens conventionnel. Comme une rue à sens unique : on y roule toujours dans le même sens."
+    },
+    {
+      "titre": "🅰️ L'ampèremètre",
+      "contenu": "L'ampèremètre mesure l'intensité du courant dans le circuit. Dans l'activité, il est en série, dans la boucle, comme un compteur sur la route. Indice : son symbole est un cercle avec la lettre A."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Le courant sort de la pile par…",
+      "options": [
+        "la borne −",
+        "la borne +",
+        "la lampe",
+        "l'interrupteur"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "À l'extérieur du générateur, le courant va de la borne + à la borne −."
+    },
+    {
+      "question": "Ce sens du courant s'appelle…",
+      "options": [
+        "le sens conventionnel",
+        "le sens inverse",
+        "le sens de la lampe",
+        "le sens du voltmètre"
+      ],
+      "correct_answer_index": 0,
+      "explanation": "De la borne + à la borne − : c'est le sens conventionnel."
+    },
+    {
+      "question": "Pour mesurer l'intensité du courant, tu prends…",
+      "options": [
+        "un voltmètre",
+        "une lampe",
+        "un interrupteur",
+        "un ampèremètre"
+      ],
+      "correct_answer_index": 3,
+      "explanation": "L'ampèremètre mesure l'intensité du courant."
+    }
+  ]
+}

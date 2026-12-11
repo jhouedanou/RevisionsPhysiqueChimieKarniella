@@ -1,0 +1,78 @@
+{
+  "lecon": "physique-chimie-intensite-courant",
+  "matiere": "physique-chimie",
+  "date": "2026-12-11",
+  "restitution": [
+    {
+      "question": "Complète : à l'extérieur du générateur, le courant va de la borne + à la borne …",
+      "reponse": "−",
+      "accepte": [
+        "-",
+        "moins",
+        "borne moins",
+        "borne -",
+        "borne −"
+      ]
+    },
+    {
+      "question": "Quel appareil mesure l'intensité du courant dans un circuit ?",
+      "reponse": "ampèremètre",
+      "accepte": [
+        "un ampèremètre",
+        "amperemetre",
+        "l'ampèremètre"
+      ]
+    },
+    {
+      "question": "Complète : de la borne + à la borne −, c'est le sens … du courant.",
+      "reponse": "conventionnel",
+      "accepte": [
+        "sens conventionnel"
+      ]
+    },
+    {
+      "question": "Dans quel sens va le courant électrique, à l'extérieur du générateur ?",
+      "reponse": "À l'extérieur du générateur, le courant électrique va de la borne + à la borne −."
+    },
+    {
+      "question": "À quoi sert un ampèremètre ?",
+      "reponse": "Il sert à mesurer l'intensité du courant dans le circuit."
+    },
+    {
+      "question": "Quels appareils compte le circuit de l'activité d'application ?",
+      "reponse": "Une pile, un interrupteur, deux lampes L1 et L2 en série et un ampèremètre."
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "À l'extérieur du générateur, le courant va de la borne − à la borne +.",
+      "vrai": false,
+      "correction": "C'est l'inverse : il va de la borne + à la borne −."
+    },
+    {
+      "affirmation": "Le sens du courant, de la borne + à la borne −, s'appelle le sens conventionnel.",
+      "vrai": true,
+      "correction": "Oui : c'est le sens conventionnel du courant électrique."
+    },
+    {
+      "affirmation": "L'ampèremètre mesure l'intensité du courant.",
+      "vrai": true,
+      "correction": "Oui : l'ampèremètre mesure l'intensité du courant dans le circuit."
+    },
+    {
+      "affirmation": "On mesure l'intensité du courant avec un interrupteur.",
+      "vrai": false,
+      "correction": "Non : on la mesure avec un ampèremètre. L'interrupteur ouvre ou ferme le circuit."
+    },
+    {
+      "affirmation": "Dans l'activité d'application, les lampes L1 et L2 sont montées en série.",
+      "vrai": true,
+      "correction": "Oui : les deux lampes sont en série avec le générateur."
+    },
+    {
+      "affirmation": "Dans un circuit, le générateur est la lampe.",
+      "vrai": false,
+      "correction": "Non : le générateur est la pile. Elle fournit le courant."
+    }
+  ]
+}

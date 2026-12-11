@@ -1,0 +1,159 @@
+{
+  "titre": "La flèche de Konan",
+  "icone": "➡️",
+  "decor": "labo",
+  "enseigne": "LABO DU COLLÈGE",
+  "personnages": {
+    "g": "Konan, l'élève",
+    "d": "Mme Bamba, la laborantine",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le schéma sans flèche",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon schéma est faux ! Il manque la flèche du courant.",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Viens au labo. On va monter ton circuit."
+        },
+        {
+          "qui": "aya",
+          "texte": "Karniella va t'aider. Lis d'abord ton cahier."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tu connais ton cahier. Au labo, maintenant !"
+      }
+    },
+    "tab1": {
+      "titre": "D'où part le courant ?",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Ma flèche, je la dessine dans quel sens ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Je branche une pile et une lampe.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Mme Bamba retourne la pile. Et la flèche ?",
+          "choix": [
+            "Elle ne bouge pas.",
+            "Elle change de sens."
+          ],
+          "bonne": 1,
+          "faux": "Non. La flèche part toujours de la borne +.",
+          "juste": "Oui ! Elle part toujours de la borne +.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Du plus vers le moins : c'est le sens conventionnel."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Ma flèche part de la borne + !"
+      }
+    },
+    "tab2": {
+      "titre": "Le circuit de l'activité",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mon circuit a deux lampes et un ampèremètre."
+        },
+        {
+          "qui": "d",
+          "texte": "Je monte tout en série.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "En série, combien de boucles ?",
+          "choix": [
+            "Une seule boucle",
+            "Deux boucles"
+          ],
+          "bonne": 0,
+          "faux": "Non. En série, tout se suit dans le même chemin.",
+          "juste": "Oui ! Tout est dans la même boucle.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "L'ampèremètre mesure l'intensité du courant."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon circuit est monté. Les lampes brillent !"
+      }
+    },
+    "tab3": {
+      "titre": "Les schémas de Konan",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai encore trois schémas à finir."
+        },
+        {
+          "qui": "d",
+          "texte": "Je range les piles pendant ce temps.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi ! Aide Konan avec les exercices."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Toutes mes flèches sont dans le bon sens !"
+      }
+    },
+    "tab4": {
+      "titre": "Le contrôle de Konan",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Demain, le professeur ramasse mon schéma."
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz, et Konan sera prêt."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon schéma est juste. Merci, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Le sens du courant",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "Dans un circuit, la pile est le générateur.",
+      "Hors du générateur, le courant va de la borne + à la borne −.",
+      "C'est le sens conventionnel du courant électrique.",
+      "Sur un schéma, une flèche montre ce sens.",
+      "L'ampèremètre mesure l'intensité du courant dans le circuit.",
+      "Dans l'activité, tout est en série : une seule boucle."
+    ]
+  }
+}
