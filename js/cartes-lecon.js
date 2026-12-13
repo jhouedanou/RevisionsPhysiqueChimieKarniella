@@ -424,6 +424,16 @@
             rappel: !!prep,
             attendre: function (fait, afficher) {
                 var reste = secondes;
+                // Le texte défile mot par mot : la suite attend le minuteur ET la fin du texte.
+                var lu = !carte.defile, temps = false, parti = false;
+                function suite() {
+                    if (parti || !lu || !temps) { return; }
+                    parti = true;
+                    // Une relecture lancée entre-temps s'arrête : la voix ne doit pas souffler les mots cachés.
+                    if (carte.defile) { carte.defile.finir(); }
+                    if (prep) { rappel(carte, prep, fait, afficher); } else { fait(); }
+                }
+                if (carte.defile) { carte.defile.lancer(function () { lu = true; suite(); }); }
                 afficher('📖 Lis la carte… ' + reste + ' s');
                 carte.minuteur = window.setInterval(function () {
                     // Le temps ne compte que si la carte est à l'écran.
@@ -431,7 +441,9 @@
                     reste--;
                     if (reste > 0) { afficher('📖 Lis la carte… ' + reste + ' s'); return; }
                     window.clearInterval(carte.minuteur);
-                    if (prep) { rappel(carte, prep, fait, afficher); } else { fait(); }
+                    temps = true;
+                    if (!lu) { afficher('📖 Suis le texte jusqu\'au bout.'); }
+                    suite();
                 }, 1000);
             }
         };
@@ -538,6 +550,8 @@
             m.el = el;
             m.partie = partie;
             pile.appendChild(el);
+            // Une notion se lit mot par mot, avec la voix (js/defilement-mots.js).
+            if (m.type === 'texte' && window.KarniellaDefilement) { m.defile = window.KarniellaDefilement.preparer(el, m.elements); }
         });
 
         var nav = creer('div', 'cartes-nav-lecon');

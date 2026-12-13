@@ -30,6 +30,13 @@ est dans la section « Écrire simple » ci-dessous.
   sur une `<section>` la laisse en une page. Les `<h3>` d'un onglet sont aussi
   ses **sous-chapitres** dans le parcours, à gauche (demandé le 29/11) :
   des titres courts, et jamais un `<h3>` de notion dans un encadré.
+- **Une notion défile mot par mot, avec une voix** (demandé le 13/12) :
+  `js/defilement-mots.js` (à charger juste avant `js/cartes-lecon.js`)
+  montre les mots un par un et les fait lire par la voix du navigateur
+  (gratuite, hors-ligne). Barre en haut de la carte : Pause / Reprendre,
+  Voix / Sans voix (mémorisé), « Tout le texte ». La suite attend la fin du
+  texte et le minuteur, puis « Sans regarder ! ». Rien à écrire de plus ;
+  les phrases en anglais se marquent `lang="en"`.
 
 - Modèle de page : une leçon existante de la même matière dans `5e/`
   (même `<head>`, `<body class="lecon-5e" data-matiere="…">`, onglets
