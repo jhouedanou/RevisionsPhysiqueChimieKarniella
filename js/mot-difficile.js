@@ -11,7 +11,8 @@
  *
  * La fenêtre prend la place du chat. Elle montre la notion de la leçon qui
  * contient le mot (hors-ligne), une image de Wikipédia (gratuit, sans clé),
- * et trois boutons : Google, Images Google, Gemini.
+ * le sens du Wiktionnaire (celui de la matière d'abord), l'extrait et
+ * l'image de Wikipédia, et trois boutons : Google, Images Google, Gemini.
  *
  * Jamais pendant le quiz, ni dans un exercice, un exemple à compléter, une
  * activité ou « Sans regarder ! » : ça donnerait la réponse.
@@ -48,6 +49,19 @@
         'mathematiques': 'mathématiques',
         'francais': 'grammaire',
         'tice': 'informatique'
+    };
+
+    /** Domaines du Wiktionnaire qui vont avec la matière : ils choisissent
+        le bon sens du mot (« nœud » en électricité, pas en couture). */
+    var DOMAINES_MATIERE = {
+        'physique-chimie': /physique|chimie|électricité|électronique|optique|mécanique|métrologie/i,
+        'svt': /biologie|botanique|zoologie|anatomie|physiologie|médecine|écologie|géologie|mycologie|microbiologie|agriculture/i,
+        'mathematiques': /mathématiques|géométrie|arithmétique|algèbre|analyse/i,
+        'francais': /grammaire|linguistique|littérature|rhétorique|conjugaison|poésie/i,
+        'anglais': /grammaire|linguistique/i,
+        'histoire-geo': /histoire|géographie|politique|géologie|climatologie/i,
+        'edhc': /droit|politique|sociologie/i,
+        'tice': /informatique|électronique/i
     };
 
     var elFenetre, elSaisie, elCorps, elBoutonFlottant, elSous;
@@ -176,7 +190,7 @@
     function urlWikipedia(recherche) {
         return 'https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*' +
             '&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch=' + encodeURIComponent(recherche) +
-            '&prop=extracts%7Cpageimages%7Cpageprops&exintro=1&explaintext=1&exsentences=1' +
+            '&prop=extracts%7Cpageimages%7Cpageprops&exintro=1&explaintext=1&exsentences=2' +
             '&piprop=thumbnail&pithumbsize=480&ppprop=disambiguation&redirects=1';
     }
 
@@ -215,6 +229,114 @@
         } else {
             essai(mot, function () { quandFini(null); });
         }
+    }
+
+    /* ---------- Wiktionnaire : la définition du mot ---------- */
+
+    function urlWiktionnaire(titre) {
+        return 'https://fr.wiktionary.org/w/api.php?action=parse&format=json&formatversion=2&origin=*' +
+            '&prop=wikitext&redirects=1&page=' + encodeURIComponent(titre);
+    }
+
+    /** Du wikitexte au texte simple : liens, gras, modèles. */
+    function nettoyerWiki(t) {
+        var domaines = [];
+        t = t.replace(/<ref[^>]*\/>/g, '').replace(/<ref[\s\S]*?<\/ref>/g, '').replace(/<[^>]+>/g, '');
+        // Modèles : {{lien|mot|fr}} et {{w|mot}} gardent le mot ;
+        // {{électricité|fr}} devient un domaine ; les autres disparaissent.
+        for (var i = 0; i < 4; i++) {
+            t = t.replace(/\{\{([^{}]*)\}\}/g, function (m, corps) {
+                var p = corps.split('|');
+                var nom = p[0].trim();
+                if (/^(lien|l|w|ws|nom w pc)$/i.test(nom)) { return (p[2] && nom === 'w' ? p[2] : p[1] || '').trim(); }
+                if (/^(term|terme|cf)$/i.test(nom)) { return p[1] ? '(' + p[1].trim() + ')' : ''; }
+                if (p.length <= 3 && /^[a-zà-ÿ\s’'-]{3,30}$/i.test(nom)) { domaines.push(nom); }
+                return '';
+            });
+        }
+        t = t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+            .replace(/'''?/g, '')
+            .replace(/\s+([,.;:])/g, '$1')
+            .replace(/\s+/g, ' ')
+            .replace(/^[\s,.;:]+/, '')
+            .trim();
+        return { texte: t, domaines: domaines };
+    }
+
+    /** Les sens du mot en français (lignes « # » de la section française). */
+    function lireDefinitions(wikitexte) {
+        var debut = wikitexte.search(/==\s*\{\{langue\|fr\}\}\s*==/);
+        if (debut < 0) { return null; }
+        var section = wikitexte.slice(debut + 5);
+        var fin = section.search(/\n==\s*\{\{langue\|/);
+        if (fin >= 0) { section = section.slice(0, fin); }
+        var sens = [];
+        var renvoi = null;
+        section.split('\n').forEach(function (ligne) {
+            if (!/^#(?![*:#])/.test(ligne)) { return; }
+            var brut = ligne.replace(/^#\s*/, '');
+            // « Pluriel de lampe », « Troisième personne du singulier de… » : renvoi.
+            var r = brut.match(/^(?:'')?[^\[]{0,80}?\bde(?:'')?\s*(?:'')?\s*\[\[([^\]|#]+)/i);
+            var propre = nettoyerWiki(brut);
+            if (!propre.texte || propre.texte.length < 3) { return; }
+            if (r && /^(pluriel|féminin|masculin|.*personne|participe|forme)/i.test(propre.texte)) {
+                if (!renvoi) { renvoi = r[1].trim(); }
+                return;
+            }
+            sens.push(propre);
+        });
+        return { sens: sens, renvoi: renvoi };
+    }
+
+    /** Le sens qui va avec la matière d'abord, puis l'ordre du dictionnaire. */
+    function choisirSens(sens, matiere) {
+        var dom = DOMAINES_MATIERE[matiere];
+        var tries = sens.slice();
+        if (dom) {
+            tries.sort(function (a, b) {
+                var va = a.domaines.some(function (d) { return dom.test(d); }) ? 0 : 1;
+                var vb = b.domaines.some(function (d) { return dom.test(d); }) ? 0 : 1;
+                return va - vb;
+            });
+        }
+        return tries.slice(0, 2).map(function (s) {
+            return s.texte.length > 220 ? s.texte.slice(0, 217).replace(/\s+\S*$/, '') + '…' : s.texte;
+        });
+    }
+
+    function chercherWiktionnaire(mot, quandFini) {
+        if (typeof window.fetch !== 'function' || navigator.onLine === false) { quandFini(null); return; }
+        var d = detail();
+        var matiere = d && d.matiere;
+        var essais = [mot];
+        if (mot.toLowerCase() !== mot) { essais.push(mot.toLowerCase()); }
+        var renvoiSuivi = false;
+
+        function lire(titre) {
+            return window.fetch(urlWiktionnaire(titre))
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; })
+                .then(function (data) {
+                    var w = data && data.parse && data.parse.wikitext;
+                    return w ? { titre: data.parse.title || titre, defs: lireDefinitions(w) } : null;
+                });
+        }
+
+        function suivant() {
+            if (!essais.length) { quandFini(null); return; }
+            lire(essais.shift()).then(function (res) {
+                if (!res || !res.defs) { suivant(); return; }
+                if (!res.defs.sens.length && res.defs.renvoi && !renvoiSuivi) {
+                    renvoiSuivi = true;
+                    essais = [res.defs.renvoi];
+                    suivant();
+                    return;
+                }
+                if (!res.defs.sens.length) { suivant(); return; }
+                quandFini({ titre: res.titre, sens: choisirSens(res.defs.sens, matiere) });
+            });
+        }
+        suivant();
     }
 
     function lienGoogle(mot, images) {
@@ -310,11 +432,16 @@
 
         if (!externe) { return; }
 
-        // 2. Une image (Wikipédia, sans clé).
-        var bImage = bloc('🖼️ En image', 'md-image');
-        var attenteWiki = creer('p', 'md-attente', 'Je cherche une image…');
-        bImage.appendChild(attenteWiki);
-        elCorps.appendChild(bImage);
+        // 2. Le sens du mot (Wiktionnaire), puis Wikipédia : texte et image.
+        var bDef = bloc('📖 Le dictionnaire', 'md-def');
+        var attenteDef = creer('p', 'md-attente', 'Je cherche le sens…');
+        bDef.appendChild(attenteDef);
+        elCorps.appendChild(bDef);
+
+        var bWiki = bloc('🌍 Wikipédia', 'md-wiki');
+        var attenteWiki = creer('p', 'md-attente', 'Je cherche sur Wikipédia…');
+        bWiki.appendChild(attenteWiki);
+        elCorps.appendChild(bWiki);
 
         // 3. Chercher ailleurs.
         var liens = creer('div', 'md-liens');
@@ -331,21 +458,40 @@
         liens.appendChild(g);
         elCorps.appendChild(liens);
 
+        chercherWiktionnaire(mot, function (res) {
+            if (numero !== demandeEnCours) { return; }
+            attenteDef.remove();
+            if (!res) {
+                bDef.appendChild(creer('p', 'md-vide', 'Pas trouvé dans le dictionnaire.'));
+                return;
+            }
+            if (normaliser(res.titre) !== normaliser(mot)) {
+                bDef.appendChild(creer('p', 'md-notion', res.titre));
+            }
+            var ol = creer('ol', 'md-sens');
+            res.sens.forEach(function (t) { ol.appendChild(creer('li', '', t)); });
+            bDef.appendChild(ol);
+            bDef.appendChild(creer('p', 'md-source', 'Source : Wiktionnaire'));
+        });
+
         chercherWikipedia(mot, function (page) {
             if (numero !== demandeEnCours) { return; }
             attenteWiki.remove();
-            if (page && page.thumbnail && page.thumbnail.source) {
+            if (!page) {
+                bWiki.appendChild(creer('p', 'md-vide', 'Pas de page trouvée.'));
+                return;
+            }
+            bWiki.appendChild(creer('p', 'md-notion', page.title));
+            if (page.extract) { bWiki.appendChild(creer('p', '', page.extract)); }
+            if (page.thumbnail && page.thumbnail.source) {
                 var fig = creer('figure', 'md-figure');
                 var img = creer('img');
                 img.src = page.thumbnail.source;
                 img.alt = page.title;
                 img.loading = 'lazy';
-                img.addEventListener('error', function () { bImage.hidden = true; });
+                img.addEventListener('error', function () { fig.remove(); });
                 fig.appendChild(img);
-                fig.appendChild(creer('figcaption', '', page.title + ' (image : Wikipédia)'));
-                bImage.appendChild(fig);
-            } else {
-                bImage.appendChild(creer('p', 'md-vide', 'Pas d\'image trouvée. Essaie « Images sur Google ».'));
+                bWiki.appendChild(fig);
             }
         });
     }
@@ -383,6 +529,8 @@
         '.md-figure{margin:4px 0 0;text-align:center}',
         '.md-figure img{max-width:100%;max-height:220px;border-radius:10px;object-fit:contain;background:#fff}',
         '.md-figure figcaption{font-size:12px;color:var(--encre-douce,#7a6470);margin-top:4px}',
+        '.md-sens{margin:0;padding-left:20px}.md-sens li{margin:0 0 6px}',
+        '.md-source{margin:6px 0 0;font-size:12px;color:var(--encre-douce,#7a6470)}',
         '.md-liens{display:flex;flex-wrap:wrap;gap:8px}',
         '.md-lien{flex:1 1 90px;text-align:center;text-decoration:none;font-weight:700;padding:10px;border-radius:12px;',
         'border:1px solid var(--bord,rgba(157,47,92,.25));color:var(--rose,#9D2F5C);background:var(--surface,#fff)}',
