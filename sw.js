@@ -67,6 +67,7 @@ const FILES_TO_CACHE = [
     '/js/schema-interactif.js',
     '/js/a-completer.js',
     '/js/activites.js',
+    '/js/defilement-mots.js',
     '/js/cartes-lecon.js',
     '/js/aventure.js',
     '/js/lecture-vocale.js',

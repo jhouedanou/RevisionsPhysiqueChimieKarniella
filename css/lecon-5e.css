@@ -1209,6 +1209,22 @@ html.cartes-ouvertes { overflow: hidden; }
 .carte-schema .carte-etiquette { background: var(--boite-exemple); color: var(--boite-exemple-texte); }
 .carte-exemple .carte-etiquette, .carte-exercice .carte-etiquette { background: var(--boite-important); color: var(--boite-important-texte); }
 .carte-passage { border-style: dashed; padding-top: 14px; }
+/* Une notion qui se lit mot par mot, avec la voix (js/defilement-mots.js). */
+.dm-barre { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.dm-bouton {
+    min-height: 40px; padding: 4px 12px;
+    border: 2px solid var(--contour, var(--encre)); border-radius: 999px;
+    background: var(--surface); color: var(--encre);
+    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.dm-bouton[aria-pressed="true"].dm-lire { background: var(--boite-important); color: var(--boite-important-texte); }
+.dm-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dm-bouton[hidden] { display: none; }
+.dm-actif .dm-mot { opacity: .12; transition: opacity var(--duree-rapide, .15s) ease-out; }
+.dm-actif .dm-mot.dm-vu { opacity: 1; }
+.dm-actif .dm-mot.dm-ici { background: var(--surligne); border-radius: 4px; box-shadow: 0 0 0 2px var(--surligne); }
+@media (prefers-reduced-motion: reduce) { .dm-actif .dm-mot { transition: none; } }
+
 .carte-lecon .exercice, .carte-lecon .exemple-exo { margin-bottom: 0; }
 .cartes-barre { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
 .cartes-compte-lecon { font-weight: 800; color: var(--doux); white-space: nowrap; }
