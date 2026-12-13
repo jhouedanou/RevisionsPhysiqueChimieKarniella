@@ -159,12 +159,7 @@ const CONSIGNES_MODE = {
     exercice: 'Karniella veut de l\'aide sur un exercice. NE DONNE PAS la réponse tout de suite : ' +
         'pose-lui une question qui la met sur la voie, ou donne-lui la première étape et demande-lui ' +
         'la suite. Si elle se trompe ensuite, corrige avec douceur et explique pourquoi.',
-    fiche: 'Résume les points essentiels de la page en une courte fiche « à retenir ».',
-    // Fenêtre « Un mot difficile » (js/mot-difficile.js).
-    mot: 'Karniella cherche le sens d\'un mot difficile. Donne le sens de ce mot TEL QU\'IL EST ' +
-        'EMPLOYÉ DANS CETTE LEÇON, en deux phrases courtes de 15 mots au plus, puis « Exemple : » ' +
-        'avec une phrase tirée de la leçon. Si le mot a un autre sens ailleurs, ne parle que de ' +
-        'celui de la leçon. Ne donne jamais la réponse d\'un exercice ou d\'une question du quiz.'
+    fiche: 'Résume les points essentiels de la page en une courte fiche « à retenir ».'
 };
 
 /* ============================================================

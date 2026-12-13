@@ -205,20 +205,22 @@ compositions gardent leur format.
 
 ## Un mot difficile 🔎
 
-Demandé le 13/12 : chercher un mot compliqué, comme sur Google, dans une
-fenêtre qui prend la place du chat, avec une image et un sens lié à la leçon.
-`js/mot-difficile.js` (chargé par `js/chat-assistant.js`, rien à ajouter dans
-les pages) : elle sélectionne un mot de la leçon (appui long, double-clic),
-touche « 🔎 C'est quoi ? », ou passe par « 🔎 Un mot difficile » dans le chat.
-La fenêtre montre, dans l'ordre : la notion de la leçon qui contient le mot
-(`data/chat/<slug>.json`, hors-ligne), l'explication d'Aya (`/api/chat`, mode
-`mot`, seulement avec `ANTHROPIC_API_KEY`), une image et deux phrases de
-Wikipédia, puis deux liens Google en SafeSearch.
+Demandé le 13/12, puis simplifié (« pas de clé IA, un truc simple et
+basique »). `js/mot-difficile.js`, chargé par `js/chat-assistant.js` (rien à
+ajouter dans les pages) :
+- un **bandeau** en haut de chaque leçon (après les onglets) : elle tape un
+  mot, « Chercher » ;
+- elle **sélectionne** un mot de la leçon (appui long, double-clic) : un
+  bouton « 🔎 C'est quoi ? » apparaît sous le mot ;
+- **clic droit** sur un mot : Gemini s'ouvre avec la question écrite, qui
+  nomme la leçon (la question est aussi copiée).
+La fenêtre prend la place du chat : la notion de la leçon qui contient le
+mot (`data/chat/<slug>.json`), une image de Wikipédia, et trois boutons
+(Google, Images, Gemini). Pas d'IA du site, pas de clé.
 - Jamais pendant le quiz, ni dans un exercice, un exemple à compléter, une
-  activité ou « Sans regarder ! » (liste `EXCLUS`) : ça donnerait la réponse.
-  Les notions « Exemple … » ne sont jamais citées.
-- Leçons sur le corps (`SANS_EXTERNE` : puberté, abstinence, reproduction
-  des mammifères) : ni image, ni Wikipédia, ni Google.
+  activité ou « Sans regarder ! » (liste `EXCLUS`). Les notions
+  « Exemple … » ne sont jamais citées.
+- Leçons sur le corps (`SANS_EXTERNE`) : ni image, ni Google, ni Gemini.
 - Pour une nouvelle matière, son mot de recherche va dans `INDICE_MATIERE`.
 - Des titres courts pour les notions (« Nœud », « En série ») : c'est eux que
   la fenêtre montre comme définition.

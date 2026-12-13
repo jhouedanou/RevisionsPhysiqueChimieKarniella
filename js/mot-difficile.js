@@ -1,33 +1,23 @@
 /**
- * mot-difficile.js — « C'est quoi ce mot ? » : chercher un mot difficile 🔎
+ * mot-difficile.js — « C'est quoi ce mot ? » 🔎
  *
- * Demandé le 13/12 : chercher chaque mot un peu compliqué, comme sur Google,
- * dans une fenêtre qui remplace le chat, avec une image, et une définition qui
- * tient compte de la leçon.
+ * Demandé le 13/12, puis simplifié le même jour (« pas de clé IA, un truc
+ * simple et basique ») :
+ *   - un bandeau en haut de chaque leçon : elle tape un mot, « Chercher » ;
+ *   - elle sélectionne un mot de la leçon : un bouton « 🔎 C'est quoi ? »
+ *     apparaît sous le mot (appui long sur tablette, double-clic sur PC) ;
+ *   - clic droit sur un mot : Gemini s'ouvre avec la question déjà écrite,
+ *     qui nomme la leçon (la question est aussi copiée, au cas où).
  *
- * Chargé par chat-assistant.js (aucune page HTML à modifier).
- *
- * Comment Karniella l'ouvre :
- *   - elle sélectionne un mot de la leçon (appui long sur tablette, double-clic
- *     sur ordinateur) : un bouton « 🔎 C'est quoi ? » apparaît sous le mot ;
- *   - ou le bouton « 🔎 Un mot difficile » du chat, puis elle tape le mot.
- *
- * Ce que la fenêtre montre, du plus sûr au plus général :
- *   1. 📘 Dans ta leçon : la notion de la page qui contient le mot
- *      (data/chat/<slug>.json, hors-ligne) ;
- *   2. 🐴 Aya t'explique : le sens du mot dans CETTE leçon, par /api/chat
- *      (mode « mot »). Seulement si la clé API est posée sur le serveur ;
- *      sinon la partie reste cachée, sans message d'erreur ;
- *   3. 🖼️ et 🌍 : une image et deux phrases de Wikipédia (gratuit, sans clé),
- *      cherchées avec un mot de la matière pour garder le bon sens ;
- *   4. deux liens Google (recherche et images), en SafeSearch.
+ * La fenêtre prend la place du chat. Elle montre la notion de la leçon qui
+ * contient le mot (hors-ligne), une image de Wikipédia (gratuit, sans clé),
+ * et trois boutons : Google, Images Google, Gemini.
  *
  * Jamais pendant le quiz, ni dans un exercice, un exemple à compléter, une
- * activité ou « Sans regarder ! » : la définition donnerait la réponse.
- * Dans les leçons sur le corps (puberté, reproduction…), pas d'image ni de
- * lien externe : seulement la leçon et Aya.
+ * activité ou « Sans regarder ! » : ça donnerait la réponse.
+ * Leçons sur le corps (puberté, reproduction…) : pas d'image ni de lien.
  *
- * Pour essayer depuis la console : KarniellaMot.ouvrir('dérivation').
+ * Console : KarniellaMot.ouvrir('dérivation'), KarniellaMot.gemini('nœud').
  */
 (function () {
     'use strict';
@@ -64,7 +54,6 @@
     var chatEtaitOuvert = false;
     var dernierFocus = null;
     var demandeEnCours = 0;
-    var iaDisponible = true;
 
     /* ============================================================
        Texte
@@ -170,7 +159,7 @@
         };
     }
 
-    /** La phrase de la page autour de la sélection (pour donner le contexte à Aya). */
+    /** La phrase de la page autour de la sélection (pour donner le contexte à Gemini). */
     function phraseAutour(selection) {
         if (!selection || !selection.rangeCount) { return ''; }
         var noeud = selection.anchorNode;
@@ -184,31 +173,10 @@
        Sources
        ============================================================ */
 
-    function demanderAya(mot, phrase, quandFini) {
-        if (!iaDisponible || typeof window.fetch !== 'function' || navigator.onLine === false) {
-            quandFini(null);
-            return;
-        }
-        var question = 'Que veut dire « ' + mot + ' » dans ma leçon ?';
-        if (phrase) { question += ' La phrase : « ' + phrase + ' »'; }
-        window.fetch(RACINE + 'api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ slug: slug(), question: question.slice(0, 500), mode: 'mot', historique: [] })
-        })
-            .then(function (r) {
-                if (r.status === 503 || r.status === 404) { iaDisponible = false; }
-                if (!r.ok) { throw new Error('http ' + r.status); }
-                return r.json();
-            })
-            .then(function (data) { quandFini(data && data.reponse ? data.reponse : null); })
-            .catch(function () { quandFini(null); });
-    }
-
     function urlWikipedia(recherche) {
         return 'https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*' +
             '&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch=' + encodeURIComponent(recherche) +
-            '&prop=extracts%7Cpageimages%7Cpageprops&exintro=1&explaintext=1&exsentences=2' +
+            '&prop=extracts%7Cpageimages%7Cpageprops&exintro=1&explaintext=1&exsentences=1' +
             '&piprop=thumbnail&pithumbsize=480&ppprop=disambiguation&redirects=1';
     }
 
@@ -256,6 +224,40 @@
         if (indice && !images) { q += ' ' + indice; }
         return 'https://www.google.com/search?safe=active&hl=fr&q=' + encodeURIComponent(q) +
             (images ? '&tbm=isch' : '');
+    }
+
+    /** La question pour Gemini : le mot, la leçon, la phrase. */
+    function questionGemini(mot, phrase) {
+        var d = detail();
+        var q = 'Explique à une élève de 5e, en 3 phrases simples, le mot « ' + mot + ' »';
+        if (d && d.titre) { q += ' dans la leçon « ' + d.titre + ' »'; }
+        if (phrase) { q += '. La phrase : « ' + phrase.slice(0, 200) + ' »'; }
+        return q + '. Donne un exemple.';
+    }
+
+    var elToast = null;
+    function toast(texte) {
+        if (!elToast) {
+            elToast = creer('div');
+            elToast.id = 'md-toast';
+            elToast.setAttribute('role', 'status');
+            document.body.appendChild(elToast);
+        }
+        elToast.textContent = texte;
+        elToast.classList.add('md-visible');
+        window.clearTimeout(elToast.minuteur);
+        elToast.minuteur = window.setTimeout(function () { elToast.classList.remove('md-visible'); }, 4000);
+    }
+
+    /** Ouvre Gemini avec la question écrite, et la copie aussi. */
+    function gemini(mot, phrase) {
+        if (!externeAutorise() || quizEnCours()) { return; }
+        var q = questionGemini(mot, phrase);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(q).catch(function () {});
+        }
+        window.open('https://gemini.google.com/app?q=' + encodeURIComponent(q), '_blank', 'noopener');
+        toast('Question copiée. Colle-la si Gemini est vide.');
     }
 
     /* ============================================================
@@ -306,40 +308,27 @@
         }
         elCorps.appendChild(bLecon);
 
-        // 2. Aya, avec le contexte de la leçon (si le serveur a une clé).
-        var bAya = bloc('🐴 Aya t\'explique', 'md-aya');
-        var attente = creer('p', 'md-attente', 'Aya réfléchit…');
-        bAya.appendChild(attente);
-        bAya.hidden = !iaDisponible;
-        elCorps.appendChild(bAya);
-        demanderAya(mot, phrase || (lecon && lecon.texte), function (reponse) {
-            if (numero !== demandeEnCours) { return; }
-            if (!reponse) { bAya.hidden = true; return; }
-            attente.remove();
-            rendreTexte(bAya, reponse);
-            bAya.hidden = false;
-        });
-
         if (!externe) { return; }
 
-        // 3. Image et sens général (Wikipédia).
+        // 2. Une image (Wikipédia, sans clé).
         var bImage = bloc('🖼️ En image', 'md-image');
-        var bWiki = bloc('🌍 Sens général', 'md-wiki');
         var attenteWiki = creer('p', 'md-attente', 'Je cherche une image…');
         bImage.appendChild(attenteWiki);
         elCorps.appendChild(bImage);
-        elCorps.appendChild(bWiki);
-        bWiki.hidden = true;
 
-        // 4. Google.
+        // 3. Chercher ailleurs.
         var liens = creer('div', 'md-liens');
-        [['🔎 Chercher sur Google', false], ['🖼️ Images sur Google', true]].forEach(function (l) {
+        [['🔎 Google', lienGoogle(mot, false)], ['🖼️ Images', lienGoogle(mot, true)]].forEach(function (l) {
             var a = creer('a', 'md-lien', l[0]);
-            a.href = lienGoogle(mot, l[1]);
+            a.href = l[1];
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
             liens.appendChild(a);
         });
+        var g = creer('button', 'md-lien', '✨ Gemini');
+        g.type = 'button';
+        g.addEventListener('click', function () { gemini(mot, phrase); });
+        liens.appendChild(g);
         elCorps.appendChild(liens);
 
         chercherWikipedia(mot, function (page) {
@@ -357,16 +346,6 @@
                 bImage.appendChild(fig);
             } else {
                 bImage.appendChild(creer('p', 'md-vide', 'Pas d\'image trouvée. Essaie « Images sur Google ».'));
-            }
-            if (page && page.extract) {
-                bWiki.appendChild(creer('p', 'md-notion', page.title));
-                bWiki.appendChild(creer('p', '', page.extract));
-                var lire = creer('a', 'md-lien-wiki', 'Lire la suite sur Wikipédia');
-                lire.href = 'https://fr.wikipedia.org/wiki/' + encodeURIComponent(page.title.replace(/ /g, '_'));
-                lire.target = '_blank';
-                lire.rel = 'noopener noreferrer';
-                bWiki.appendChild(lire);
-                bWiki.hidden = false;
             }
         });
     }
@@ -405,7 +384,7 @@
         '.md-figure img{max-width:100%;max-height:220px;border-radius:10px;object-fit:contain;background:#fff}',
         '.md-figure figcaption{font-size:12px;color:var(--encre-douce,#7a6470);margin-top:4px}',
         '.md-liens{display:flex;flex-wrap:wrap;gap:8px}',
-        '.md-lien{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:700;padding:10px;border-radius:12px;',
+        '.md-lien{flex:1 1 90px;text-align:center;text-decoration:none;font-weight:700;padding:10px;border-radius:12px;',
         'border:1px solid var(--bord,rgba(157,47,92,.25));color:var(--rose,#9D2F5C);background:var(--surface,#fff)}',
         '.md-lien-wiki{color:var(--rose,#9D2F5C);font-weight:700;font-size:13px}',
         '#md-bouton{position:fixed;z-index:100001;display:none;border:0;border-radius:999px;padding:9px 14px;',
@@ -413,6 +392,22 @@
         'box-shadow:0 8px 20px rgba(73,30,50,.28)}',
         '#md-bouton.md-visible{display:block}',
         'html.md-ouverte #kc-bulle{visibility:hidden}',
+        '#md-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px auto;max-width:1100px;',
+        'padding:8px 12px;border-radius:14px;background:var(--rose-tres-pale,#F9EAF0);',
+        'border:1px solid var(--bord,rgba(157,47,92,.2));box-sizing:border-box}',
+        '#md-bandeau label{font-weight:700;color:var(--rose,#9D2F5C)}',
+        '#md-bandeau input{flex:1 1 160px;min-width:0;border:1px solid var(--bord,rgba(72,40,55,.25));border-radius:10px;',
+        'padding:8px 10px;font:inherit;background:var(--surface,#fff);color:inherit}',
+        '#md-bandeau button{border:0;border-radius:10px;padding:8px 14px;background:var(--rose,#9D2F5C);color:#fff;',
+        'font:inherit;font-weight:700;cursor:pointer}',
+        '#md-bandeau button:focus-visible,#md-bandeau input:focus-visible{outline:3px solid var(--focus,#8A2BE2);outline-offset:2px}',
+        '.md-bandeau-astuce{flex-basis:100%;font-size:12px;color:var(--encre-douce,#7a6470)}',
+        'body.quiz-en-cours #md-bandeau{display:none}',
+        'button.md-lien{font:inherit;font-weight:700;cursor:pointer}',
+        '#md-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100002;display:none;',
+        'background:var(--entete-fonce,#35212D);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;',
+        'box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}',
+        '#md-toast.md-visible{display:block}',
         '@media (max-width:768px){#md-fenetre{right:0;bottom:0;left:0;top:0;width:100%;max-width:100%;height:100%;',
         'border-radius:0;border-width:0}}'
     ].join('\n');
@@ -534,13 +529,36 @@
         if (texte.length < 3 || texte.length > 40) { return null; }
         if (texte.split(' ').length > 3 || !/[a-zA-ZÀ-ÿ]/.test(texte)) { return null; }
 
-        var noeud = sel.anchorNode;
-        var el = noeud && (noeud.nodeType === 1 ? noeud : noeud.parentElement);
-        if (!el || !el.closest('main, .content, .tab-content')) { return null; }
-        if (el.closest(EXCLUS)) { return null; }
-        var fin = sel.focusNode && (sel.focusNode.nodeType === 1 ? sel.focusNode : sel.focusNode.parentElement);
-        if (fin && fin.closest(EXCLUS)) { return null; }
+        if (!zoneAutorisee(sel.anchorNode) || !zoneAutorisee(sel.focusNode)) { return null; }
         return texte;
+    }
+
+    /** Un nœud du cours, hors exercices, quiz et activités. */
+    function zoneAutorisee(noeud) {
+        var el = noeud && (noeud.nodeType === 1 ? noeud : noeud.parentElement);
+        if (!el || !el.closest('main, .content, .tab-content')) { return false; }
+        return !el.closest(EXCLUS + ', #md-bandeau');
+    }
+
+    /** Le mot sous le pointeur (clic droit sans sélection). */
+    function motAuPoint(x, y) {
+        var r = null;
+        if (document.caretRangeFromPoint) {
+            r = document.caretRangeFromPoint(x, y);
+        } else if (document.caretPositionFromPoint) {
+            var pos = document.caretPositionFromPoint(x, y);
+            if (pos) { r = document.createRange(); r.setStart(pos.offsetNode, pos.offset); }
+        }
+        if (!r || !r.startContainer || r.startContainer.nodeType !== 3) { return null; }
+        if (!zoneAutorisee(r.startContainer)) { return null; }
+        var t = r.startContainer.textContent;
+        var lettre = /[A-Za-zÀ-ÿœŒæÆ'’-]/;
+        var a = r.startOffset, b = r.startOffset;
+        while (a > 0 && lettre.test(t[a - 1])) { a--; }
+        while (b < t.length && lettre.test(t[b])) { b++; }
+        // « l'électron » -> « électron »
+        var mot = t.slice(a, b).split(/['’]/).pop().replace(/^-+|-+$/g, '');
+        return mot.length >= 3 ? mot : null;
     }
 
     function surSelection() {
@@ -589,9 +607,64 @@
         window.addEventListener('scroll', cacherBouton, { passive: true });
     }
 
+    function brancherClicDroit() {
+        document.addEventListener('contextmenu', function (e) {
+            if (quizEnCours() || !externeAutorise()) { return; }
+            var sel = window.getSelection();
+            var mot = selectionValide(sel);
+            var phrase = mot ? phraseAutour(sel) : '';
+            if (!mot) {
+                mot = motAuPoint(e.clientX, e.clientY);
+                if (mot) {
+                    var bloc = e.target.closest && e.target.closest('p, li, td, figcaption, dd, h3, h4');
+                    phrase = bloc ? bloc.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
+                }
+            }
+            if (!mot) { return; }   // ailleurs : le menu habituel
+            e.preventDefault();
+            cacherBouton();
+            gemini(mot, phrase);
+        });
+    }
+
+    /** Le bandeau en haut de la leçon : un champ, un bouton. */
+    function poserBandeau() {
+        if (!document.querySelector('.tab-content') || document.getElementById('md-bandeau')) { return; }
+        var form = creer('form');
+        form.id = 'md-bandeau';
+        form.setAttribute('role', 'search');
+        var label = creer('label', '', '🔎 Un mot difficile ?');
+        label.setAttribute('for', 'md-bandeau-saisie');
+        var champ = creer('input');
+        champ.id = 'md-bandeau-saisie';
+        champ.type = 'search';
+        champ.autocomplete = 'off';
+        champ.placeholder = 'Écris-le ici';
+        var go = creer('button', '', 'Chercher');
+        go.type = 'submit';
+        var astuce = creer('span', 'md-bandeau-astuce', 'Ou touche longtemps un mot de la leçon.');
+        form.appendChild(label);
+        form.appendChild(champ);
+        form.appendChild(go);
+        form.appendChild(astuce);
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (champ.value.trim()) { ouvrir(champ.value, ''); champ.value = ''; }
+        });
+        var onglets = document.querySelector('.tabs');
+        var main = document.querySelector('main') || document.querySelector('.tab-content').parentElement;
+        if (onglets && onglets.parentElement) {
+            onglets.parentElement.insertBefore(form, onglets.nextSibling);
+        } else {
+            main.insertBefore(form, main.firstChild);
+        }
+    }
+
     function initialiser() {
         construire();
+        poserBandeau();
         brancherSelection();
+        brancherClicDroit();
         document.addEventListener('karniella:quiz-verrou', function (e) {
             if (e.detail && e.detail.ferme) { cacherBouton(); fermer(); }
         });
@@ -606,6 +679,7 @@
     window.KarniellaMot = {
         ouvrir: ouvrir,
         fermer: fermer,
+        gemini: gemini,
         trouverDansLecon: trouverDansLecon
     };
 })();
