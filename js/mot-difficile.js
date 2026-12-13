@@ -392,7 +392,7 @@
         'box-shadow:0 8px 20px rgba(73,30,50,.28)}',
         '#md-bouton.md-visible{display:block}',
         'html.md-ouverte #kc-bulle{visibility:hidden}',
-        '#md-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px auto;max-width:1100px;',
+        '#md-bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;',
         'padding:8px 12px;border-radius:14px;background:var(--rose-tres-pale,#F9EAF0);',
         'border:1px solid var(--bord,rgba(157,47,92,.2));box-sizing:border-box}',
         '#md-bandeau label{font-weight:700;color:var(--rose,#9D2F5C)}',
@@ -651,13 +651,10 @@
             e.preventDefault();
             if (champ.value.trim()) { ouvrir(champ.value, ''); champ.value = ''; }
         });
-        var onglets = document.querySelector('.tabs');
-        var main = document.querySelector('main') || document.querySelector('.tab-content').parentElement;
-        if (onglets && onglets.parentElement) {
-            onglets.parentElement.insertBefore(form, onglets.nextSibling);
-        } else {
-            main.insertBefore(form, main.firstChild);
-        }
+        // Dans la colonne du contenu, au-dessus du premier onglet : à côté
+        // de la liste des onglets (à gauche sur grand écran), pas dessous.
+        var premier = document.querySelector('.tab-content');
+        premier.parentElement.insertBefore(form, premier);
     }
 
     function initialiser() {
