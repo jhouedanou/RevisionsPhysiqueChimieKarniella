@@ -226,6 +226,11 @@
             titre.textContent = (matiere ? matiere.icone + ' ' : '') + lecon.titre;
             badge.textContent = (matiere ? matiere.nom + ' · ' : '') + 'Classe de 5e';
             rendre(lecon.contenu, corps);
+            // Le texte défile mot par mot, avec la voix (js/defilement-mots.js).
+            if (window.KarniellaDefilement) {
+                var lecteur = window.KarniellaDefilement.preparer(corps, Array.prototype.slice.call(corps.children), { seule: true });
+                if (lecteur) { lecteur.lancer(); }
+            }
             if (window.KarniellaCoquille) { window.KarniellaCoquille.rafraichir(); }
         });
     }

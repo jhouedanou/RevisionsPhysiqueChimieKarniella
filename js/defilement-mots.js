@@ -179,7 +179,9 @@
         return b;
     }
 
-    function preparer(carteEl, elements) {
+    /** `options.seule` : un texte hors des cartes (leçon tapée), toujours à l'écran. */
+    function preparer(carteEl, elements, options) {
+        var seule = !!(options && options.seule);
         var mots = envelopper(elements.filter(function (e) { return e && e.nodeType === 1; }));
         if (mots.length < 2) { return null; }
         var liste = phrases(mots);
@@ -354,7 +356,7 @@
         }
 
         function visible() {
-            return !document.hidden && !!carteEl.offsetParent && carteEl.classList.contains('active') &&
+            return !document.hidden && !!carteEl.offsetParent && (seule || carteEl.classList.contains('active')) &&
                 !carteEl.classList.contains('en-rappel');
         }
 
@@ -434,6 +436,8 @@
             },
             pause: pause,
             finir: finir,
+            /** Vrai tant qu'elle n'a jamais défilé ni demandé tout le texte. */
+            neuf: function () { return etat === 'pret'; },
             barre: barre
         };
         majBarre();

@@ -608,7 +608,11 @@
             apres.textContent = derniere ? (partie.faite ? 'Partie terminée ✓' : 'Terminer la partie ✓') : 'Carte suivante →';
             apres.disabled = !acquise || (derniere && partie.faite);
             etat.textContent = '';
-            if (acquise) { return; }
+            if (acquise) {
+                // Une notion déjà lue défile aussi à son arrivée, sans bloquer « Carte suivante ».
+                if (!LIBRE && carte.defile && carte.defile.neuf()) { carte.defile.lancer(); }
+                return;
+            }
 
             if (!carte.exigence) {
                 carte.exigence = exigence(carte);
