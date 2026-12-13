@@ -36,8 +36,8 @@ est dans la section « Écrire simple » ci-dessous.
   `data-onglet="tabN"`, dernier onglet = quiz en étapes
   `initSectionQuiz(id, questions.tabN, { etapes: true })`).
 - Fidèle au cahier ou au manuel envoyé (photo, PDF, vocal). Ce qui est
-  complété ou deviné va dans un encadré `important-box data-hors-chat`
-  « ✏️ À vérifier dans ton cahier ».
+  complété ou deviné va dans `<span class="deduit">`, sans encadré
+  « ✏️ À vérifier dans ton cahier » (retirés partout le 13/12).
 - Entrée dans `data/programme-5e.json` (`statut: "prete"`, `mission: true`,
   et `resume` : une phrase simple de 8 mots au plus, qui dit de quoi parle la
   leçon, comme « Comment naissent les champignons. »), questions dans `data/section-questions.json`, mission de 3 minutes dans
@@ -51,8 +51,7 @@ est dans la section « Écrire simple » ci-dessous.
 
       <p class="aide-memoire" data-hors-chat><span class="aide-i" aria-hidden="true">i</span><span><strong>Aide-mémoire :</strong> regarde <a href="#exemple-4">l'exemple 4</a>, dans <a href="#tab2">« 2. En dérivation »</a>. Regarde le schéma 6.</span></p>
 
-- **Les exemples des exercices** : à la fin de l'onglet du cours visé (avant
-  « ✏️ À vérifier »), sous `<h3 class="exemples-titre">💡 Exemples pour les
+- **Les exemples des exercices** : à la fin de l'onglet du cours visé, sous `<h3 class="exemples-titre">💡 Exemples pour les
   exercices</h3>`. Chaque exemple s'inspire d'une ou deux questions du quiz
   (question, réponse, explication), avec d'autres données que l'exercice :
 
@@ -170,8 +169,8 @@ est dans la section « Écrire simple » ci-dessous.
 - Puis `npm run build:all` et incrémenter `CACHE_NAME` dans `sw.js`.
 - Quand Karniella envoie son **cahier** pour une leçon déjà faite d'après le
   manuel : ajouter un premier onglet « Mon cahier » (`data-onglet="cahier"`)
-  qui suit le plan du professeur, corriger seulement l'orthographe, et mettre
-  ce qui manque dans un encadré « ✏️ À vérifier ». Garder le texte brut reçu
+  qui suit le plan du professeur, corriger seulement l'orthographe, et
+  compléter ce qui manque dans `<span class="deduit">`. Garder le texte brut reçu
   dans `docs/sources/`. Ajouter à l'interro des questions sur le cahier et
   mettre sa `date` au jour de l'ajout.
 
@@ -265,7 +264,7 @@ leçons visibles se lisent dans la table Supabase `lecon_saisie` (commande
 - Le texte saisi compte comme le cahier : onglet « Mon cahier » avec ce texte
   (orthographe corrigée seulement), puis les onglets de cours, les schémas,
   les exercices et le quiz, selon « Toute leçon ». Ce qui n'est pas dans le
-  texte saisi va dans « ✏️ À vérifier dans ton cahier ».
+  texte saisi va dans `<span class="deduit">`, sans encadré à vérifier.
 - Copie du texte saisi dans `docs/sources/saisie-<n>.md`, avec en tête son
   `modifie_le`. Si la saisie change plus tard (nouveau `modifie_le`), mettre
   la leçon à jour.
@@ -287,12 +286,12 @@ Demandé le 14/10 : des leçons courtes, que Karniella comprend du premier coup.
   plus (demandé le 09/12 : « il faut des phrases simples »).
 - Au plus un encadré 🐴 par partie (1 à 3 phrases) ; ⚠️ seulement pour un vrai
   piège ou un danger ; pas d'idée dite deux fois.
-- « ✏️ À vérifier dans ton cahier » : un seul par onglet au plus, à la fin,
-  1 à 4 puces courtes qui disent quoi vérifier, sans parler de l'audio.
+- **Pas d'encadré « ✏️ À vérifier dans ton cahier »** (demandé le 13/12 :
+  « retirer les sections à vérifier dans ton cahier partout »).
 - **Pas de trou « à recopier de ton cahier »** (demandé le 15/11) : un passage
   inaudible ou illisible est complété par la logique de la leçon, dans
-  `<span class="deduit">…</span>` (pointillé discret), et cité dans
-  « ✏️ À vérifier ». On ne devine pas une citation d'un texte d'étude : on
+  `<span class="deduit">…</span>` (pointillé discret), sans encadré
+  à vérifier. On ne devine pas une citation d'un texte d'étude : on
   l'enlève.
 - On ne simplifie jamais le texte du cahier ni les textes d'étude (seule
   l'orthographe est corrigée), ni les définitions, les schémas, les exercices
@@ -377,7 +376,7 @@ du cours, et un schéma dans chaque exercice qui parle d'un montage.
   Pile : grand trait fin = borne +, petit trait épais = borne −. Flèche du
   courant : de la borne + vers la borne −, à l'extérieur de la pile.
 - Schéma du manuel ou du cahier : le refaire fidèlement. S'il est
-  illisible ou deviné, le dire dans l'encadré « ✏️ À vérifier ».
+  illisible, le compléter par la logique de la leçon, sans encadré à vérifier.
 - **Tout schéma de circuit du cours se manipule** (demandé le 15/11) :
   Karniella enlève un fil, dévisse une lampe, ouvre l'interrupteur, retourne
   une pile, et voit la conséquence. Au lieu d'un `<svg>` fixe, écrire le
