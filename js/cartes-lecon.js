@@ -52,9 +52,14 @@
     function ecrire(etat) {
         try { window.localStorage.setItem(CLE, JSON.stringify(etat)); } catch (err) { /* rien à faire */ }
     }
-    var memoire = lire();      // { faites: { tab1: true }, cartes: { tab1: 3 } }
+    var memoire = lire();      // { faites: { tab1: true }, cartes: { tab1: 3 }, ici: { tab1: 2 } }
     memoire.faites = memoire.faites || {};
     memoire.cartes = memoire.cartes || {};
+    // La carte qu'elle regardait dans chaque partie, pour reprendre là après
+    // une actualisation (demandé le 13/12). Jamais plus loin que ses cartes acquises.
+    memoire.ici = memoire.ici || {};
+    // L'onglet ouvert, écrit par js/lecon-5e.js.
+    var CLE_ONGLET = 'karniella-onglet:' + window.location.pathname;
 
     function estQuiz(bouton, section) {
         return /quiz|teste/i.test(bouton.textContent) || !!section.querySelector('[id^="quiz"]');
@@ -613,6 +618,8 @@
 
         function aller(i, sansDefiler) {
             partie.position = Math.max(0, Math.min(partie.cartes.length - 1, i));
+            var ici = Math.min(partie.position, morceaux.length - 1);
+            if (memoire.ici[partie.id] !== ici) { memoire.ici[partie.id] = ici; ecrire(memoire); }
             rendre();
             if (sansDefiler) { return; }
             var haut = barre.getBoundingClientRect().top;
@@ -639,8 +646,12 @@
             if (e.key === 'ArrowLeft' && !avant.disabled) { avant.click(); }
         });
 
-        // On reprend où elle s'était arrêtée.
-        aller(partie.faite || LIBRE ? 0 : Math.min(partie.acquises, morceaux.length - 1), true);
+        // On reprend où elle s'était arrêtée : la carte qu'elle regardait, sans
+        // dépasser la première carte pas encore réussie.
+        var vue = memoire.ici[partie.id];
+        var depart = typeof vue === 'number' ? vue : (partie.faite || LIBRE ? 0 : partie.acquises);
+        if (!partie.faite && !LIBRE) { depart = Math.min(depart, partie.acquises); }
+        aller(Math.min(depart, morceaux.length - 1), true);
     }
 
     function terminer(partie) {
@@ -994,6 +1005,15 @@
         // Arrivée par un lien sur une partie encore fermée : on revient à celle à faire.
         var blocage = premiereAFaire(), ouverte = document.querySelector('.tab-content.active');
         if (!LIBRE && blocage && ouverte && rangDe(ouverte.id) > parties.indexOf(blocage)) { blocage.bouton.click(); }
+        // Page actualisée ou rouverte sans #ancre : on rouvre l'onglet où elle était.
+        else if (!window.location.hash) {
+            var dernier = null;
+            try { dernier = window.localStorage.getItem(CLE_ONGLET); } catch (err) { /* rien */ }
+            var cible = dernier && parties.filter(function (p) { return p.id === dernier; })[0];
+            var permise = cible && (LIBRE || !blocage || rangDe(cible.id) <= parties.indexOf(blocage));
+            if (cible && !permise) { cible = blocage; }
+            if (cible && (!ouverte || ouverte.id !== cible.id)) { cible.bouton.click(); }
+        }
 
         // Ce qu'elle avait déjà lu avant les cartes reste acquis (js/progression.js).
         var essais = 40;

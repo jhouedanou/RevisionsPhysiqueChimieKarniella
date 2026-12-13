@@ -22,7 +22,10 @@ est dans la section « Écrire simple » ci-dessous.
   pour « Sans regarder ! » (après 2 erreurs, les mots en vert 5 s, puis elle
   les remet) et pour le quiz : après une erreur, elle retrouve la bonne
   réponse sans regarder (QCM touché, réponse écrite réécrite). À la fin d'une partie, une question de passage tirée du
-  quiz. La partie suivante et le quiz ne s'ouvrent qu'après. Pour que le
+  quiz. La partie suivante et le quiz ne s'ouvrent qu'après. **Après une
+  actualisation, elle reprend où elle était** (demandé le 13/12) : le même
+  onglet (`karniella-onglet:<page>`) et la même carte (`ici` dans
+  `karniella-cartes:<slug>`), jamais après sa première carte pas réussie. Pour que le
   découpage soit bon : **un titre par notion, des textes courts sous chaque
   titre, et chaque schéma dans sa propre `<figure>` ou son propre
   `<div class="schema-interactif">`, jamais dans un encadré de texte.**
