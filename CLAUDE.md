@@ -215,7 +215,7 @@ compositions gardent leur format.
 Demandé le 13/12, puis simplifié (« pas de clé IA, un truc simple et
 basique »). `js/mot-difficile.js`, chargé par `js/chat-assistant.js` (rien à
 ajouter dans les pages) :
-- un **bandeau** en haut de chaque leçon (après les onglets) : elle tape un
+- un **bandeau** en haut du contenu de chaque leçon (à droite des onglets) : elle tape un
   mot, « Chercher » ;
 - elle **sélectionne** un mot de la leçon (appui long, double-clic) : un
   bouton « 🔎 C'est quoi ? » apparaît sous le mot ;
