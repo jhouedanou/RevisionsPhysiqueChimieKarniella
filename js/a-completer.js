@@ -83,17 +83,22 @@
 
     /**
      * Cache la correction d'un exercice actif. Renvoie `essai(complet, juste)`,
-     * à appeler à chaque vérification : un essai complet (aucune case vide)
-     * valide la carte (js/cartes-lecon.js) ; la correction se montre quand
-     * tout est juste, ou au 2e essai complet.
+     * à appeler à chaque vérification. La carte (js/cartes-lecon.js) ne
+     * s'ouvre que si tout est juste ; la correction se montre quand tout est
+     * juste, ou au 2e essai complet (pour l'aider à corriger).
      */
+    /** Dit aux cartes (js/cartes-lecon.js) qu'elle a répondu, et si c'est juste. */
+    function signaler(el, juste) {
+        el.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true, detail: { juste: !!juste } }));
+    }
+
     function verrouiller(exercice, details, essaisMax) {
         var essais = 0;
         if (!LIBRE) { details.classList.add('ac-verrou'); }
         return function (complet, juste) {
             if (!complet) { return; }
             essais++;
-            exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
+            signaler(exercice, juste);
             if (juste || (essaisMax && essais >= essaisMax)) { details.classList.remove('ac-verrou'); }
         };
     }
@@ -137,13 +142,44 @@
         var essais = 0;
 
         function finir(trouve) {
-            // Les cartes de la leçon attendent cette réponse (js/cartes-lecon.js).
-            bloc.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true }));
+            // Les cartes de la leçon attendent une bonne réponse (js/cartes-lecon.js).
+            signaler(zone, trouve);
             zone.querySelectorAll('input, button').forEach(function (e) { e.disabled = true; });
             retour.className = 'ac-retour ' + (trouve ? 'juste' : 'faux');
             retour.textContent = trouve ? '✓ Bravo, c\'est ça !' : 'La réponse est juste en dessous. Lis bien l\'explication.';
             pReponse.hidden = false;
             pReponse.classList.add('ac-devoilee');
+            if (!trouve && !LIBRE) { proposerEncore(); }
+        }
+        // Après deux erreurs : elle lit la réponse, puis elle réessaie sans la voir.
+        function proposerEncore() {
+            var encore = creer('button', 'ac-verifier ac-encore', 'Lis la réponse…');
+            encore.type = 'button';
+            encore.disabled = true;
+            zone.appendChild(encore);
+            var secondes = 6;
+            var tic = window.setInterval(function () {
+                secondes--;
+                if (secondes > 0) { encore.textContent = 'Lis la réponse… ' + secondes; return; }
+                window.clearInterval(tic);
+                encore.disabled = false;
+                encore.textContent = 'Réessayer sans regarder';
+            }, 1000);
+            encore.addEventListener('click', function () {
+                encore.remove();
+                essais = 0;
+                pReponse.hidden = true;
+                pReponse.classList.remove('ac-devoilee');
+                retour.className = 'ac-retour';
+                retour.textContent = 'À toi : retrouve la bonne réponse.';
+                zone.querySelectorAll('input, button').forEach(function (e) {
+                    e.disabled = false;
+                    e.classList.remove('juste', 'faux');
+                    if (e.tagName === 'INPUT') { e.value = ''; }
+                });
+                var premier = zone.querySelector('input, button');
+                if (premier) { premier.focus(); }
+            });
         }
         function rate(element) {
             essais++;
@@ -268,7 +304,7 @@
         // Un trou resté tel quel se corrige encore avec la correction : pas de verrou.
         var resteDesTrous = Array.prototype.some.call(exercice.querySelectorAll('.trou'), function (t) { return !details.contains(t); });
         var essai = resteDesTrous
-            ? function () { exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true })); }
+            ? function (complet, juste) { if (complet) { signaler(exercice, juste); } }
             : verrouiller(exercice, details, 2);
 
         function verifierTout() {
@@ -608,7 +644,7 @@
         liste.insertAdjacentElement('afterend', barre);
         barre.insertAdjacentElement('afterend', entier);
         var essai = details ? verrouiller(exercice, details, 0) : function (complet) {
-            if (complet) { exercice.dispatchEvent(new CustomEvent('karniella:interaction', { bubbles: true })); }
+            if (complet) { signaler(exercice, true); }
         };
 
         function compter(texte) { return texte.trim().split(/\s+/).filter(Boolean).length; }

@@ -305,14 +305,30 @@
                 return;
             }
             if (essai >= 2) {
-                trous.forEach(function (b) {
+                // Demandé le 13/12 : on ne passe pas sur une erreur. Elle voit les
+                // bons mots, puis elle remet ceux qui manquaient, sans regarder.
+                fini = true;
+                maj();
+                fautes.forEach(function (b) {
                     b.textContent = choisis[+b.dataset.n].texte;
                     b.classList.remove('faux');
                     b.classList.add('montre');
                 });
-                dire('Voici les bons mots. Redis-les dans ta tête, puis continue.', 'point');
-                afficher('Retiens les mots en vert.');
-                terminer(5000);
+                dire('Voici les bons mots. Retiens-les : je vais te les redemander.', 'point');
+                var vu = 5;
+                afficher('Retiens les mots en vert… ' + vu + ' s');
+                var montre = window.setInterval(function () {
+                    if (document.hidden || !el.offsetParent) { return; }
+                    vu--;
+                    if (vu > 0) { afficher('Retiens les mots en vert… ' + vu + ' s'); return; }
+                    window.clearInterval(montre);
+                    fautes.forEach(function (b) { b.classList.remove('montre'); vider(b); });
+                    fini = false;
+                    actif = prochainVide(0);
+                    maj();
+                    dire('À toi, sans regarder : remets les mots qui manquent.', 'point');
+                    afficher('🙈 Sans regarder ! Encore un essai.');
+                }, 1000);
                 return;
             }
             essai = 2;
@@ -349,6 +365,9 @@
        Ce qu'il faut faire sur une carte avant de continuer
        ============================================================ */
 
+    /** true si la réponse envoyée par js/a-completer.js est fausse. */
+    function faux(e) { return !!(e && e.detail && e.detail.juste === false); }
+
     /** Renvoie { consigne, attendre(fait) } : `fait()` est appelé quand la carte est acquise. */
     function exigence(carte) {
         var el = carte.el;
@@ -364,10 +383,14 @@
         }
         if (carte.type === 'exemple' && el.querySelector('.ac-exemple')) {
             return {
-                consigne: '✍️ Réponds à l\'exemple pour continuer.',
-                attendre: function (fait) {
+                consigne: '✍️ Réponds juste à l\'exemple pour continuer.',
+                attendre: function (fait, afficher) {
                     var reste = el.querySelectorAll('.ac-exemple').length;
-                    el.addEventListener('karniella:interaction', function () { reste--; if (reste <= 0) { fait(); } });
+                    el.addEventListener('karniella:interaction', function (e) {
+                        if (faux(e)) { afficher('✗ Ce n\'est pas encore juste. Lis la réponse, puis réessaie pour passer à la carte suivante.'); return; }
+                        reste--;
+                        if (reste <= 0) { fait(); }
+                    });
                 }
             };
         }
@@ -377,11 +400,15 @@
             return {
                 consigne: el.querySelector('.ac-redaction') ? '✍️ Écris chaque étape, puis vérifie pour continuer.'
                     : actif ? '✍️ Remplis les cases et vérifie pour continuer.' : '✍️ Cherche, puis ouvre la correction pour continuer.',
-                attendre: function (fait) {
+                attendre: function (fait, afficher) {
                     var une = false;
                     function ok() { if (!une) { une = true; fait(); } }
-                    el.addEventListener('karniella:interaction', ok);
-                    if (details) { details.addEventListener('toggle', function () { if (details.open) { ok(); } }); }
+                    el.addEventListener('karniella:interaction', function (e) {
+                        if (faux(e)) { afficher('✗ Pas encore tout juste. Corrige tes réponses pour passer à la carte suivante.'); return; }
+                        ok();
+                    });
+                    // Ouvrir la correction ne suffit que s'il n'y a rien à vérifier.
+                    if (details && !actif) { details.addEventListener('toggle', function () { if (details.open) { ok(); } }); }
                     if (!details && !actif) { ok(); }
                 }
             };

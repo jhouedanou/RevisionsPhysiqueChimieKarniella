@@ -1064,9 +1064,12 @@ class SectionQuiz {
         const retour = zone && zone.querySelector('.quiz-retour');
         const q = this.questionCourante();
         const question = this.elScene.querySelector('.quiz-question');
-        // Après une erreur à un QCM, « J'ai compris » ne suffit pas : Karniella doit
+        // Après une erreur, « J'ai compris » ne suffit pas : Karniella doit
         // retrouver la bonne réponse, correction cachée. Elle passait dessus sans lire.
-        const preuve = this.reponses[this.index] === false && avecOptions(q) && this.options.preuve !== false;
+        // QCM et vrai ou faux : elle la touche. Réponse à écrire : elle la réécrit
+        // (demandé le 13/12 : aucune question ne se passe sur une erreur).
+        const aEcrire = typeQuestion(q) === 'saisie';
+        const preuve = this.reponses[this.index] === false && (avecOptions(q) || aEcrire) && this.options.preuve !== false;
         this.enLecture = true;
         this.dejaPasse = this.secondes();   // le chrono s'arrête
         this.debut = null;
@@ -1119,8 +1122,42 @@ class SectionQuiz {
             bloc.className = 'quiz-preuve';
             const titre = document.createElement('p');
             titre.className = 'quiz-preuve-titre';
-            titre.textContent = '✍️ Sans regarder : quelle était la bonne réponse ?';
+            titre.textContent = aEcrire ? '✍️ Sans regarder : écris la bonne réponse.' : '✍️ Sans regarder : quelle était la bonne réponse ?';
             bloc.appendChild(titre);
+            const rater = () => { lire(Math.max(5, Math.round(duree / 2)), '👆 Ce n’était pas ça. Relis la correction…'); };
+            if (aEcrire) {
+                const ligne = document.createElement('div');
+                ligne.className = 'quiz-preuve-ligne';
+                const champ = document.createElement('input');
+                champ.type = 'text';
+                champ.className = 'quiz-preuve-champ';
+                champ.autocomplete = 'off';
+                champ.spellcheck = false;
+                champ.setAttribute('aria-label', 'La bonne réponse');
+                if (q.reponseLangue) { champ.lang = q.reponseLangue; }
+                const ok = document.createElement('button');
+                ok.type = 'button';
+                ok.className = 'btn quiz-preuve-ok';
+                ok.textContent = 'Vérifier';
+                const verifier = () => {
+                    if (!champ.value.trim()) { champ.focus(); return; }
+                    bloc.remove();
+                    if (corrigerSaisie(q, champ.value).juste) {
+                        if (aide) { aide.textContent = 'Oui, c’est bien ça. Entrée pour continuer.'; }
+                        fin();
+                    } else { rater(); }
+                };
+                ok.addEventListener('click', verifier);
+                champ.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); verifier(); } });
+                ligne.appendChild(champ);
+                ligne.appendChild(ok);
+                bloc.appendChild(ligne);
+                bouton.parentNode.insertBefore(bloc, bouton);
+                if (aide) { aide.textContent = 'Écris la bonne réponse pour continuer.'; }
+                this.montrerBas(bloc);
+                champ.focus({ preventScroll: true });
+                return;
+            }
             const ordre = q.options.map((o, i) => i);
             for (let i = ordre.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -1139,7 +1176,7 @@ class SectionQuiz {
                         if (aide) { aide.textContent = 'Oui, c’est bien ça. Entrée pour continuer.'; }
                         fin();
                     } else {
-                        lire(Math.max(5, Math.round(duree / 2)), '👆 Ce n’était pas ça. Relis la correction…');
+                        rater();
                     }
                 });
                 bloc.appendChild(b);
