@@ -72,6 +72,7 @@ const FILES_TO_CACHE = [
     '/js/lecture-vocale.js',
     '/js/recherche.js',
     '/js/recherche-index.js',
+    '/js/mot-difficile.js',
     '/js/badges.js',
     '/js/theme.js',
     '/js/coquille.js',

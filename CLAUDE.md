@@ -200,6 +200,26 @@ compositions gardent leur format.
 - La fin du quiz se guette sur son écran de fin (`.quiz-fin-score`) :
   `js/progression.js` arrive parfois après `js/aventure.js`.
 
+## Un mot difficile 🔎
+
+Demandé le 13/12 : chercher un mot compliqué, comme sur Google, dans une
+fenêtre qui prend la place du chat, avec une image et un sens lié à la leçon.
+`js/mot-difficile.js` (chargé par `js/chat-assistant.js`, rien à ajouter dans
+les pages) : elle sélectionne un mot de la leçon (appui long, double-clic),
+touche « 🔎 C'est quoi ? », ou passe par « 🔎 Un mot difficile » dans le chat.
+La fenêtre montre, dans l'ordre : la notion de la leçon qui contient le mot
+(`data/chat/<slug>.json`, hors-ligne), l'explication d'Aya (`/api/chat`, mode
+`mot`, seulement avec `ANTHROPIC_API_KEY`), une image et deux phrases de
+Wikipédia, puis deux liens Google en SafeSearch.
+- Jamais pendant le quiz, ni dans un exercice, un exemple à compléter, une
+  activité ou « Sans regarder ! » (liste `EXCLUS`) : ça donnerait la réponse.
+  Les notions « Exemple … » ne sont jamais citées.
+- Leçons sur le corps (`SANS_EXTERNE` : puberté, abstinence, reproduction
+  des mammifères) : ni image, ni Wikipédia, ni Google.
+- Pour une nouvelle matière, son mot de recherche va dans `INDICE_MATIERE`.
+- Des titres courts pour les notions (« Nœud », « En série ») : c'est eux que
+  la fenêtre montre comme définition.
+
 ## Relance après 1 minute sans rien faire
 
 Demandé le 29/11 : Karniella reste parfois sans rien faire devant l'écran.
