@@ -1881,13 +1881,20 @@
             { libelle: '🎯 Interroge-moi', mode: 'quiz',
               question: 'Interroge-moi sur cette leçon' },
             { libelle: '📊 Où j\'en suis ?', mode: 'progression',
-              question: 'Où j\'en suis dans mes révisions ?' }
+              question: 'Où j\'en suis dans mes révisions ?' },
+            // Ouvre la fenêtre « Un mot difficile » (js/mot-difficile.js),
+            // qui prend la place du chat.
+            { libelle: '🔎 Un mot difficile', mode: 'mot' }
         ].forEach(function (action) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'kc-action';
             b.textContent = action.libelle;
             b.addEventListener('click', function () {
+                if (action.mode === 'mot') {
+                    if (window.KarniellaMot) { window.KarniellaMot.ouvrir(''); }
+                    return;
+                }
                 if (!elFenetre.classList.contains('kc-ouvert')) { ouvrir(); }
                 traiter(action.question, action.mode);
             });
@@ -1923,6 +1930,7 @@
         // Tôt, et pas avec les connaissances : le bouton 🔍 doit apparaître
         // tout de suite dans l'en-tête.
         chargerModule('KarniellaRecherche', 'js/recherche.js');
+        chargerModule('KarniellaMot', 'js/mot-difficile.js');
         inviter();
 
         // Les connaissances de la page arrivent de façon asynchrone : on affiche
