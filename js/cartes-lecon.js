@@ -606,11 +606,17 @@
             var derniere = i === n - 1;
             var acquise = i < partie.acquises || partie.faite || LIBRE;
             apres.textContent = derniere ? (partie.faite ? 'Partie terminée ✓' : 'Terminer la partie ✓') : 'Carte suivante →';
-            apres.disabled = !acquise || (derniere && partie.faite);
+            // Une notion déjà lue défile aussi à son arrivée ; la suite attend que tous les mots soient là.
+            var attendMots = acquise && !LIBRE && carte.defile && !carte.defile.fini();
+            apres.disabled = !acquise || attendMots || (derniere && partie.faite);
             etat.textContent = '';
             if (acquise) {
-                // Une notion déjà lue défile aussi à son arrivée, sans bloquer « Carte suivante ».
-                if (!LIBRE && carte.defile && carte.defile.neuf()) { carte.defile.lancer(); }
+                if (attendMots) {
+                    etat.textContent = '📖 Suis le texte jusqu\'au bout.';
+                    if (carte.defile.neuf()) {
+                        carte.defile.lancer(function () { if (partie.cartes[partie.position] === carte) { rendre(); } });
+                    }
+                }
                 return;
             }
 

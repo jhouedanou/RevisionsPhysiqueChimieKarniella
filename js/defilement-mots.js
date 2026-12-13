@@ -15,12 +15,14 @@
  * Karniella garde la main, avec une petite barre en haut de la carte :
  *   - ⏸ Pause / ▶ Reprendre ;
  *   - 🔊 Voix / 🔇 Sans voix (mémorisé dans le navigateur) ;
+ *   - 🐢 Lent / 🚶 Normal / 🐇 Rapide : le rythme de lecture (demandé le
+ *     13/12, mémorisé), pour la voix et pour le défilement ;
  *   - 📄 Tout le texte : le texte s'affiche en entier, tout de suite ;
  *   - 🔁 Relire, une fois la lecture finie.
  *
  * « Tout le texte » ne fait pas sauter d'étape : le minuteur de lecture et
- * « Sans regarder ! » de js/cartes-lecon.js restent. Une carte déjà lue ne
- * défile pas toute seule : « ▶ Lire mot par mot » la relance.
+ * « Sans regarder ! » de js/cartes-lecon.js restent. Une carte déjà lue
+ * défile aussi à son arrivée, et sa « Carte suivante » attend la fin.
  *
  * Utilisation (js/cartes-lecon.js) :
  *   var lecteur = KarniellaDefilement.preparer(carteEl, elements);
@@ -35,7 +37,12 @@
     var synthese = window.speechSynthesis;
     var VOIX_POSSIBLE = !!(synthese && window.SpeechSynthesisUtterance);
     var CLE_VOIX = 'karniella-voix-fiches';
-    var DEBIT = 0.95;               // un peu plus lent que la normale
+    var CLE_RYTHME = 'karniella-rythme-fiches';
+    var RYTHMES = [
+        { id: 'lent', texte: '🐢 Lent', debit: 0.7 },
+        { id: 'normal', texte: '🚶 Normal', debit: 0.95 },   // un peu plus lent que la normale
+        { id: 'rapide', texte: '🐇 Rapide', debit: 1.2 }
+    ];
     var MOTS_PAR_PHRASE = 22;       // Chrome coupe les énoncés trop longs
 
     // Ce qui n'est pas du texte à lire : on n'y touche pas, ça reste affiché.
@@ -54,6 +61,19 @@
     }
     function memoriserVoix(oui) {
         try { window.localStorage.setItem(CLE_VOIX, oui ? 'oui' : 'non'); } catch (err) { /* rien à faire */ }
+    }
+
+    function rythme() {
+        var id = 'normal';
+        try { id = window.localStorage.getItem(CLE_RYTHME) || 'normal'; } catch (err) { /* rien à faire */ }
+        for (var i = 0; i < RYTHMES.length; i++) { if (RYTHMES[i].id === id) { return RYTHMES[i]; } }
+        return RYTHMES[1];
+    }
+    function rythmeSuivant() {
+        var i = RYTHMES.indexOf(rythme());
+        var r = RYTHMES[(i + 1) % RYTHMES.length];
+        try { window.localStorage.setItem(CLE_RYTHME, r.id); } catch (err) { /* rien à faire */ }
+        return r;
     }
 
     var listeVoix = [];
@@ -86,13 +106,16 @@
         return exacte || proche;
     }
 
-    /** Débit : l'anglais suit le réglage « Vitesse » de js/lecture-vocale.js. */
+    /** Débit : le rythme choisi ; l'anglais part du réglage « Vitesse » de js/lecture-vocale.js. */
     function debitPour(langue) {
-        if (langue.indexOf('en') !== 0) { return DEBIT; }
+        var debit = rythme().debit;
+        if (langue.indexOf('en') !== 0) { return debit; }
+        var base = 0.85;
         try {
             var v = parseFloat(window.localStorage.getItem('karniella-vitesse-voix'));
-            return (v >= 0.5 && v <= 1.2) ? v : 0.85;
-        } catch (err) { return 0.85; }
+            if (v >= 0.5 && v <= 1.2) { base = v; }
+        } catch (err) { /* rien à faire */ }
+        return Math.max(0.5, Math.min(1.5, base * debit / 0.95));
     }
 
     // La voix a refusé de parler (pas encore de toucher sur la page) ou ne
@@ -162,7 +185,7 @@
     function duree(mot) {
         var n = mot.dit.length;
         if (!n) { return 120; }
-        return Math.max(220, (n * 55 + 90) / DEBIT) + (/[.!?;:]$/.test(mot.texte) ? 280 : (/,$/.test(mot.texte) ? 120 : 0));
+        return Math.max(220, (n * 55 + 90) / rythme().debit) + (/[.!?;:]$/.test(mot.texte) ? 280 : (/,$/.test(mot.texte) ? 120 : 0));
     }
 
     /* ============================================================
@@ -192,9 +215,11 @@
         barre.setAttribute('data-rappel', 'non');
         var bLire = bouton('▶ Lire mot par mot', 'dm-lire');
         var bVoix = bouton('', 'dm-voix');
+        var bRythme = bouton('', 'dm-rythme');
         var bTout = bouton('📄 Tout le texte', 'dm-tout');
         barre.appendChild(bLire);
         if (VOIX_POSSIBLE) { barre.appendChild(bVoix); }
+        barre.appendChild(bRythme);
         barre.appendChild(bTout);
         var etiquette = carteEl.querySelector(':scope > .carte-etiquette');
         if (etiquette && etiquette.nextSibling) { carteEl.insertBefore(barre, etiquette.nextSibling); } else { carteEl.insertBefore(barre, carteEl.firstChild); }
@@ -223,6 +248,8 @@
             bVoix.textContent = !oui ? '🔇 Sans voix' : (voixBloquee && etat === 'lecture' ? '🔊 Active la voix' : '🔊 Voix');
             bVoix.setAttribute('aria-pressed', oui ? 'true' : 'false');
             bVoix.title = oui ? 'Couper la voix' : 'Remettre la voix';
+            bRythme.textContent = rythme().texte;
+            bRythme.title = 'Changer le rythme de lecture';
             bTout.hidden = etat === 'fini' || etat === 'pret';
         }
 
@@ -417,6 +444,11 @@
             if (!oui) { voixBloquee = false; }
             if (etat === 'lecture') { jouer(); } else { majBarre(); }
         });
+        bRythme.addEventListener('click', function () {
+            rythmeSuivant();
+            // Le nouveau rythme part du mot où elle en est.
+            if (etat === 'lecture') { jouer(); } else { majBarre(); }
+        });
         bTout.addEventListener('click', function () { auRetour = false; finir(); });
 
         var lecteur = {
@@ -438,6 +470,8 @@
             finir: finir,
             /** Vrai tant qu'elle n'a jamais défilé ni demandé tout le texte. */
             neuf: function () { return etat === 'pret'; },
+            /** Vrai quand tous les mots sont affichés. */
+            fini: function () { return etat === 'fini'; },
             barre: barre
         };
         majBarre();
