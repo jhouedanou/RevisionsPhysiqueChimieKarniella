@@ -305,14 +305,30 @@
                 return;
             }
             if (essai >= 2) {
-                trous.forEach(function (b) {
+                // Demandé le 13/12 : on ne passe pas sur une erreur. Elle voit les
+                // bons mots, puis elle remet ceux qui manquaient, sans regarder.
+                fini = true;
+                maj();
+                fautes.forEach(function (b) {
                     b.textContent = choisis[+b.dataset.n].texte;
                     b.classList.remove('faux');
                     b.classList.add('montre');
                 });
-                dire('Voici les bons mots. Redis-les dans ta tête, puis continue.', 'point');
-                afficher('Retiens les mots en vert.');
-                terminer(5000);
+                dire('Voici les bons mots. Retiens-les : je vais te les redemander.', 'point');
+                var vu = 5;
+                afficher('Retiens les mots en vert… ' + vu + ' s');
+                var montre = window.setInterval(function () {
+                    if (document.hidden || !el.offsetParent) { return; }
+                    vu--;
+                    if (vu > 0) { afficher('Retiens les mots en vert… ' + vu + ' s'); return; }
+                    window.clearInterval(montre);
+                    fautes.forEach(function (b) { b.classList.remove('montre'); vider(b); });
+                    fini = false;
+                    actif = prochainVide(0);
+                    maj();
+                    dire('À toi, sans regarder : remets les mots qui manquent.', 'point');
+                    afficher('🙈 Sans regarder ! Encore un essai.');
+                }, 1000);
                 return;
             }
             essai = 2;
