@@ -99,6 +99,8 @@
 
     /** #tab3 dans l'adresse, sans ajouter d'entrée à l'historique. */
     function ecrireAncre(id) {
+        // L'onglet ouvert, pour le rouvrir après une actualisation (js/cartes-lecon.js).
+        try { if (id) { window.localStorage.setItem('karniella-onglet:' + window.location.pathname, id); } } catch (err) { /* rien */ }
         if (!id || !window.history || typeof window.history.replaceState !== 'function') { return; }
         if (window.location.hash.slice(1) === id) { return; }
         try { window.history.replaceState(null, '', '#' + id); } catch (err) { /* file:// */ }
