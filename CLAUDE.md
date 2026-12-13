@@ -39,7 +39,9 @@ est dans la section « Écrire simple » ci-dessous.
   (gratuite, hors-ligne). Barre en haut de la carte : Pause / Reprendre,
   Voix / Sans voix (mémorisé), « Tout le texte ». La suite attend la fin du
   texte et le minuteur, puis « Sans regarder ! ». Une notion déjà lue
-  défile aussi à son arrivée, sans bloquer « Carte suivante ». Les leçons
+  défile aussi à son arrivée, et « Carte suivante » attend que tous les mots
+  soient affichés (demandé le 13/12). Bouton 🐢 Lent / 🚶 Normal /
+  🐇 Rapide pour le rythme (mémorisé). Les leçons
   tapées (`5e/lecon.html`) défilent aussi. Rien à écrire de plus ;
   les phrases en anglais se marquent `lang="en"`.
 
