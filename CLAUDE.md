@@ -38,7 +38,9 @@ est dans la section « Écrire simple » ci-dessous.
   montre les mots un par un et les fait lire par la voix du navigateur
   (gratuite, hors-ligne). Barre en haut de la carte : Pause / Reprendre,
   Voix / Sans voix (mémorisé), « Tout le texte ». La suite attend la fin du
-  texte et le minuteur, puis « Sans regarder ! ». Rien à écrire de plus ;
+  texte et le minuteur, puis « Sans regarder ! ». Une notion déjà lue
+  défile aussi à son arrivée, sans bloquer « Carte suivante ». Les leçons
+  tapées (`5e/lecon.html`) défilent aussi. Rien à écrire de plus ;
   les phrases en anglais se marquent `lang="en"`.
 
 - Modèle de page : une leçon existante de la même matière dans `5e/`
