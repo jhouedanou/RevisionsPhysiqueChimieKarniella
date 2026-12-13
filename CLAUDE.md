@@ -226,7 +226,9 @@ ajouter dans les pages) :
 - **clic droit** sur un mot : Gemini s'ouvre avec la question écrite, qui
   nomme la leçon (la question est aussi copiée).
 La fenêtre prend la place du chat : la notion de la leçon qui contient le
-mot (`data/chat/<slug>.json`), une image de Wikipédia, et trois boutons
+mot (`data/chat/<slug>.json`), le sens du Wiktionnaire (celui de la
+matière d'abord, `DOMAINES_MATIERE`), l'extrait et l'image de Wikipédia
+(demandé le 13/12 : Google est bloqué sur son Chrome), et trois boutons
 (Google, Images, Gemini). Pas d'IA du site, pas de clé.
 - Jamais pendant le quiz, ni dans un exercice, un exemple à compléter, une
   activité ou « Sans regarder ! » (liste `EXCLUS`). Les notions
