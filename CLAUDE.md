@@ -17,7 +17,8 @@ est dans la section « Écrire simple » ci-dessous.
   carte par titre (`<h3>`, `<h4>`) pour les notions, une carte à part pour
   chaque schéma, une par exemple, une par exercice. Avant « Carte suivante »,
   Karniella agit : elle lit (minuteur), touche le schéma, répond à l'exemple,
-  vérifie l'exercice. À la fin d'une partie, une question de passage tirée du
+  vérifie l'exercice. **La carte suivante ne s'ouvre qu'après une réponse
+  juste** (demandé le 13/12) : une erreur ne suffit pas pour avancer. À la fin d'une partie, une question de passage tirée du
   quiz. La partie suivante et le quiz ne s'ouvrent qu'après. Pour que le
   découpage soit bon : **un titre par notion, des textes courts sous chaque
   titre, et chaque schéma dans sa propre `<figure>` ou son propre
@@ -65,7 +66,8 @@ est dans la section « Écrire simple » ci-dessous.
   d'écrire le balisage habituel :
   - un **exemple** : la réponse est cachée ; elle la tape si elle est courte
     (3 mots au plus), sinon elle la choisit parmi les réponses du quiz. Deux
-    essais, puis la réponse et l'explication s'affichent ;
+    essais, puis la réponse et l'explication s'affichent, puis elle
+    réessaie sans la voir ;
   - un **exercice à trous** : chaque `<span class="trou">…</span>` devient une
     case à remplir, avec un bouton « Vérifier ». La réponse est lue dans
     « Voir la correction » : même nombre de lignes que l'énoncé, et sur chaque

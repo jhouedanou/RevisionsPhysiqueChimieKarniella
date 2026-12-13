@@ -349,6 +349,9 @@
        Ce qu'il faut faire sur une carte avant de continuer
        ============================================================ */
 
+    /** true si la réponse envoyée par js/a-completer.js est fausse. */
+    function faux(e) { return !!(e && e.detail && e.detail.juste === false); }
+
     /** Renvoie { consigne, attendre(fait) } : `fait()` est appelé quand la carte est acquise. */
     function exigence(carte) {
         var el = carte.el;
@@ -364,10 +367,14 @@
         }
         if (carte.type === 'exemple' && el.querySelector('.ac-exemple')) {
             return {
-                consigne: '✍️ Réponds à l\'exemple pour continuer.',
-                attendre: function (fait) {
+                consigne: '✍️ Réponds juste à l\'exemple pour continuer.',
+                attendre: function (fait, afficher) {
                     var reste = el.querySelectorAll('.ac-exemple').length;
-                    el.addEventListener('karniella:interaction', function () { reste--; if (reste <= 0) { fait(); } });
+                    el.addEventListener('karniella:interaction', function (e) {
+                        if (faux(e)) { afficher('✗ Ce n\'est pas encore juste. Lis la réponse, puis réessaie pour passer à la carte suivante.'); return; }
+                        reste--;
+                        if (reste <= 0) { fait(); }
+                    });
                 }
             };
         }
@@ -377,11 +384,15 @@
             return {
                 consigne: el.querySelector('.ac-redaction') ? '✍️ Écris chaque étape, puis vérifie pour continuer.'
                     : actif ? '✍️ Remplis les cases et vérifie pour continuer.' : '✍️ Cherche, puis ouvre la correction pour continuer.',
-                attendre: function (fait) {
+                attendre: function (fait, afficher) {
                     var une = false;
                     function ok() { if (!une) { une = true; fait(); } }
-                    el.addEventListener('karniella:interaction', ok);
-                    if (details) { details.addEventListener('toggle', function () { if (details.open) { ok(); } }); }
+                    el.addEventListener('karniella:interaction', function (e) {
+                        if (faux(e)) { afficher('✗ Pas encore tout juste. Corrige tes réponses pour passer à la carte suivante.'); return; }
+                        ok();
+                    });
+                    // Ouvrir la correction ne suffit que s'il n'y a rien à vérifier.
+                    if (details && !actif) { details.addEventListener('toggle', function () { if (details.open) { ok(); } }); }
                     if (!details && !actif) { ok(); }
                 }
             };
