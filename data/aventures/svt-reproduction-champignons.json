@@ -67,27 +67,27 @@
       }
     },
     "tab2": {
-      "titre": "Le bac de fumier",
+      "titre": "Les deux bacs",
       "etat": "action",
       "scene": [
         {
           "qui": "g",
-          "texte": "Je veux des champignons dans mon bac."
+          "texte": "Je veux des champignons dans mes bacs."
         },
         {
           "qui": "d",
-          "texte": "Mettons du mycélium dans le fumier.",
+          "texte": "Bac A : du pied. Bac B : du mycélium.",
           "etat": "tourne"
         },
         {
           "qui": "aya",
           "texte": "Dans quel bac poussent les champignons ?",
           "choix": [
-            "Le bac avec du mycélium",
-            "Le bac avec du fumier seul"
+            "Le bac avec le mycélium",
+            "Le bac avec le pied"
           ],
           "bonne": 0,
-          "faux": "Non. Ce bac-là est le témoin.",
+          "faux": "Non. Dans ce bac : absence de champignons.",
           "juste": "Oui ! Le mycélium donne de nouveaux champignons.",
           "etat": "joie"
         },
@@ -129,7 +129,7 @@
         },
         {
           "qui": "aya",
-          "texte": "Une spore germe et donne un mycélium primaire."
+          "texte": "Deux mycéliums s'unissent : c'est la fécondation."
         }
       ],
       "fin": {
@@ -154,7 +154,7 @@
           ],
           "bonne": 1,
           "faux": "Non. Rappelle-toi : pas de fleur, pas de graine.",
-          "juste": "Oui ! Partie souterraine et partie aérienne.",
+          "juste": "Oui ! Reproduction asexuée, puis sexuée.",
           "etat": "salue"
         },
         {
@@ -177,7 +177,7 @@
         },
         {
           "qui": "d",
-          "texte": "Je les remplis de fumier.",
+          "texte": "Je mets le même support dans chacun.",
           "etat": "tourne"
         },
         {
@@ -196,7 +196,7 @@
       "scene": [
         {
           "qui": "g",
-          "texte": "Les premiers champignons sortent du fumier !"
+          "texte": "Les premiers champignons sortent des bacs !"
         },
         {
           "qui": "aya",
@@ -216,10 +216,11 @@
       "Un champignon à chapeau n'a ni fleur ni graine.",
       "Sa partie aérienne : le chapeau, les lamelles et le pied.",
       "Sa partie souterraine : le mycélium, des filaments blancs très fins.",
-      "Des fragments de mycélium donnent de nouveaux champignons.",
-      "Le chapeau libère des spores, cachées entre les lamelles.",
-      "Une spore germe et donne un mycélium primaire.",
-      "Deux mycéliums primaires forment un mycélium secondaire."
+      "Des fragments de mycélium forment des primordiums, puis des champignons.",
+      "Sans organes reproducteurs : c'est la reproduction asexuée.",
+      "Le chapeau libère des spores, qui donnent un mycélium primaire.",
+      "Deux mycéliums de sexes opposés s'unissent : c'est la fécondation.",
+      "Avec une fécondation : c'est la reproduction sexuée."
     ]
   }
 }

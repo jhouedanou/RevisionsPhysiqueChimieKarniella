@@ -145,54 +145,52 @@
             },
             {
               "type": "redaction",
-              "q": "Un fragment de la partie 5 peut donner de nouveaux champignons. Décris l'expérience des bacs A et B de ton cours, puis ses résultats.",
+              "q": "Un fragment de la partie 5 peut donner de nouveaux champignons. Décris la première expérience de ton cahier (bacs A et B), puis ses résultats.",
               "points": 2,
               "idees": [
                 {
-                  "texte": "Bac A : du fumier et des fragments de mycélium.",
+                  "texte": "Bac A : des fragments de pied.",
                   "mots": [
-                    "fragment",
-                    "morceau"
+                    "fragments de pied",
+                    "morceaux de pied",
+                    "fragment de pied",
+                    "du pied"
                   ],
                   "points": 0.5
                 },
                 {
-                  "texte": "Bac B : du fumier seul. C'est le témoin.",
+                  "texte": "Bac B : des fragments de mycélium.",
                   "mots": [
-                    "fumier seul",
-                    "seulement du fumier",
-                    "que du fumier",
-                    "temoin",
-                    "sans mycelium",
-                    "pas de mycelium"
+                    "fragments de mycelium",
+                    "morceaux de mycelium",
+                    "fragment de mycelium",
+                    "du mycelium"
                   ],
                   "points": 0.5
                 },
                 {
-                  "texte": "Bac A : le mycélium apparaît, puis des champignons.",
-                  "mots": [
-                    "des champignons",
-                    "nouveaux champignons",
-                    "champignons apparaissent",
-                    "champignons poussent",
-                    "mycelium apparait",
-                    "envahi"
-                  ],
-                  "points": 0.5
-                },
-                {
-                  "texte": "Bac B : absence de champignons.",
+                  "texte": "Bac A : absence de champignons.",
                   "mots": [
                     "absence",
                     "pas de champignon",
                     "aucun champignon",
-                    "sans champignon",
-                    "pas de nouveaux champignons"
+                    "sans champignon"
+                  ],
+                  "points": 0.5
+                },
+                {
+                  "texte": "Bac B : présence de champignons.",
+                  "mots": [
+                    "presence",
+                    "des champignons",
+                    "nouveaux champignons",
+                    "champignons apparaissent",
+                    "champignons poussent"
                   ],
                   "points": 0.5
                 }
               ],
-              "corrige": "Bac A : du fumier et des fragments de mycélium. Bac B : du fumier seul, c'est le témoin. Quelques semaines plus tard, dans le bac A, le mycélium apparaît, puis des champignons. Dans le bac B : absence de champignons.",
+              "corrige": "Les deux bacs contiennent le même support. Bac A : des fragments de pied. Bac B : des fragments de mycélium. Résultats : dans le bac A, absence de champignons ; dans le bac B, présence de champignons.",
               "lecon": "svt-reproduction-champignons"
             }
           ]
@@ -440,10 +438,10 @@
             },
             {
               "type": "vrai-faux",
-              "q": "Dans l'expérience de ton cours, le bac B contient du fumier et du mycélium.",
+              "q": "Dans la première expérience de ton cahier, le bac B reçoit des fragments de pied.",
               "vrai": false,
               "points": 0.5,
-              "corrige": "Faux : le bac B contient du fumier seul. C'est le témoin : il n'a pas de champignons.",
+              "corrige": "Faux : le bac B reçoit des fragments de mycélium. C'est le bac A qui reçoit des fragments de pied.",
               "lecon": "svt-reproduction-champignons"
             },
             {

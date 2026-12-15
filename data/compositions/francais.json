@@ -162,7 +162,7 @@
                   "préfixe + radical + suffixe"
                 ]
               ],
-              "points": 1,
+              "points": 0.5,
               "corrige": "conteur = cont + eur ; refait = re + fait ; doucement = douce + ment ; imbattable = im + batt + able.",
               "lecon": "francais-formation-mots-derivation"
             },
@@ -224,6 +224,20 @@
               "points": 1,
               "corrige": "une tête ronde (féminin : on ajoute un e) ; une femme douce ; des yeux vifs (masculin pluriel : on ajoute un s) ; des boubous bleus.",
               "lecon": "francais-gn-genre-nombre"
+            },
+            {
+              "type": "choix",
+              "q": "« Grand-père Yao est plus patient que moi. » Dans cette phrase, l'adjectif « patient » est :",
+              "options": [
+                "au comparatif de supériorité",
+                "au comparatif d'égalité",
+                "au comparatif d'infériorité",
+                "au superlatif absolu"
+              ],
+              "bonne": 0,
+              "points": 0.5,
+              "corrige": "Au comparatif de supériorité : il se forme avec « plus … que ».",
+              "lecon": "francais-degres-adjectif"
             },
             {
               "type": "saisie",
@@ -441,7 +455,7 @@
               "type": "trous",
               "q": "Complète.",
               "texte": "Dans « fillette », le suffixe est [[ette|-ette]] : il veut dire [[petite|petit]]. Dans « repartent », le préfixe est [[re|re-]] : il veut dire [[de nouveau|à nouveau|encore]].",
-              "points": 1,
+              "points": 0.5,
               "corrige": "fill + ette : une fillette est une petite fille. re + partent : ils partent de nouveau.",
               "lecon": "francais-formation-mots-derivation"
             },
@@ -492,6 +506,15 @@
               "points": 1,
               "corrige": "l'eau salée (féminin : on ajoute un e) ; des poissons frais (l'adjectif en -s ne change pas) ; de beaux bateaux (-eau prend un x) ; une vendeuse heureuse (-eux devient -euse).",
               "lecon": "francais-gn-genre-nombre"
+            },
+            {
+              "type": "trous",
+              "q": "Complète avec le comparatif demandé.",
+              "texte": "Supériorité : le port est [[plus]] animé que la plage. Égalité : les crevettes sont [[aussi]] fraîches que les poissons.",
+              "exact": true,
+              "points": 0.5,
+              "corrige": "Supériorité : plus animé que la plage. Égalité : aussi fraîches que les poissons.",
+              "lecon": "francais-degres-adjectif"
             },
             {
               "type": "trous",

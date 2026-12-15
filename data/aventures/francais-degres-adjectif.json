@@ -1,0 +1,174 @@
+{
+  "titre": "La course de l'école",
+  "icone": "🏁",
+  "decor": "ecole",
+  "enseigne": "FÊTE DE L'ÉCOLE",
+  "personnages": {
+    "g": "Konan, le reporter",
+    "d": "Madame Koné, l'arbitre",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le micro de la fête",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je commente la course de l'école. Je bloque !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Compare les coureurs, Konan. Tu as trois rapports."
+        },
+        {
+          "qui": "aya",
+          "texte": "Awa court devant Koffi. Quel rapport ?",
+          "choix": [
+            "l'égalité",
+            "la supériorité",
+            "l'infériorité"
+          ],
+          "bonne": 1,
+          "faux": "Non. Awa est devant : elle fait mieux.",
+          "juste": "Oui ! Awa est plus rapide : la supériorité.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Égalité, supériorité, infériorité : trois rapports."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Trois rapports. Je prends mon micro !"
+      }
+    },
+    "tab1": {
+      "titre": "Plus, aussi, moins",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Yao et Fatou arrivent ensemble. Que dire ?"
+        },
+        {
+          "qui": "d",
+          "texte": "Ils ont la même vitesse, Konan."
+        },
+        {
+          "qui": "aya",
+          "texte": "Yao est … rapide que Fatou.",
+          "choix": [
+            "plus",
+            "aussi",
+            "moins"
+          ],
+          "bonne": 1,
+          "faux": "Non. Ils arrivent ensemble : même vitesse.",
+          "juste": "Oui ! Aussi … que : c'est l'égalité.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Plus … que, aussi … que, moins … que."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Le public comprend tout. Merci !"
+      }
+    },
+    "tab2": {
+      "titre": "La championne",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Awa gagne devant toute la classe !",
+          "etat": "joie"
+        },
+        {
+          "qui": "d",
+          "texte": "Elle dépasse tous les autres. Dis-le bien."
+        },
+        {
+          "qui": "aya",
+          "texte": "Awa est … de la classe.",
+          "choix": [
+            "plus rapide",
+            "la plus rapide"
+          ],
+          "bonne": 1,
+          "faux": "Non. Elle dépasse tout le groupe.",
+          "juste": "Oui ! La plus … de : le superlatif.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "« Très rapide » est aussi un superlatif."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Bravo Awa, la plus rapide de la classe !"
+      }
+    },
+    "tab3": {
+      "titre": "Le journal de la course",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'écris le journal de la course."
+        },
+        {
+          "qui": "d",
+          "texte": "Je relis, tu compares. Au travail !",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "À toi de comparer. Les exercices t'attendent."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon article est prêt. Sans faute !"
+      }
+    },
+    "tab4": {
+      "titre": "La remise des médailles",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "On remet les médailles ce soir !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Finis le quiz pour monter sur le podium."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "La meilleure reporter, c'est toi, Karniella !"
+      }
+    }
+  },
+  "film": {
+    "titre": "Comparer avec l'adjectif",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "L'adjectif exprime un rapport d'égalité, de supériorité ou d'infériorité.",
+      "On distingue le comparatif et le superlatif.",
+      "Plus … que : c'est le comparatif de supériorité.",
+      "Aussi … que : l'égalité. Moins … que : l'infériorité.",
+      "L'adjectif s'accorde toujours avec le nom.",
+      "On dit meilleur, jamais « plus bon ». Mauvais donne pire.",
+      "Le superlatif relatif compare à tout un groupe : la plus rapide de la classe.",
+      "Le superlatif absolu ne compare pas : très beau."
+    ]
+  }
+}
