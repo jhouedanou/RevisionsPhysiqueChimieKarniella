@@ -1,0 +1,89 @@
+{
+  "lecon": "francais-degres-adjectif",
+  "matiere": "francais",
+  "date": "2026-12-15",
+  "restitution": [
+    {
+      "question": "Complète : le comparatif de supériorité se forme avec « … que ».",
+      "reponse": "plus",
+      "accepte": [
+        "plus que"
+      ],
+      "exact": true
+    },
+    {
+      "question": "Complète : le comparatif d'égalité se forme avec « … que ».",
+      "reponse": "aussi",
+      "accepte": [
+        "aussi que"
+      ],
+      "exact": true
+    },
+    {
+      "question": "Écris le comparatif de supériorité de « bon ».",
+      "reponse": "meilleur",
+      "accepte": [
+        "meilleure"
+      ],
+      "exact": true
+    },
+    {
+      "question": "« Ce pagne est très beau. » Superlatif relatif ou absolu ?",
+      "reponse": "absolu",
+      "accepte": [
+        "superlatif absolu",
+        "un superlatif absolu"
+      ]
+    },
+    {
+      "question": "Quels rapports l'adjectif qualificatif peut-il exprimer quand on compare ?",
+      "reponse": "Il peut exprimer un rapport d'égalité, de supériorité ou d'infériorité."
+    },
+    {
+      "question": "Quels sont les trois comparatifs ? Donne les mots de chacun.",
+      "reponse": "Le comparatif de supériorité (plus … que), le comparatif d'égalité (aussi … que) et le comparatif d'infériorité (moins … que)."
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "On distingue le comparatif et le superlatif.",
+      "vrai": true,
+      "correction": "Vrai : ce sont les deux degrés de signification de l'adjectif qualificatif."
+    },
+    {
+      "affirmation": "« La tortue est moins rapide que le chat » est un comparatif de supériorité.",
+      "vrai": false,
+      "correction": "Faux : « moins … que », c'est le comparatif d'infériorité."
+    },
+    {
+      "affirmation": "« Les études sont plus importantes que le jeu » est un comparatif de supériorité.",
+      "vrai": true,
+      "correction": "Vrai : « plus … que », c'est la supériorité."
+    },
+    {
+      "affirmation": "Le comparatif d'égalité se forme avec « moins … que ».",
+      "vrai": false,
+      "correction": "Faux : l'égalité se forme avec « aussi … que »."
+    },
+    {
+      "affirmation": "Au comparatif, l'adjectif s'accorde avec le nom qu'il qualifie.",
+      "vrai": true,
+      "correction": "Vrai : Awa est plus grande que Koffi."
+    },
+    {
+      "affirmation": "On peut dire : « Ce jus est plus bon que l'eau. »",
+      "vrai": false,
+      "correction": "Faux : on ne dit jamais « plus bon ». On dit : ce jus est meilleur que l'eau."
+    },
+    {
+      "affirmation": "« Awa est la plus rapide de la classe » est un superlatif relatif.",
+      "vrai": true,
+      "correction": "Vrai : Awa est comparée à tous les autres élèves de la classe."
+    },
+    {
+      "affirmation": "Le superlatif absolu compare un être à tout un groupe.",
+      "vrai": false,
+      "correction": "Faux : le superlatif absolu ne compare pas. Il se forme avec très, fort ou extrêmement."
+    }
+  ]
+}

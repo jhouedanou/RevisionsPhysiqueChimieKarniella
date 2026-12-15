@@ -9325,51 +9325,51 @@
         "notion": "Retiens l'essentiel"
       },
       {
-        "question": "Dans la première expérience, que met-on dans le bac A, avec le fumier ?",
+        "question": "Dans la première expérience, que reçoit le bac B ?",
         "options": [
           "Une graine",
-          "Un chapeau",
-          "Une fleur",
+          "Des fragments de chapeau",
+          "Du sable",
           "Des fragments de mycélium"
         ],
         "correctAnswer": 3,
-        "explanation": "Dans le bac A, on met du fumier et des fragments de mycélium.",
+        "explanation": "Bac A : des fragments de pied. Bac B : des fragments de mycélium.",
         "notion": "1. Partie souterraine"
       },
       {
-        "question": "Dans la première expérience, que voit-on dans le bac A, quelques semaines plus tard ?",
+        "question": "Dans la première expérience, dans quel bac voit-on des champignons ?",
         "options": [
-          "Du mycélium, puis des champignons",
-          "Des fleurs",
-          "Des graines",
-          "Rien du tout"
+          "Dans le bac B, avec les fragments de mycélium",
+          "Dans le bac A, avec les fragments de pied",
+          "Dans les deux bacs",
+          "Dans aucun bac"
         ],
         "correctAnswer": 0,
-        "explanation": "Le mycélium apparaît, puis des champignons.",
-        "notion": "2. Partie aérienne"
+        "explanation": "Bac A : absence de champignons. Bac B : présence de champignons.",
+        "notion": "1. Partie souterraine"
       },
       {
-        "question": "Dans la première expérience, que contient le bac B ?",
+        "question": "Dans la première expérience, que reçoit le bac A ?",
         "options": [
-          "Du fumier et du mycélium",
-          "Du fumier seul",
-          "Un chapeau mûr",
+          "Des fragments de mycélium",
+          "Des fragments de pied",
+          "Des fragments de chapeau",
           "Des graines"
         ],
         "correctAnswer": 1,
-        "explanation": "Le bac B n'a que du fumier. Résultat : absence de champignons.",
+        "explanation": "Le bac A reçoit des fragments de pied. Résultat : absence de champignons.",
         "notion": "1. Partie souterraine"
       },
       {
-        "question": "À quoi sert le bac B, sans mycélium ?",
+        "question": "Pourquoi les deux bacs ont-ils le même support ?",
         "options": [
-          "À avoir plus de champignons",
-          "À garder le fumier sec",
-          "À le comparer au bac A : c'est le témoin",
-          "À semer des graines"
+          "Pour avoir plus de champignons",
+          "Pour garder le support sec",
+          "Pour les comparer : seul le fragment change",
+          "Pour semer des graines"
         ],
         "correctAnswer": 2,
-        "explanation": "Le bac B est pareil au bac A, sans mycélium. On compare les deux : c'est le témoin.",
+        "explanation": "Les deux bacs ont le même support. Une seule chose change : le fragment. On peut donc les comparer.",
         "notion": "1. Partie souterraine"
       },
       {
@@ -9390,7 +9390,7 @@
           "Dans le pied",
           "Entre les lamelles du chapeau",
           "Dans le mycélium",
-          "Dans le fumier"
+          "Dans le sol"
         ],
         "correctAnswer": 1,
         "explanation": "Les spores se trouvent entre les lamelles, sous le chapeau.",
@@ -9417,7 +9417,7 @@
           "Une graine"
         ],
         "correctAnswer": 2,
-        "explanation": "Deux mycéliums primaires s'unissent : ils forment un mycélium secondaire.",
+        "explanation": "Deux mycéliums primaires de sexes opposés s'unissent : c'est la fécondation. On obtient un mycélium secondaire.",
         "notion": "2. Partie aérienne"
       },
       {
@@ -9457,16 +9457,17 @@
         "notion": "Retiens l'essentiel"
       },
       {
-        "question": "Quelles sont les deux hypothèses de ton cours ?",
+        "question": "Quelles sont les deux questions de ton cahier ?",
         "options": [
-          "Le champignon se reproduit par les graines, puis par les fleurs",
-          "Le champignon se reproduit par la partie souterraine, puis par la partie aérienne",
-          "Le champignon se reproduit par les racines, puis par les feuilles",
-          "Le champignon se reproduit par le fumier, puis par l'eau"
+          "Se reproduit-il par les graines ? Par les fleurs ?",
+          "Se reproduit-il par la partie souterraine ? Par la partie aérienne ?",
+          "Se reproduit-il par les racines ? Par les feuilles ?",
+          "Se reproduit-il par l'eau ? Par le vent ?"
         ],
         "correctAnswer": 1,
-        "explanation": "On suppose qu'il se reproduit par la partie souterraine. On suppose aussi qu'il se reproduit par la partie aérienne.",
-        "notion": "Retiens l'essentiel"
+        "explanation": "On se demande s'il se reproduit par la partie souterraine, puis par la partie aérienne.",
+        "notion": "Mon cahier",
+        "notionFixe": true
       },
       {
         "question": "Dans ton cahier, quelle étape vient juste après l'analyse ?",
@@ -9479,6 +9480,67 @@
         "correctAnswer": 2,
         "explanation": "L'ordre : expérience, résultats, analyse, interprétation, conclusion.",
         "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Comment s'appellent les bourgeons que forme le mycélium ?",
+        "options": [
+          "Les spores",
+          "Les primordiums",
+          "Les lamelles",
+          "Les anneaux"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Chaque primordium donne un jeune champignon, puis un champignon adulte.",
+        "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Pourquoi la reproduction par le mycélium est-elle asexuée ?",
+        "options": [
+          "Parce que le mycélium est blanc",
+          "Parce qu'elle donne des graines",
+          "Parce qu'il pleut",
+          "Parce qu'il n'y a pas eu intervention d'organes reproducteurs"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Les fragments de mycélium donnent des champignons, sans organes reproducteurs : la reproduction est asexuée.",
+        "notion": "1. Partie souterraine"
+      },
+      {
+        "question": "Comment s'appelle l'union de deux mycéliums de sexes opposés ?",
+        "options": [
+          "La fécondation",
+          "La sporée",
+          "Le primordium",
+          "Le chapeau"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Deux mycéliums voisins de sexes opposés se rapprochent et s'unissent : c'est la fécondation.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "La reproduction par les spores est…",
+        "options": [
+          "asexuée : il n'y a pas de fécondation",
+          "sexuée : il y a eu fécondation",
+          "impossible sans graines",
+          "faite par le pied"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Deux mycéliums de sexes opposés s'unissent. Il y a eu fécondation : la reproduction est sexuée.",
+        "notion": "2. Partie aérienne"
+      },
+      {
+        "question": "Dans la deuxième expérience, que reçoit le bac B ?",
+        "options": [
+          "Des fragments de pied",
+          "Des fragments de mycélium",
+          "Des fragments de chapeau",
+          "Des graines"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Bac A : des fragments de pied. Bac B : des fragments de chapeau. Les champignons poussent dans le bac B.",
+        "notion": "2. Partie aérienne",
+        "notionFixe": true
       }
     ]
   },
@@ -10140,6 +10202,204 @@
         "correctAnswer": 1,
         "explanation": "I = I1 + I2 = 0,2 A + 0,3 A = 0,5 A.",
         "notion": "4. Les lois"
+      }
+    ]
+  },
+  "francais-degres-adjectif": {
+    "tab4": [
+      {
+        "question": "L'adjectif qualificatif peut exprimer un rapport…",
+        "options": [
+          "de temps, de lieu ou de manière",
+          "d'égalité, de supériorité ou d'infériorité",
+          "de cause ou de conséquence",
+          "de genre ou de nombre"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Il exprime un rapport d'égalité, de supériorité ou d'infériorité, quand on compare.",
+        "notion": "Mon cahier",
+        "notionFixe": true
+      },
+      {
+        "question": "Quels sont les deux degrés de signification de l'adjectif ?",
+        "options": [
+          "le masculin et le féminin",
+          "le singulier et le pluriel",
+          "le comparatif et le superlatif",
+          "le préfixe et le suffixe"
+        ],
+        "correctAnswer": 2,
+        "explanation": "On distingue le comparatif et le superlatif.",
+        "notion": "Mon cahier",
+        "notionFixe": true
+      },
+      {
+        "question": "Le comparatif de supériorité se forme avec…",
+        "options": [
+          "aussi … que",
+          "moins … que",
+          "très",
+          "plus … que"
+        ],
+        "correctAnswer": 3,
+        "explanation": "La supériorité se forme avec « plus … que ».",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "Le comparatif d'égalité se forme avec…",
+        "options": [
+          "aussi … que",
+          "plus … que",
+          "moins … que",
+          "le plus … de"
+        ],
+        "correctAnswer": 0,
+        "explanation": "L'égalité se forme avec « aussi … que ».",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "« La tortue est moins rapide que le chat. » C'est un comparatif…",
+        "options": [
+          "de supériorité",
+          "d'égalité",
+          "d'infériorité",
+          "absolu"
+        ],
+        "correctAnswer": 2,
+        "explanation": "« moins … que » : c'est le comparatif d'infériorité.",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "« Les études sont plus importantes que le jeu. » C'est un comparatif…",
+        "options": [
+          "d'infériorité",
+          "de supériorité",
+          "d'égalité",
+          "relatif"
+        ],
+        "correctAnswer": 1,
+        "explanation": "« plus … que » : c'est le comparatif de supériorité.",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "Complète : « Awa est plus … que Koffi. » (grand)",
+        "options": [
+          "grand",
+          "grands",
+          "grande",
+          "grandes"
+        ],
+        "correctAnswer": 2,
+        "explanation": "L'adjectif s'accorde avec « Awa », féminin singulier : grande.",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "Complète : « Koffi est aussi grand … Awa. »",
+        "options": [
+          "que",
+          "qu'",
+          "de",
+          "comme"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Devant une voyelle, « que » devient « qu' ».",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "Quel est le comparatif de supériorité de « bon » ?",
+        "options": [
+          "plus bon",
+          "meilleur",
+          "plus meilleur",
+          "bien"
+        ],
+        "correctAnswer": 1,
+        "explanation": "On ne dit jamais « plus bon » : on dit meilleur.",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "Quel est le comparatif de supériorité de « mauvais » ?",
+        "options": [
+          "pire",
+          "moins bon",
+          "mauvaiseur",
+          "plus pire"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Le comparatif de supériorité de « mauvais » est « pire ».",
+        "notion": "1. Le comparatif"
+      },
+      {
+        "question": "« Awa est la plus rapide de la classe. » C'est…",
+        "options": [
+          "un comparatif d'égalité",
+          "un superlatif absolu",
+          "un comparatif de supériorité",
+          "un superlatif relatif"
+        ],
+        "correctAnswer": 3,
+        "explanation": "« la plus … de » : on compare Awa à toute la classe. C'est un superlatif relatif.",
+        "notion": "2. Le superlatif"
+      },
+      {
+        "question": "« Ce pagne est très beau. » C'est…",
+        "options": [
+          "un superlatif absolu",
+          "un superlatif relatif",
+          "un comparatif de supériorité",
+          "un comparatif d'égalité"
+        ],
+        "correctAnswer": 0,
+        "explanation": "« très » : la qualité est forte, sans comparaison. C'est un superlatif absolu.",
+        "notion": "2. Le superlatif"
+      },
+      {
+        "question": "Le superlatif relatif compare un être…",
+        "options": [
+          "à un seul autre être",
+          "à lui-même",
+          "à tous les autres d'un groupe",
+          "à personne"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Il compare un être à tous les autres d'un groupe : la plus rapide de la classe.",
+        "notion": "2. Le superlatif"
+      },
+      {
+        "question": "Quel mot sert à former un superlatif absolu ?",
+        "options": [
+          "aussi",
+          "extrêmement",
+          "moins",
+          "que"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Le superlatif absolu se forme avec très, fort ou extrêmement.",
+        "notion": "2. Le superlatif"
+      },
+      {
+        "question": "Complète : « Ce sont … plus grands de la classe. »",
+        "options": [
+          "le",
+          "la",
+          "les",
+          "des"
+        ],
+        "correctAnswer": 2,
+        "explanation": "L'article s'accorde avec le nom : au pluriel, on écrit « les plus grands ».",
+        "notion": "2. Le superlatif"
+      },
+      {
+        "question": "Quel est le superlatif de « bon » ?",
+        "options": [
+          "le plus bon",
+          "le très bon",
+          "le meilleur",
+          "le pire"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Le superlatif de « bon » est « le meilleur ».",
+        "notion": "2. Le superlatif"
       }
     ]
   }

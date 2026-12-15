@@ -1,7 +1,7 @@
 {
   "lecon": "svt-reproduction-champignons",
   "matiere": "svt",
-  "date": "2026-12-09",
+  "date": "2026-12-15",
   "restitution": [
     {
       "question": "Comment s'appelle la partie souterraine du champignon à chapeau ?",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "question": "Dans la première expérience, qu'observe-t-on dans le bac B ?",
+      "question": "Dans la première expérience, qu'observe-t-on dans le bac A ?",
       "reponse": "absence de champignons",
       "accepte": [
         "pas de champignons",
@@ -44,12 +44,40 @@
       ]
     },
     {
-      "question": "Cite les deux hypothèses de ton cours.",
-      "reponse": "On suppose que les champignons à chapeau se reproduisent par la partie souterraine. On suppose qu'ils se reproduisent par la partie aérienne."
+      "question": "Cite les deux questions de ton cahier.",
+      "reponse": "Le champignon à chapeau se reproduit-il par la partie souterraine ? Le champignon à chapeau se reproduit-il par la partie aérienne ?"
     },
     {
-      "question": "Dans la première expérience, que contiennent le bac A et le bac B ?",
-      "reponse": "Bac A : du fumier et des fragments de mycélium. Bac B : du fumier seul."
+      "question": "Dans la première expérience, que reçoivent le bac A et le bac B ?",
+      "reponse": "Bac A : des fragments de pied. Bac B : des fragments de mycélium."
+    },
+    {
+      "question": "Comment s'appellent les bourgeons que forme le mycélium ?",
+      "reponse": "primordiums",
+      "accepte": [
+        "les primordiums",
+        "des primordiums",
+        "primordium",
+        "le primordium"
+      ]
+    },
+    {
+      "question": "Comment s'appelle l'union de deux mycéliums de sexes opposés ?",
+      "reponse": "fécondation",
+      "accepte": [
+        "la fécondation",
+        "fecondation",
+        "la fecondation",
+        "une fécondation"
+      ]
+    },
+    {
+      "question": "Pourquoi la reproduction par le mycélium est-elle asexuée ?",
+      "reponse": "Parce qu'il n'y a pas eu intervention d'organes reproducteurs."
+    },
+    {
+      "question": "Dans la deuxième expérience, que reçoivent le bac A et le bac B ?",
+      "reponse": "Bac A : des fragments de pied du champignon. Bac B : des fragments de chapeau du champignon."
     }
   ],
   "vrai_faux": [
@@ -74,24 +102,39 @@
       "correction": "Faux : les spores se trouvent entre les lamelles, sous le chapeau."
     },
     {
-      "affirmation": "Dans la première expérience, le bac B contient du fumier et du mycélium.",
+      "affirmation": "Dans la première expérience, le bac B reçoit des fragments de pied.",
       "vrai": false,
-      "correction": "Faux : le bac B contient du fumier seul. Il n'a pas de champignons."
+      "correction": "Faux : le bac B reçoit des fragments de mycélium. Le bac A reçoit les fragments de pied."
     },
     {
-      "affirmation": "Dans la deuxième expérience, les deux bacs sont placés dans un même lieu.",
+      "affirmation": "Dans la deuxième expérience, les deux bacs contiennent le même support.",
       "vrai": true,
-      "correction": "Vrai : ils sont dans les mêmes conditions. Seul le chapeau change."
+      "correction": "Vrai : seul le fragment change. Bac A : le pied. Bac B : le chapeau."
     },
     {
-      "affirmation": "Une spore qui germe donne un filament de mycélium.",
+      "affirmation": "Les spores donnent des filaments mycéliens : le mycélium primaire.",
       "vrai": true,
-      "correction": "Vrai : ce filament grandit et devient un mycélium."
+      "correction": "Vrai : deux mycéliums primaires de sexes opposés s'unissent ensuite."
     },
     {
       "affirmation": "Dans ton cours, la conclusion vient avant les résultats.",
       "vrai": false,
       "correction": "Faux : la conclusion vient à la fin, après l'interprétation."
+    },
+    {
+      "affirmation": "La reproduction par les spores est asexuée.",
+      "vrai": false,
+      "correction": "Faux : il y a eu fécondation. La reproduction par les spores est sexuée."
+    },
+    {
+      "affirmation": "Chaque primordium donne un jeune champignon, puis un champignon adulte.",
+      "vrai": true,
+      "correction": "Vrai : le primordium est un bourgeon formé par le mycélium."
+    },
+    {
+      "affirmation": "Dans la deuxième expérience, les champignons poussent dans le bac A.",
+      "vrai": false,
+      "correction": "Faux : ils poussent dans le bac B, qui a reçu les fragments de chapeau."
     }
   ]
 }

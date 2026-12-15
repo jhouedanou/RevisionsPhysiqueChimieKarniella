@@ -373,6 +373,16 @@
           "mission": true
         },
         {
+          "id": "francais-degres-adjectif",
+          "titre": "Les degrés de signification de l'adjectif qualificatif",
+          "sousTitre": "Grammaire · Séance 2 : le comparatif et le superlatif",
+          "resume": "Comparer avec plus, aussi ou moins.",
+          "icone": "📏",
+          "description": "Le comparatif de supériorité, d'égalité et d'infériorité, meilleur et pire, puis le superlatif relatif et le superlatif absolu.",
+          "statut": "prete",
+          "mission": true
+        },
+        {
           "id": "francais-description",
           "titre": "La description",
           "sousTitre": "Lecture · Séance 1 : lecture méthodique d'un texte descriptif",

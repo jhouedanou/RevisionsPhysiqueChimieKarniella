@@ -1,0 +1,57 @@
+{
+  "id": "francais-degres-adjectif",
+  "lecon": "francais-degres-adjectif",
+  "matiere": "francais",
+  "titre": "Le podium des adjectifs",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, c'est la grande course de l'école. Ta mission : comparer les coureurs avec les bons mots, puis nommer le champion.",
+  "micro_learning_blocks": [
+    {
+      "titre": "⚖️ Le comparatif",
+      "contenu": "Tu compares deux êtres, comme sur une balance. Plus … que : la supériorité. Aussi … que : l'égalité. Moins … que : l'infériorité. Exemple : la tortue est moins rapide que le chat."
+    },
+    {
+      "titre": "🍲 Meilleur et pire",
+      "contenu": "L'adjectif s'accorde toujours avec le nom : Awa est plus grande que Koffi. Attention au piège : on ne dit jamais « plus bon », on dit meilleur. Et « mauvais » donne pire."
+    },
+    {
+      "titre": "🏆 Le superlatif",
+      "contenu": "Sur le podium, Awa est la plus rapide de la classe : c'est le superlatif relatif, elle est comparée à tout le groupe. « Awa est très rapide » ne compare pas : c'est le superlatif absolu."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "« Yao est aussi fort que Konan. » Quel comparatif ?",
+      "options": [
+        "supériorité",
+        "égalité",
+        "infériorité",
+        "aucun"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "« aussi … que » : c'est le comparatif d'égalité."
+    },
+    {
+      "question": "Ce gâteau est bon. Celui de maman est… que lui.",
+      "options": [
+        "plus bon",
+        "plus meilleur",
+        "meilleur",
+        "bonne"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "On ne dit jamais « plus bon » : on dit meilleur."
+    },
+    {
+      "question": "« Awa est la plus rapide de la classe. » C'est…",
+      "options": [
+        "un comparatif d'égalité",
+        "un superlatif absolu",
+        "un comparatif d'infériorité",
+        "un superlatif relatif"
+      ],
+      "correct_answer_index": 3,
+      "explanation": "« la plus … de » : Awa est comparée à toute la classe. C'est le superlatif relatif."
+    }
+  ]
+}
