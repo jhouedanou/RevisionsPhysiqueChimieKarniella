@@ -1,0 +1,185 @@
+{
+  "titre": "Le planning d'Adon",
+  "icone": "🗓️",
+  "decor": "ecole",
+  "enseigne": "COLLÈGE D'ADON",
+  "personnages": {
+    "g": "Adon, un élève",
+    "d": "Miss Akua, la professeure",
+    "aya": "Aya"
+  },
+  "chapitres": {
+    "cahier": {
+      "titre": "Le cahier d'Adon",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai perdu mon emploi du temps !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Ouvre ton cahier, Adon. Tout est dedans."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel mot anglais veut dire « emploi du temps » ?",
+          "choix": [
+            "a schedule",
+            "a pan"
+          ],
+          "bonne": 0,
+          "faux": "Non. Relis le titre de la leçon.",
+          "juste": "Oui ! A schedule, c'est un emploi du temps.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Lis le cahier, carte par carte."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon cahier est relu !"
+      }
+    },
+    "tab1": {
+      "titre": "Le bureau en désordre",
+      "etat": "fige",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Mes livres sont par terre. Je ne trouve rien !",
+          "etat": "panique"
+        },
+        {
+          "qui": "d",
+          "texte": "Adon, look at your desk !"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tout traîne. Comment est le bureau d'Adon ?",
+          "choix": [
+            "Tidy",
+            "Messy"
+          ],
+          "bonne": 1,
+          "faux": "Tidy, c'est quand tout est rangé.",
+          "juste": "Oui ! Messy : rien n'est à sa place.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Apprends les quatre mots de la leçon."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mon bureau est tidy !"
+      }
+    },
+    "tab2": {
+      "titre": "Les œufs d'Adon",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "J'ai faim. Je veux faire frire des œufs."
+        },
+        {
+          "qui": "d",
+          "texte": "Dis-moi les actions dans l'ordre, Adon."
+        },
+        {
+          "qui": "aya",
+          "texte": "Quel mot commence la suite ?",
+          "choix": [
+            "Finally",
+            "First"
+          ],
+          "bonne": 1,
+          "faux": "Finally vient à la fin.",
+          "juste": "Oui ! First, c'est la première action.",
+          "etat": "action"
+        },
+        {
+          "qui": "aya",
+          "texte": "Tu vas ranger quatre actions."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Mes œufs sont prêts !"
+      }
+    },
+    "dire": {
+      "titre": "À voix haute",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "d",
+          "texte": "Adon, dis-moi ta recette en anglais."
+        },
+        {
+          "qui": "aya",
+          "texte": "Dis chaque phrase au micro, bien fort."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Very good ! Tu parles très bien."
+      }
+    },
+    "tab3": {
+      "titre": "Adon range tout",
+      "etat": "tourne",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Je range mon bureau, livre par livre.",
+          "etat": "tourne"
+        },
+        {
+          "qui": "aya",
+          "texte": "Chaque exercice remet un livre en place."
+        }
+      ],
+      "fin": {
+        "qui": "g",
+        "texte": "Tout est rangé. Je suis free !"
+      }
+    },
+    "tab4": {
+      "titre": "Le planning retrouvé",
+      "etat": "salue",
+      "scene": [
+        {
+          "qui": "g",
+          "texte": "Il me reste à retrouver mon planning."
+        },
+        {
+          "qui": "aya",
+          "texte": "Réussis le quiz, et Adon le retrouve."
+        }
+      ],
+      "fin": {
+        "qui": "d",
+        "texte": "Well done ! Adon a son schedule."
+      }
+    }
+  },
+  "film": {
+    "titre": "Adon's schedule",
+    "bouton": "⭐ Voir le résumé",
+    "modele": [
+      "A schedule, c'est un emploi du temps.",
+      "Messy : désordonné. Tidy : bien organisé.",
+      "Free : libre. Le contraire, c'est busy.",
+      "Quatre mots rangent les actions : first, second, next, finally.",
+      "First, we crack the eggs. Second, we beat them.",
+      "Next, we heat some oil in a pan.",
+      "Finally, we fry the eggs."
+    ]
+  }
+}

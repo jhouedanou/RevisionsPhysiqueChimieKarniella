@@ -122,6 +122,16 @@
           "description": "Dire l'heure (o'clock, half past, a quarter to), la question What time is it? et raconter sa journée au présent simple : I get up, she gets up.",
           "statut": "prete",
           "mission": true
+        },
+        {
+          "id": "anglais-unit3-adons-schedule",
+          "titre": "Unit 3 — Time and date : Lesson 3, Adon's schedule",
+          "sousTitre": "Vocabulary (schedule, messy, tidy, free) and time sequences",
+          "resume": "L'emploi du temps et l'ordre des actions.",
+          "icone": "🗓️",
+          "description": "Les mots schedule, messy, tidy et free, et les actions dans l'ordre avec first, second, next, finally.",
+          "statut": "prete",
+          "mission": true
         }
       ]
     },

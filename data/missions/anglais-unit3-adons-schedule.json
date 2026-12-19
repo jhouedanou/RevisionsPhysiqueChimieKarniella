@@ -1,0 +1,57 @@
+{
+  "id": "anglais-unit3-adons-schedule",
+  "lecon": "anglais-unit3-adons-schedule",
+  "matiere": "anglais",
+  "titre": "Le planning perdu d'Adon",
+  "duree_minutes": 3,
+  "story_context": "Capitaine Karniella, Adon a perdu son emploi du temps dans sa chambre en désordre ! Ta mission : retrouver ses mots et remettre sa journée dans l'ordre.",
+  "micro_learning_blocks": [
+    {
+      "titre": "🗓️ A schedule",
+      "contenu": "A schedule, c'est un emploi du temps : a timetable, a programme. C'est la carte de la journée : une heure, une activité."
+    },
+    {
+      "titre": "🧹 Messy, tidy, free",
+      "contenu": "Messy : rien n'est à sa place, comme un sac renversé. Tidy : tout est bien organisé. Free : tu n'es pas occupée. Le contraire de free, c'est busy."
+    },
+    {
+      "titre": "🍳 First, second, next, finally",
+      "contenu": "Quatre mots rangent les actions comme les marches d'un escalier. First, we crack the eggs. Second, we beat them. Next, we heat some oil. Finally, we fry the eggs."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A schedule is…",
+      "options": [
+        "a clock",
+        "a timetable",
+        "a desk",
+        "a pan"
+      ],
+      "correct_answer_index": 1,
+      "explanation": "A schedule: a timetable, a programme."
+    },
+    {
+      "question": "Adon is well organized. He is…",
+      "options": [
+        "messy",
+        "busy",
+        "tidy",
+        "free"
+      ],
+      "correct_answer_index": 2,
+      "explanation": "To be tidy: to be well organized."
+    },
+    {
+      "question": "Which word ends a sequence?",
+      "options": [
+        "First",
+        "Second",
+        "Next",
+        "Finally"
+      ],
+      "correct_answer_index": 3,
+      "explanation": "Finally, c'est la dernière action."
+    }
+  ]
+}
