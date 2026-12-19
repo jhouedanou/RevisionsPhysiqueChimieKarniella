@@ -223,6 +223,20 @@
             },
             {
               "type": "choix",
+              "q": "Koffi is well organized. He is…",
+              "options": [
+                "messy",
+                "busy",
+                "tidy",
+                "free"
+              ],
+              "bonne": 2,
+              "points": 0.5,
+              "corrige": "Tidy: to be well organized. Messy est le contraire : disorganized.",
+              "lecon": "anglais-unit3-adons-schedule"
+            },
+            {
+              "type": "choix",
               "q": "Choose the correct sentence.",
               "options": [
                 "I like speak English.",
@@ -301,7 +315,7 @@
                 "the canteen",
                 "is?"
               ],
-              "points": 1,
+              "points": 0.5,
               "corrige": "Can you tell me where the canteen is? (Dans la question polie, is va à la fin.)",
               "lecon": "anglais-unit1-discover-my-school"
             }
@@ -516,7 +530,7 @@
                   "There is rain, wind and thunder."
                 ]
               ],
-              "points": 1,
+              "points": 0.5,
               "corrige": "Sunny: the sun is shining. Rainy: water falls from the sky. Cloudy: there are many clouds in the sky. Stormy: there is rain, wind and thunder.",
               "lecon": "anglais-unit3-weather"
             },
@@ -594,9 +608,17 @@
                 "your brother",
                 "get up?"
               ],
-              "points": 1,
+              "points": 0.5,
               "corrige": "What time does your brother get up? (What time + does + sujet + verbe ?)",
               "lecon": "anglais-unit3-time-is-money"
+            },
+            {
+              "type": "trous",
+              "q": "Complete with first, second, next or finally.",
+              "texte": "[[First]], I get up. [[Second]], I have a shower. [[Next]], I have breakfast. [[Finally]], I go to school.",
+              "points": 1,
+              "corrige": "First, I get up. Second, I have a shower. Next, I have breakfast. Finally, I go to school. (First ouvre la suite, finally la ferme.)",
+              "lecon": "anglais-unit3-adons-schedule"
             }
           ]
         },

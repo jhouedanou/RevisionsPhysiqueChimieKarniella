@@ -10402,5 +10402,201 @@
         "notion": "2. Le superlatif"
       }
     ]
+  },
+  "anglais-unit3-adons-schedule": {
+    "tab4": [
+      {
+        "question": "« A schedule » veut dire…",
+        "options": [
+          "une horloge",
+          "un emploi du temps",
+          "un cahier",
+          "une école"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A schedule: a timetable, a programme.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "A schedule is…",
+        "options": [
+          "a big clock",
+          "a school day",
+          "a timetable",
+          "a free day"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A schedule: a timetable, a programme. Il donne l'heure de chaque activité.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "« To be tidy » means…",
+        "options": [
+          "to be well organized",
+          "to be busy",
+          "to be late",
+          "to be free"
+        ],
+        "correctAnswer": 0,
+        "explanation": "To be tidy: to be well organized. Tout est rangé.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "The opposite of « tidy » is…",
+        "options": [
+          "free",
+          "busy",
+          "finally",
+          "messy"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Tidy: well organized. Messy: disorganized.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "« To be messy » veut dire…",
+        "options": [
+          "être ordonné",
+          "être libre",
+          "être désordonné",
+          "être occupé"
+        ],
+        "correctAnswer": 2,
+        "explanation": "To be messy: to be disorganized. Rien n'est à sa place.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "Adon has no work today. He is…",
+        "options": [
+          "busy",
+          "free",
+          "messy",
+          "tidy"
+        ],
+        "correctAnswer": 1,
+        "explanation": "To be free: not to be busy.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "The opposite of « free » is…",
+        "options": [
+          "busy",
+          "tidy",
+          "messy",
+          "next"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Busy : occupé. Free : libre.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "Awa has a lot of homework. She is…",
+        "options": [
+          "free",
+          "tidy",
+          "busy",
+          "first"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Busy : elle a beaucoup de choses à faire.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "Yao's books are on the floor. Yao is…",
+        "options": [
+          "tidy",
+          "messy",
+          "free",
+          "busy"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Rien n'est à sa place : messy.",
+        "notion": "A/ Vocabulary"
+      },
+      {
+        "question": "Which word starts a sequence?",
+        "options": [
+          "Next",
+          "Finally",
+          "Second",
+          "First"
+        ],
+        "correctAnswer": 3,
+        "explanation": "First: d'abord. C'est la première action.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "Which word ends a sequence?",
+        "options": [
+          "Finally",
+          "First",
+          "Next",
+          "Second"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Finally: enfin. C'est la dernière action.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "« Next » veut dire…",
+        "options": [
+          "d'abord",
+          "ensuite",
+          "enfin",
+          "jamais"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Next, we heat some oil in a pan.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "« Finally » veut dire…",
+        "options": [
+          "d'abord",
+          "ensuite",
+          "souvent",
+          "enfin"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Finally, we fry the eggs : c'est la fin.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "Which is the right order?",
+        "options": [
+          "first, next, second, finally",
+          "second, first, next, finally",
+          "first, second, next, finally",
+          "finally, next, second, first"
+        ],
+        "correctAnswer": 2,
+        "explanation": "First ouvre la suite, finally la ferme.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "Complete: To fry some eggs, ___ we crack the eggs.",
+        "options": [
+          "finally",
+          "first",
+          "next",
+          "second"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Casser les œufs est la première action : first.",
+        "notion": "B/ Language function"
+      },
+      {
+        "question": "To fry some eggs: what do we do last?",
+        "options": [
+          "We crack the eggs.",
+          "We beat the eggs.",
+          "We fry the eggs.",
+          "We heat some oil."
+        ],
+        "correctAnswer": 2,
+        "explanation": "Finally, we fry the eggs.",
+        "notion": "B/ Language function"
+      }
+    ]
   }
 }

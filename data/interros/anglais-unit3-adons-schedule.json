@@ -1,0 +1,109 @@
+{
+  "lecon": "anglais-unit3-adons-schedule",
+  "matiere": "anglais",
+  "date": "2026-12-19",
+  "restitution": [
+    {
+      "question": "Traduis en anglais : un emploi du temps.",
+      "reponse": "a schedule",
+      "accepte": [
+        "schedule",
+        "a timetable",
+        "timetable"
+      ],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Écris en anglais le mot qui veut dire « désordonné ».",
+      "reponse": "messy",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Écris en anglais le mot qui veut dire « bien ordonné ».",
+      "reponse": "tidy",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Écris en anglais le contraire de « busy ».",
+      "reponse": "free",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Que veut dire « to be tidy » ?",
+      "reponse": "To be well organized : être bien ordonné."
+    },
+    {
+      "question": "Quels sont les quatre mots pour dire des actions dans l'ordre ?",
+      "reponse": "First, second, next, finally."
+    },
+    {
+      "question": "Écris en anglais le mot qui commence une suite d'actions.",
+      "reponse": "first",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Écris en anglais le mot qui finit une suite d'actions.",
+      "reponse": "finally",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Traduis en anglais : ensuite.",
+      "reponse": "next",
+      "accepte": [],
+      "reponseLangue": "en"
+    },
+    {
+      "question": "Complète la phrase du cahier : To fry some eggs, first we … the eggs.",
+      "reponse": "crack",
+      "accepte": [],
+      "reponseLangue": "en"
+    }
+  ],
+  "vrai_faux": [
+    {
+      "affirmation": "« A schedule » est un emploi du temps.",
+      "vrai": true,
+      "correction": "Vrai : a schedule, c'est a timetable, a programme."
+    },
+    {
+      "affirmation": "« To be messy » veut dire être bien organisé.",
+      "vrai": false,
+      "correction": "Faux : to be messy, c'est to be disorganized. Bien organisé se dit tidy."
+    },
+    {
+      "affirmation": "« Tidy » est le contraire de « messy ».",
+      "vrai": true,
+      "correction": "Vrai : tidy, bien organisé ; messy, désordonné."
+    },
+    {
+      "affirmation": "« To be free » veut dire être occupé.",
+      "vrai": false,
+      "correction": "Faux : to be free, c'est not to be busy. Occupé se dit busy."
+    },
+    {
+      "affirmation": "« First » commence une suite d'actions.",
+      "vrai": true,
+      "correction": "Vrai : first, c'est la première action."
+    },
+    {
+      "affirmation": "« Finally » vient avant « next ».",
+      "vrai": false,
+      "correction": "Faux : l'ordre est first, second, next, finally."
+    },
+    {
+      "affirmation": "Pour faire frire des œufs, d'abord on casse les œufs.",
+      "vrai": true,
+      "correction": "Vrai : To fry some eggs, first we crack the eggs."
+    },
+    {
+      "affirmation": "« Next » veut dire « enfin ».",
+      "vrai": false,
+      "correction": "Faux : next veut dire ensuite. Enfin se dit finally."
+    }
+  ]
+}
